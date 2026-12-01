@@ -8,10 +8,11 @@
 import { useState, useEffect } from 'react';
 
 const navLinks = [
+  { label: 'Work', href: '#work' },
   { label: 'Pricing', href: '#services' },
+  { label: 'Shop', href: '#shop' },
   { label: 'Why Me', href: '#about' },
   { label: 'Process', href: '#process' },
-  { label: 'Work', href: '#work' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -58,7 +59,7 @@ export default function MobileNav() {
             display: 'flex',
             alignItems: 'baseline',
             fontFamily: '"Plus Jakarta Sans", sans-serif',
-            fontSize: '17px',
+            fontSize: '21px',
             fontWeight: 800,
             color: '#f4f3f0',
             letterSpacing: '-0.02em',

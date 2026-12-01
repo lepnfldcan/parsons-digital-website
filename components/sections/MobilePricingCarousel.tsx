@@ -6,6 +6,7 @@ interface CardData {
   id: string;
   tier: string;
   price: string;
+  regularPrice?: string;
   commitment: string;
   description: string;
   features: readonly string[];
@@ -211,8 +212,13 @@ function MobileCard({ card, isActive, isFlashing, isPopular }: MobileCardProps) 
       </div>
 
       {/* Price */}
-      <div style={{ fontWeight: 800, fontSize: '36px', color: '#f4f3f0', letterSpacing: '-0.02em', lineHeight: 1, marginBottom: '4px' }}>
+      <div style={{ fontWeight: 800, fontSize: '36px', color: '#f4f3f0', letterSpacing: '-0.02em', lineHeight: 1, marginBottom: '4px', display: 'flex', alignItems: 'baseline', gap: '8px' }}>
         {card.price}
+        {card.regularPrice && (
+          <span style={{ fontSize: '14px', fontWeight: 500, color: '#7a8494', textDecoration: 'line-through', letterSpacing: 0 }}>
+            <span className="sr-only">Regular price </span>{card.regularPrice}
+          </span>
+        )}
       </div>
 
       {/* Commitment / class label */}

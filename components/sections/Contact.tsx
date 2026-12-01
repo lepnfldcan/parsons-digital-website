@@ -20,7 +20,7 @@ export default function Contact() {
             letterSpacing: '0.22em', textTransform: 'uppercase',
             display: 'block', textAlign: 'center', marginBottom: '20px',
           }}>
-            05 — Get in touch
+            06 — Get in touch
           </span>
 
           <RevealWrapper>

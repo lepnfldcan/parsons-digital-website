@@ -19,7 +19,7 @@ export default function WhyMe() {
           display: 'block',
           marginBottom: '24px',
         }}>
-          02 — Why Me
+          04 — Why Me
         </span>
 
         {/* Photo — border + cyan offset shadow accent */}

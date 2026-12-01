@@ -1,7 +1,26 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
+import { rateLimit, clientIp } from '@/lib/rate-limit';
+
+/** Escape text before it goes into the HTML email. */
+const esc = (v: unknown) =>
+  String(v ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 
 export async function POST(request: Request) {
+  // Rate limit: max 5 submissions per IP per 10 minutes.
+  const limited = rateLimit(`contact:${clientIp(request)}`);
+  if (!limited.ok) {
+    return NextResponse.json(
+      { error: 'Too many messages. Please wait a few minutes and try again.' },
+      { status: 429, headers: { 'Retry-After': String(limited.retryAfter) } }
+    );
+  }
+
   try {
     const resend = new Resend(process.env.RESEND_API_KEY);
     const body = await request.json();
@@ -28,23 +47,23 @@ export async function POST(request: Request) {
       );
     }
 
-    if (name.length > 100 || email.length > 200 || message.length > 3000) {
+    if (name.length > 100 || email.length > 200 || message.length > 3000 || String(service ?? '').length > 200) {
       return NextResponse.json(
         { error: 'Input exceeds maximum length.' },
         { status: 400 }
       );
     }
 
-    const safeMessage = String(message)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;');
+    const safeName = esc(name.trim());
+    const safeEmail = esc(email.trim());
+    const safeService = esc(service);
+    const safeMessage = esc(message);
 
     await resend.emails.send({
       from: process.env.RESEND_FROM_EMAIL ?? 'Parsons Digital <hello@parsonsdigital.com>',
       to: process.env.CONTACT_TO_EMAIL ?? 'liam@parsonsdigital.com',
       replyTo: email,
-      subject: `New inquiry — ${name}`,
+      subject: `New inquiry — ${String(name).replace(/[\r\n]+/g, ' ').trim()}`,
       html: `
         <!DOCTYPE html>
         <html>
@@ -52,22 +71,22 @@ export async function POST(request: Request) {
             <div style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.1);">
               <div style="background:#1e2530;padding:28px 32px;border-bottom:3px solid #0891b2;">
                 <p style="color:#0891b2;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;margin:0 0 6px;">Parsons Digital</p>
-                <h1 style="color:#f4f3f0;font-size:20px;font-weight:700;margin:0;">New inquiry from ${name}</h1>
+                <h1 style="color:#f4f3f0;font-size:20px;font-weight:700;margin:0;">New inquiry from ${safeName}</h1>
               </div>
               <div style="padding:28px 32px;">
                 <table style="width:100%;border-collapse:collapse;">
                   <tr>
                     <td style="padding:10px 0;border-bottom:1px solid #f0f0f0;width:110px;color:#6b7280;font-size:13px;font-weight:600;">Name</td>
-                    <td style="padding:10px 0;border-bottom:1px solid #f0f0f0;color:#111827;font-size:14px;">${name}</td>
+                    <td style="padding:10px 0;border-bottom:1px solid #f0f0f0;color:#111827;font-size:14px;">${safeName}</td>
                   </tr>
                   <tr>
                     <td style="padding:10px 0;border-bottom:1px solid #f0f0f0;color:#6b7280;font-size:13px;font-weight:600;">Email</td>
-                    <td style="padding:10px 0;border-bottom:1px solid #f0f0f0;font-size:14px;"><a href="mailto:${email}" style="color:#0891b2;text-decoration:none;">${email}</a></td>
+                    <td style="padding:10px 0;border-bottom:1px solid #f0f0f0;font-size:14px;"><a href="mailto:${safeEmail}" style="color:#0891b2;text-decoration:none;">${safeEmail}</a></td>
                   </tr>
-                  ${service ? `
+                  ${safeService ? `
                   <tr>
                     <td style="padding:10px 0;border-bottom:1px solid #f0f0f0;color:#6b7280;font-size:13px;font-weight:600;">Service</td>
-                    <td style="padding:10px 0;border-bottom:1px solid #f0f0f0;color:#111827;font-size:14px;">${service}</td>
+                    <td style="padding:10px 0;border-bottom:1px solid #f0f0f0;color:#111827;font-size:14px;">${safeService}</td>
                   </tr>` : ''}
                 </table>
                 <div style="margin-top:20px;">
@@ -75,7 +94,7 @@ export async function POST(request: Request) {
                   <p style="color:#111827;font-size:14px;line-height:1.65;margin:0;white-space:pre-wrap;background:#f9fafb;padding:16px;border-radius:8px;border:1px solid #f0f0f0;">${safeMessage}</p>
                 </div>
                 <div style="margin-top:24px;padding-top:20px;border-top:1px solid #f0f0f0;">
-                  <a href="mailto:${email}" style="display:inline-block;background:#0891b2;color:white;font-size:13px;font-weight:600;padding:10px 20px;border-radius:6px;text-decoration:none;">Reply to ${name}</a>
+                  <a href="mailto:${safeEmail}" style="display:inline-block;background:#0891b2;color:white;font-size:13px;font-weight:600;padding:10px 20px;border-radius:6px;text-decoration:none;">Reply to ${safeName}</a>
                 </div>
               </div>
             </div>

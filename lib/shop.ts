@@ -1,0 +1,102 @@
+import { CONTACT } from '@/lib/contact';
+
+export type ShopIconKey = 'tapgo' | 'getfound' | 'glowup' | 'shield' | 'landing';
+
+export type ShopItem = {
+  id: string;
+  name: string;
+  price: string;
+  /** Bundles show what the parts cost separately. */
+  separately?: string;
+  /** "What they get" — from the Mini-Services Menu doc. */
+  tagline: string;
+  icon: ShopIconKey;
+  /** Accent used for the icon stage glow and hover ring. */
+  accent: string;
+  badge?: string;
+  /** Bundle contents, shown as chips on the hero tile. */
+  includes?: string[];
+  /** Short, consolidated points for the flipped back (falls back to includes/tagline). */
+  backPoints?: string[];
+};
+
+/** Top 5 from the Mini-Services Menu. First item is the bestseller hero tile. */
+export const SHOP_ITEMS: ShopItem[] = [
+  {
+    id: 'tap-and-go',
+    name: 'The Tap & Go',
+    price: '$79',
+    separately: '$107',
+    tagline: 'Branded QR + “tap to save me” contact page + WhatsApp link.',
+    icon: 'tapgo',
+    accent: '#22c3e6',
+    badge: 'Bestseller',
+    includes: ['Branded QR code', '“Tap to save me” page', 'WhatsApp link'],
+  },
+  {
+    id: 'get-found',
+    name: 'Get Found',
+    price: '$109',
+    separately: '$147',
+    tagline: 'Google Business glow-up + review request kit + review QR card.',
+    icon: 'getfound',
+    accent: '#f5b544',
+  },
+  {
+    id: 'instagram-glow-up',
+    name: 'Instagram Glow-Up',
+    price: '$69',
+    tagline: 'Bio, highlights, profile photo crop, link page, pinned posts plan.',
+    icon: 'glowup',
+    backPoints: ['Bio + profile photo refresh', 'Matching highlight covers + link page', 'A simple pinned-posts plan'],
+    accent: '#ff7a6b',
+  },
+  {
+    id: 'the-shield',
+    name: 'The Shield',
+    price: '$129',
+    tagline: 'Security tune-up, passkeys everywhere, SIM PIN, breach check + staff safety rules.',
+    icon: 'shield',
+    backPoints: ['Security tune-up + breach check', 'Passkeys + SIM PIN on key accounts', 'One-page safety rules for staff'],
+    accent: '#34d399',
+  },
+  {
+    id: 'landing-page',
+    name: 'One-Page Landing Page',
+    price: '$149',
+    tagline: 'Single offer or promo page, mobile-first, with a form.',
+    icon: 'landing',
+    accent: '#60a5fa',
+  },
+];
+
+export function orderLink(item: { name: string; price: string }) {
+  const text = `Hi Liam! I'd like to order ${item.name} (${item.price}).`;
+  return `${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`;
+}
+
+export type PowerUpGlyph = 'voice' | 'chat' | 'pin' | 'calendar' | 'chart' | 'signal' | 'wrench' | 'bubbles';
+
+export type PowerUp = {
+  id: string;
+  label: string;
+  price: string;
+  description: string;
+  glyph: PowerUpGlyph;
+  accent: string;
+};
+
+/** Power-ups: work with a website or on their own. Labels, prices and descriptions carried over from the original section. */
+export const ONE_TIME_POWER_UPS: PowerUp[] = [
+  { id: 'voice', label: 'AI Voice Receptionist', price: '$1,200', description: 'Never miss a call. Your practice, represented professionally 24/7.', glyph: 'voice', accent: '#22c3e6' },
+  { id: 'chatbot', label: 'AI Chatbot', price: '$600', description: 'Answer the questions you get asked every day — automatically.', glyph: 'chat', accent: '#60a5fa' },
+  { id: 'gbp-setup', label: 'GBP Setup', price: '$79', description: 'Get found in local search and Google Maps from day one.', glyph: 'pin', accent: '#f5b544' },
+  { id: 'booking', label: 'Booking Integration', price: '$99', description: 'Connect Calendly, Jane, or your preferred scheduler to your site.', glyph: 'calendar', accent: '#34d399' },
+];
+
+export const MONTHLY_POWER_UPS: PowerUp[] = [
+  { id: 'gbp-monthly', label: 'GBP Management + Local SEO', price: '$150/mo', description: 'Keep your Google presence active and your rankings climbing.', glyph: 'chart', accent: '#f5b544' },
+  { id: 'voice-monthly', label: 'AI Voice Agent Hosting', price: '$150/mo', description: 'Uptime, script updates, call log review, monthly performance summary.', glyph: 'signal', accent: '#22c3e6' },
+  { id: 'maintenance', label: 'Site Maintenance', price: '$100/mo', description: 'Content edits, dependency updates, uptime monitoring, priority support.', glyph: 'wrench', accent: '#ff7a6b' },
+  { id: 'chatbot-monthly', label: 'AI Chatbot Hosting', price: '$75/mo', description: 'Uptime, retraining when FAQs change, monthly usage report.', glyph: 'bubbles', accent: '#60a5fa' },
+];

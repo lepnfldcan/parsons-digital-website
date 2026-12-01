@@ -5,6 +5,7 @@ import { useState } from 'react';
 interface PricingCardProps {
   tier: string;
   price: string;
+  regularPrice?: string;
   commitment: string;
   description: string;
   features: readonly string[];
@@ -19,6 +20,7 @@ interface PricingCardProps {
 export default function PricingCard({
   tier,
   price,
+  regularPrice,
   commitment,
   description,
   features,
@@ -106,8 +108,16 @@ export default function PricingCard({
         letterSpacing: '-0.02em',
         lineHeight: 1,
         marginBottom: '6px',
+        display: 'flex',
+        alignItems: 'baseline',
+        gap: '10px',
       }}>
         {price}
+        {regularPrice && (
+          <span style={{ fontSize: '16px', fontWeight: 500, color: '#7a8494', textDecoration: 'line-through', letterSpacing: 0 }}>
+            <span className="sr-only">Regular price </span>{regularPrice}
+          </span>
+        )}
       </div>
 
       {/* 3. Commitment */}

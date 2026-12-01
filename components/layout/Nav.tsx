@@ -23,14 +23,15 @@ export default function Nav() {
       }`}
     >
       {/* Logo lockup */}
-      <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '14px', textDecoration: 'none' }}>
+      <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '16px', textDecoration: 'none' }}>
 
-        {/* 40px mark — exact inline styles, no Tailwind */}
+        {/* 48px mark — lifted with a soft shadow + top highlight so it pops */}
         <div style={{
-          width: '40px',
-          height: '40px',
-          background: '#2b3240',
-          borderRadius: '7px',
+          width: '48px',
+          height: '48px',
+          background: 'linear-gradient(160deg, #343c4c 0%, #2b3240 55%, #252b37 100%)',
+          borderRadius: '10px',
+          boxShadow: '0 8px 20px rgba(0,0,0,0.35), 0 0 0 1px rgba(244,243,240,0.08), inset 0 1px 0 rgba(255,255,255,0.10)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -41,11 +42,11 @@ export default function Nav() {
             alignItems: 'center',
             fontFamily: 'Syne, sans-serif',
             fontWeight: 800,
-            fontSize: '16px',
+            fontSize: '14px',
             color: '#f4f3f0',
-            letterSpacing: '-0.03em',
+            letterSpacing: '-0.04em',
             gap: '2px',
-            padding: '0 4px',
+            padding: 0,
           }}>
             <span>P</span>
             <div style={{
@@ -65,21 +66,21 @@ export default function Nav() {
           <span style={{
             fontFamily: '"Plus Jakarta Sans", sans-serif',
             fontWeight: 800,
-            fontSize: '15px',
+            fontSize: '20px',
             color: '#f4f3f0',
             letterSpacing: '-0.02em',
           }}>Parsons</span>
           <span style={{
             fontFamily: '"Plus Jakarta Sans", sans-serif',
             fontWeight: 800,
-            fontSize: '15px',
+            fontSize: '20px',
             color: '#0891b2',
             margin: '0 2px',
           }}>/</span>
           <span style={{
             fontFamily: '"Plus Jakarta Sans", sans-serif',
             fontWeight: 300,
-            fontSize: '15px',
+            fontSize: '20px',
             color: '#f4f3f0',
             letterSpacing: '-0.01em',
           }}>Digital</span>

@@ -1,5 +1,6 @@
 import ButtonPrimary from '@/components/ui/ButtonPrimary';
 import ButtonGhost from '@/components/ui/ButtonGhost';
+import HeroDevices from '@/components/ui/HeroDevices';
 
 // Desktop only — MobileHero handles ≤ 768px
 export default function Hero() {
@@ -28,20 +29,21 @@ export default function Hero() {
         }}
       />
 
-      {/* Content */}
-      <div className="relative z-10">
+      {/* Content — two columns from xl up, with the devices visual on the right */}
+      <div className="relative z-10 xl:grid xl:grid-cols-[1.05fr_1fr] xl:gap-12 xl:items-center xl:max-w-[1320px] xl:w-full xl:mx-auto">
+      <div>
         <div className="flex items-center gap-2.5 mb-7 text-[#0891b2] text-[11px] font-medium tracking-[0.18em] uppercase">
           <div className="w-7 h-px bg-[#0891b2]" />
-          Web Design for Service Businesses
+          Digital Solutions for Service Businesses
         </div>
 
-        <h1 className="mb-8 max-w-[900px] text-[clamp(48px,7vw,88px)] font-extrabold leading-[1.04] tracking-[-0.03em] text-[#f4f3f0]">
-          Websites that work as<br />
+        <h1 className="mb-8 max-w-[900px] text-[clamp(48px,7vw,88px)] xl:text-[clamp(56px,4.9vw,76px)] font-extrabold leading-[1.04] tracking-[-0.03em] text-[#f4f3f0]">
+          Websites that work<br className="hidden xl:inline" /> as<br className="xl:hidden" />{' '}
           <em className="text-[#0891b2] not-italic">hard</em> as you do.
         </h1>
 
         <p className="text-[18px] font-light text-[rgba(244,243,240,0.55)] max-w-[540px] mb-12 leading-[1.7]">
-          I build fast, beautiful websites for local businesses — from simple landing pages to fully custom sites with booking, payments, and AI — so you look great online and get real results.
+          I build fast, beautiful websites for local businesses — plus the small custom projects that make them work harder: QR codes, Google profiles, booking, payments, and AI helpers — so you look great online and get real results.
         </p>
 
         <div className="flex items-center gap-5">
@@ -70,6 +72,11 @@ export default function Hero() {
             </svg>
           </ButtonGhost>
         </div>
+      </div>
+
+      <div className="hidden xl:block">
+        <HeroDevices />
+      </div>
       </div>
 
       {/* Scroll indicator */}

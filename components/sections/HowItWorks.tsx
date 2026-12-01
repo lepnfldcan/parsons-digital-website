@@ -43,7 +43,7 @@ export default function HowItWorks() {
           display: 'block',
           marginBottom: '24px',
         }}>
-          03 — Process
+          05 — Process
         </span>
         <RevealWrapper>
           <h2 className="text-[clamp(32px,4vw,52px)] font-extrabold leading-[1.1] tracking-[-0.02em] text-[#f4f3f0] mb-10">

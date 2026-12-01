@@ -6,6 +6,9 @@ import WhyMe from '@/components/sections/WhyMe';
 import HowItWorks from '@/components/sections/HowItWorks';
 import CaseStudy from '@/components/sections/CaseStudy';
 import Contact from '@/components/sections/Contact';
+import Shop from '@/components/sections/shop/Shop';
+import Genie from '@/components/genie/Genie';
+import OrderSheet from '@/components/order/OrderSheet';
 
 export const metadata: Metadata = {
   title: 'Parsons Digital — Web Design for Service Businesses',
@@ -24,15 +27,18 @@ export default function Home() {
         <MobileHero />
       </div>
       <Hero />
+      <CaseStudy />
+      <Divider />
       <Services />
+      <Shop />
       <Divider />
       <WhyMe />
       <Divider />
       <HowItWorks />
       <Divider />
-      <CaseStudy />
-      <Divider />
       <Contact />
+      <Genie />
+      <OrderSheet />
     </main>
   );
 }
