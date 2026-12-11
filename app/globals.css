@@ -253,3 +253,8 @@ a {
   animation: genieGlow 1.2s ease-in-out 3;
 }
 @media (prefers-reduced-motion: reduce) { .genie-glow-section::after { animation: none; box-shadow: 0 0 0 2px rgba(34,195,230,0.9); } }
+
+/* FAQ accordion: hide the default disclosure triangle in Safari */
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}

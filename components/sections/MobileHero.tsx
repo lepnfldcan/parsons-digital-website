@@ -135,7 +135,7 @@ export default function MobileHero() {
             animation: 'taglineReveal 0.6s cubic-bezier(0.22,1,0.36,1) 0.72s both',
           }}
         >
-          Custom-built websites and small digital fixes for service businesses across the US and Canada. Fast, fully yours, no lock-in.
+          Custom websites and quick digital fixes for service businesses in Canada, the US and Mexico. One-time pricing, you own everything, and you work directly with me.
         </p>
 
         {/* Buttons */}
@@ -144,30 +144,6 @@ export default function MobileHero() {
           alignItems: 'flex-start', gap: '16px',
           animation: 'taglineReveal 0.6s cubic-bezier(0.22,1,0.36,1) 0.85s both',
         }}>
-
-          {/* Primary CTA */}
-          <a
-            href="#contact"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              background: 'rgba(8,145,178,0.1)',
-              color: '#0891b2',
-              fontFamily: '"Plus Jakarta Sans", sans-serif',
-              fontWeight: 600,
-              fontSize: '14px',
-              padding: '13px 32px',
-              borderRadius: '8px',
-              border: '1px solid rgba(8,145,178,0.45)',
-              boxShadow: '0 0 24px rgba(8,145,178,0.18), inset 0 0 16px rgba(8,145,178,0.07)',
-              textDecoration: 'none',
-              letterSpacing: '0.01em',
-              WebkitTapHighlightColor: 'transparent',
-            }}
-          >
-            Get in Touch
-          </a>
 
           {/* Secondary CTA */}
           <a
@@ -192,6 +168,30 @@ export default function MobileHero() {
           >
             See pricing
           </a>
+
+          {/* Primary CTA */}
+          <a
+            href="#contact"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              background: 'rgba(8,145,178,0.1)',
+              color: '#0891b2',
+              fontFamily: '"Plus Jakarta Sans", sans-serif',
+              fontWeight: 600,
+              fontSize: '14px',
+              padding: '13px 32px',
+              borderRadius: '8px',
+              border: '1px solid rgba(8,145,178,0.45)',
+              boxShadow: '0 0 24px rgba(8,145,178,0.18), inset 0 0 16px rgba(8,145,178,0.07)',
+              textDecoration: 'none',
+              letterSpacing: '0.01em',
+              WebkitTapHighlightColor: 'transparent',
+            }}
+          >
+            Get in touch
+          </a>
         </div>
 
         {/* Proof point — trust builder, higher contrast, directly under CTAs */}
@@ -205,7 +205,7 @@ export default function MobileHero() {
           lineHeight: 1.6,
           animation: 'taglineReveal 0.6s cubic-bezier(0.22,1,0.36,1) 1.05s both',
         }}>
-          30-day builds &nbsp;·&nbsp; No lock-in &nbsp;·&nbsp; Yours forever
+          Full sites in 2 to 6 weeks &nbsp;·&nbsp; Small fixes in 48 hours
         </p>
       </div>
 

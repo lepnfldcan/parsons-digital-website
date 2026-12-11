@@ -6,6 +6,7 @@ import WhyMe from '@/components/sections/WhyMe';
 import HowItWorks from '@/components/sections/HowItWorks';
 import CaseStudy from '@/components/sections/CaseStudy';
 import Contact from '@/components/sections/Contact';
+import Faq from '@/components/sections/Faq';
 import Shop from '@/components/sections/shop/Shop';
 import Genie from '@/components/genie/Genie';
 import OrderSheet from '@/components/order/OrderSheet';
@@ -35,6 +36,8 @@ export default function Home() {
       <WhyMe />
       <Divider />
       <HowItWorks />
+      <Divider />
+      <Faq />
       <Divider />
       <Contact />
       <Genie />

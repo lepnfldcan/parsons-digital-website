@@ -88,13 +88,21 @@ export default function Nav() {
 
       </Link>
 
-      {/* CTA */}
+      {/* Links + CTA */}
+      <div className="flex items-center gap-8">
+      <a
+        href="#faq"
+        className="text-[13px] font-medium text-[rgba(244,243,240,0.6)] no-underline transition-colors duration-200 hover:text-[#0891b2]"
+      >
+        FAQ
+      </a>
       <a
         href="#contact"
         className="text-[13px] font-semibold text-[#f4f3f0] no-underline px-5 py-[9px] border border-[rgba(244,243,240,0.2)] rounded-md transition-[border-color,color] duration-200 hover:border-[#0891b2] hover:text-[#0891b2]"
       >
         Get in Touch
       </a>
+      </div>
     </nav>
   );
 }
