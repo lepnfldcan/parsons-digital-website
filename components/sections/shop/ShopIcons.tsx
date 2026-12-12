@@ -10,8 +10,8 @@ type Palette = { light: string; base: string; dark: string };
 
 const PALETTES: Record<ShopIconKey, Palette> = {
   tapgo: { light: '#9eeeff', base: '#22c3e6', dark: '#0a6f88' },
-  getfound: { light: '#ffe2a3', base: '#f5b544', dark: '#b06d0c' },
-  glowup: { light: '#ffc2b8', base: '#ff7a6b', dark: '#b63a2f' },
+  getfound: { light: '#ff8f84', base: '#ea4335', dark: '#a52714' }, // Google Maps red
+  glowup: { light: '#ffb0cf', base: '#d62976', dark: '#962fbf' }, // Instagram pink → purple
   shield: { light: '#a9f5d6', base: '#34d399', dark: '#0d7a55' },
   landing: { light: '#c3dcff', base: '#60a5fa', dark: '#2253b8' },
 };
@@ -72,8 +72,8 @@ function GetFound({ scope }: { scope: string }) {
       {(fill, g) => (
         <>
           <path d="M60 10c-21 0-36 15.5-36 34.5C24 70 60 104 60 104s36-34 36-59.5C96 25.5 81 10 60 10z" fill={fill} />
-          <circle cx="60" cy="44" r="18" fill="#fff8e8" />
-          <path d="M60 32.5l3.6 7.4 8.1 1.1-5.9 5.6 1.4 8-7.2-3.9-7.2 3.9 1.4-8-5.9-5.6 8.1-1.1z" fill="#e8920f" />
+          {/* Maps-style pin: our own drawing in Google's colours, not Google's logo */}
+          <circle cx="60" cy="44" r="13" fill="#8c1d12" />
           <Gloss g={g} cx={40} cy={26} rx={10} ry={4.5} />
         </>
       )}
@@ -88,7 +88,7 @@ function GlowUp({ scope }: { scope: string }) {
         <>
           <rect x="38" y="26" width="30" height="16" rx="7" fill={fill} />
           <rect x="14" y="36" width="88" height="64" rx="20" fill={fill} />
-          <circle cx="58" cy="68" r="22" fill="#5c1e19" />
+          <circle cx="58" cy="68" r="22" fill="#4a1550" />
           <circle cx="58" cy="68" r="15" fill="#23324a" />
           <circle cx="53" cy="62" r="5" fill="#fff" opacity="0.75" />
           <circle cx="88" cy="50" r="4" fill="#fff3c4" />

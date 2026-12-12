@@ -40,7 +40,7 @@ export const SHOP_ITEMS: ShopItem[] = [
     separately: '$147',
     tagline: 'Google Business glow-up + review request kit + review QR card.',
     icon: 'getfound',
-    accent: '#f5b544',
+    accent: '#fbbc04',
   },
   {
     id: 'instagram-glow-up',
@@ -49,7 +49,7 @@ export const SHOP_ITEMS: ShopItem[] = [
     tagline: 'Bio, highlights, profile photo crop, link page, pinned posts plan.',
     icon: 'glowup',
     backPoints: ['Bio + profile photo refresh', 'Matching highlight covers + link page', 'A simple pinned-posts plan'],
-    accent: '#ff7a6b',
+    accent: '#e1306c',
   },
   {
     id: 'the-shield',

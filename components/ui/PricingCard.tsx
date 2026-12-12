@@ -129,8 +129,10 @@ export default function PricingCard({
         {commitment}
       </div>
 
-      {/* 4. Description — bottom border acts as divider */}
+      {/* 4. Description — bottom border acts as divider. Min height = 4 lines, so the
+          dividers and feature lists line up across all three cards. */}
       <div style={{
+        minHeight: 'calc(13.5px * 1.65 * 4 + 25px)',
         fontSize: '13.5px',
         color: 'rgba(244,243,240,0.55)',
         lineHeight: 1.65,
