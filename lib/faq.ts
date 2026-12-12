@@ -3,19 +3,18 @@ export interface FaqItem {
   a: string;
 }
 
-// Text in [square brackets] is a placeholder: replace it with the real answer before deploying.
 export const faqs: FaqItem[] = [
   {
     q: 'Do I own my website?',
-    a: "Yes. [Confirm what the client owns: domain, site files, accounts.] There's no contract tying you to me.",
+    a: "Yes. Your domain, the site's code and every account (hosting, Google, email) are set up in your name. There's no contract tying you to me.",
   },
   {
     q: 'Who hosts it?',
-    a: '[Your hosting answer.] Monthly plans like maintenance and AI hosting are optional extras, never required.',
+    a: "Your site runs on Vercel, a fast, secure hosting platform, in an account in your name. For most small sites it's free. Monthly plans like maintenance and AI hosting are optional extras, never required.",
   },
   {
     q: 'How does payment work?',
-    a: '[Deposit and when the rest is due.] Prices are in [currency].',
+    a: 'A 50% deposit books your spot, and the rest is due when your site goes live. Prices are in US dollars.',
   },
   {
     q: "What if I don't love the first design?",
