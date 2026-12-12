@@ -10,6 +10,8 @@ export type Project = {
   /** Up to 3 tags shown in the mobile scroll row. */
   mobileTags: ProjectTag[];
   quote?: { text: string; attribution: string };
+  /** Short project story, shown like the quote (no quote marks, not italic) when there's no client quote yet. */
+  story?: string;
   href: string;
   /** Address shown in the browser frame. */
   displayUrl: string;
@@ -60,6 +62,7 @@ export const PROJECTS: Project[] = [
       { label: 'Full Redesign' },
       { label: 'Local SEO' },
     ],
+    story: 'Dr. Zoe Wilkinson took over a clinic with decades of community trust, and a website that hadn’t changed since 2011. She wanted a fresh, modern look that still felt like the same neighbourhood practice Pinellas County families have relied on for years.',
     href: 'https://northwest-vet-clinic.vercel.app',
     displayUrl: 'northwestvetclinic.com',
     shot: { src: '/work-northwest-vet-cat-v2.jpg', alt: 'Northwest Veterinary Clinic website: We know your pet by name section' },

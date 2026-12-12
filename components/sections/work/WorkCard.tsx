@@ -72,6 +72,11 @@ export default function WorkCard({ project, mobile = false }: { project: Project
               <footer className="text-[11.5px] text-[#7a8494]">{project.quote.attribution}</footer>
             </blockquote>
           )}
+          {!project.quote && project.story && (
+            <div className="border-l-2 border-[#0891b2] pl-4 mb-5">
+              <p className="text-[13px] font-medium text-[rgba(244,243,240,0.8)] leading-[1.6]">{project.story}</p>
+            </div>
+          )}
           <a
             href={project.href}
             target="_blank"
