@@ -52,16 +52,9 @@ function TapGo({ scope }: { scope: string }) {
       {(fill, g) => (
         <>
           <rect x="30" y="12" width="54" height="90" rx="15" fill={fill} />
-          <rect x="37" y="22" width="40" height="66" rx="8" fill="#eafcff" />
-          <g fill="#0b4a5b">
-            <rect x="42" y="28" width="11" height="11" rx="3" />
-            <rect x="61" y="28" width="11" height="11" rx="3" />
-            <rect x="42" y="47" width="11" height="11" rx="3" />
-            <rect x="60" y="47" width="5" height="5" rx="1.2" />
-            <rect x="67" y="51" width="5" height="5" rx="1.2" />
-            <rect x="61" y="58" width="5" height="5" rx="1.2" />
-          </g>
-          <rect x="44" y="70" width="26" height="9" rx="4.5" fill="#22c3e6" />
+          {/* Blank glass screen — no fake UI on the front */}
+          <rect x="37" y="22" width="40" height="66" rx="8" fill="#0d3442" />
+          <path d="M37 52 L77 30 L77 40 L37 62 Z" fill="#ffffff" opacity="0.06" />
           <g fill="none" stroke="#eafcff" strokeWidth="4.5" strokeLinecap="round">
             <path d="M92 30a14 14 0 0 1 0 22" opacity="0.95" />
             <path d="M100 22a26 26 0 0 1 0 38" opacity="0.6" />

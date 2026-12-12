@@ -2,13 +2,14 @@ import SectionLabel from '@/components/ui/SectionLabel';
 import PricingCard from '@/components/ui/PricingCard';
 import RevealWrapper from '@/components/ui/RevealWrapper';
 import MobilePricingCarousel from '@/components/sections/MobilePricingCarousel';
+import { WEBSITE_TIERS } from '@/lib/pricing';
 
 const pricingCards = [
   {
     id: 'quick-launch',
     tier: 'Quick Launch',
-    price: '$1,200',
-    regularPrice: '$1,899',
+    price: WEBSITE_TIERS.quickLaunch.price,
+    regularPrice: WEBSITE_TIERS.quickLaunch.regularPrice,
     commitment: 'One-time · Yours forever',
     description: "Market-ready in two weeks. A clean, responsive site built from scratch — optimised for Google and ready to convert from day one.",
     features: [
@@ -27,8 +28,8 @@ const pricingCards = [
   {
     id: 'professional',
     tier: 'Professional',
-    price: '$2,400',
-    regularPrice: '$3,500',
+    price: WEBSITE_TIERS.professional.price,
+    regularPrice: WEBSITE_TIERS.professional.regularPrice,
     commitment: 'One-time · Yours forever',
     description: "Built to lead in local search. A custom mobile experience, real SEO, and the analytics to track every lead.",
     features: [
@@ -47,8 +48,8 @@ const pricingCards = [
   {
     id: 'premium',
     tier: 'Premium',
-    price: '$3,800',
-    regularPrice: '$5,500',
+    price: WEBSITE_TIERS.premium.price,
+    regularPrice: WEBSITE_TIERS.premium.regularPrice,
     commitment: 'One-time · Yours forever',
     description: "Market-defining. For practices competing at the top — custom motion throughout, full structure, ADA compliant, 30 days of support.",
     features: [

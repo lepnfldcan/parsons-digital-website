@@ -11,7 +11,7 @@ const GLYPHS: Record<PowerUpGlyph, string> = {
   bubbles: 'M8 15a5 5 0 1 1 3.6-8.5M10 10h9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v2l-3-2h-5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2z',
 };
 
-/** Small glossy clay coin with a line glyph — matches the shop's toy icons. */
+/** Small flat coin with a line glyph. */
 export function ClayCoin({ glyph, accent, size = 44 }: { glyph: PowerUpGlyph; accent: string; size?: number }) {
   return (
     <span
@@ -19,8 +19,8 @@ export function ClayCoin({ glyph, accent, size = 44 }: { glyph: PowerUpGlyph; ac
       className="shop-icon relative inline-flex items-center justify-center shrink-0"
       style={{
         width: size, height: size, borderRadius: '28%',
-        background: `radial-gradient(circle at 32% 26%, #ffffff66 0%, ${accent} 45%, ${accent} 70%, #00000040 140%)`,
-        boxShadow: `0 6px 14px rgba(0,0,0,0.3), inset 0 -2px 4px rgba(0,0,0,0.2)`,
+        background: accent,
+        boxShadow: '0 4px 10px rgba(0,0,0,0.25)',
       }}
     >
       <svg width={size * 0.5} height={size * 0.5} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">

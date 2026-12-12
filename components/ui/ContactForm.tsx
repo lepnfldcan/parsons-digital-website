@@ -2,16 +2,19 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { WEBSITE_TIERS } from '@/lib/pricing';
+import { SHOP_ITEMS, ONE_TIME_POWER_UPS, MONTHLY_POWER_UPS } from '@/lib/shop';
 
 type FormState = 'idle' | 'loading' | 'error';
 
-const SERVICE_OPTIONS = [
-  { value: '', label: 'What are you looking for?' },
-  { value: 'Quick Launch ($1,899)', label: 'Quick Launch — $1,899' },
-  { value: 'Professional ($3,500)', label: 'Professional — $3,500' },
-  { value: 'Premium ($5,500)', label: 'Premium — $5,500' },
-  { value: 'Add-on / other', label: 'Add-on or other' },
-  { value: 'Not sure yet', label: 'Not sure yet' },
+// Built from the same data the page shows, so the prices here can't drift out of date.
+const opt = (label: string, price: string) => ({ value: `${label} (${price})`, label: `${label} — ${price}` });
+const SERVICE_GROUPS = [
+  { label: 'Custom websites', options: Object.values(WEBSITE_TIERS).map((t) => opt(t.name, t.price)) },
+  { label: 'Small digital fixes', options: SHOP_ITEMS.map((i) => opt(i.name, i.price)) },
+  { label: 'Power-ups', options: ONE_TIME_POWER_UPS.map((p) => opt(p.label, p.price)) },
+  { label: 'Monthly', options: MONTHLY_POWER_UPS.map((p) => opt(p.label, p.price)) },
+  { label: 'Something else', options: [{ value: 'Not sure yet', label: 'Not sure yet — help me choose' }, { value: 'Other', label: 'Something else' }] },
 ];
 
 export default function ContactForm() {
@@ -145,14 +148,15 @@ export default function ContactForm() {
               cursor: 'pointer',
             }}
           >
-            {SERVICE_OPTIONS.map(opt => (
-              <option
-                key={opt.value}
-                value={opt.value}
-                style={{ background: '#1e2530', color: '#f4f3f0' }}
-              >
-                {opt.label}
-              </option>
+            <option value="" style={{ background: '#1e2530', color: '#f4f3f0' }}>What are you looking for?</option>
+            {SERVICE_GROUPS.map((group) => (
+              <optgroup key={group.label} label={group.label} style={{ background: '#1e2530', color: 'rgba(244,243,240,0.5)' }}>
+                {group.options.map((o) => (
+                  <option key={o.value} value={o.value} style={{ background: '#1e2530', color: '#f4f3f0' }}>
+                    {o.label}
+                  </option>
+                ))}
+              </optgroup>
             ))}
           </select>
         </div>

@@ -1,26 +1,34 @@
 import type { ShopItem } from '@/lib/shop';
+import Image from 'next/image';
 import OrderLink from '@/components/order/OrderButton';
 
-/** Mini live-style demo for The Tap & Go: a contact page on a phone + its QR code. */
+/** Mini demo for The Tap & Go: a contact page on a phone + a real client QR code (Serein Studio). */
+const COPPER = '#c67a62';
 function TapGoDemo() {
   return (
-    <div className="flex items-center justify-center gap-4 mt-4 mb-6" aria-hidden="true">
-      <div style={{ width: '112px', borderRadius: '20px', padding: '4px', background: '#0b0d10', boxShadow: '0 12px 30px rgba(0,0,0,0.45)' }}>
-        <div style={{ borderRadius: '16px', background: '#f4f3f0', padding: '14px 10px 12px', textAlign: 'center' }}>
-          <div style={{ width: '34px', height: '34px', borderRadius: '9999px', margin: '0 auto 6px', background: 'linear-gradient(135deg,#22c3e6,#0891b2)' }} />
-          <div style={{ fontSize: '9px', fontWeight: 800, color: '#1e2530' }}>Your Business</div>
-          <div style={{ fontSize: '7px', color: '#7a8494', marginBottom: '8px' }}>Tap below to save</div>
+    <div className="flex-1 flex items-center justify-center gap-5 py-5" aria-hidden="true">
+      <div style={{ width: '104px', borderRadius: '18px', padding: '3px', background: '#0b0d10', boxShadow: '0 14px 30px rgba(0,0,0,0.4), 0 0 0 1px rgba(244,243,240,0.08)' }}>
+        <div style={{ borderRadius: '15px', background: 'linear-gradient(180deg,#2a211d,#1b1715)', padding: '16px 10px 12px', textAlign: 'center' }}>
+          <div style={{ width: '26px', height: '26px', borderRadius: '9999px', margin: '0 auto 7px', background: `linear-gradient(135deg,#e2a487,${COPPER} 55%,#8f4f3b)` }} />
+          <div style={{ fontSize: '8.5px', fontWeight: 700, color: '#f4ece6', letterSpacing: '0.01em' }}>Your Business</div>
+          <div style={{ fontSize: '6.5px', color: 'rgba(244,236,230,0.5)', margin: '2px 0 9px' }}>Tap below to save</div>
           {['Save contact', 'WhatsApp', 'Book now'].map((b, i) => (
-            <div key={b} style={{ fontSize: '7.5px', fontWeight: 700, padding: '5px 0', borderRadius: '6px', marginTop: '4px', color: i === 0 ? '#fff' : '#1e2530', background: i === 0 ? '#0891b2' : 'rgba(30,37,48,0.08)' }}>{b}</div>
+            <div
+              key={b}
+              style={{
+                fontSize: '7px', fontWeight: 600, padding: '4px 0', borderRadius: '9999px', marginTop: '4px',
+                color: i === 0 ? '#1b1715' : 'rgba(244,236,230,0.85)',
+                background: i === 0 ? COPPER : 'transparent',
+                border: i === 0 ? `1px solid ${COPPER}` : '1px solid rgba(198,122,98,0.35)',
+              }}
+            >
+              {b}
+            </div>
           ))}
         </div>
       </div>
-      <svg width="72" height="72" viewBox="0 0 21 21" style={{ borderRadius: '10px', background: '#f4f3f0', padding: '6px' }}>
-        <g fill="#1e2530">
-          <path d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2z" fillRule="evenodd" />
-          <path d="M9 0h1v2H9zM11 1h2v1h-2zM9 3h3v1H9zM8 5h2v2H8zM11 5h1v3h-1zM9 9h2v1H9zM13 9h2v2h-2zM8 11h1v2H8zM10 11h3v1h-3zM16 9h3v1h-3zM18 11h3v2h-3zM14 13h2v2h-2zM9 14h2v2H9zM12 15h1v3h-1zM15 16h3v1h-3zM9 18h2v3H9zM14 18h1v3h-1zM17 18h4v1h-4zM19 20h2v1h-2z" />
-        </g>
-      </svg>
+      {/* Real QR from a client build — it scans to sereinspa.ca */}
+      <Image src="/images/shop/serein-qr-code.svg" alt="" width={76} height={76} style={{ borderRadius: '10px', boxShadow: '0 10px 24px rgba(0,0,0,0.35)' }} />
     </div>
   );
 }
@@ -28,6 +36,7 @@ function TapGoDemo() {
 const STEPS = ['Pick it', 'Message me', 'Done in ~48h'];
 
 export default function TileBack({ item, compact, onBack }: { item: ShopItem; compact: boolean; onBack: () => void }) {
+  const tapgo = item.icon === 'tapgo' && !compact;
   const parts = item.backPoints ?? item.includes ?? item.tagline.replace(/\.$/, '').split(/\s\+\s|,\s/);
   return (
     <div
@@ -54,8 +63,10 @@ export default function TileBack({ item, compact, onBack }: { item: ShopItem; co
         </button>
       </div>
 
-      {item.icon === 'tapgo' && !compact && <TapGoDemo />}
+      {tapgo && <TapGoDemo />}
 
+      {/* With the demo, the details sit together at the bottom; otherwise Order is pushed down on its own. */}
+      <div className={tapgo ? 'flex flex-col' : 'contents'}>
       <ul className="flex flex-col gap-2 mt-3 mb-4">
         {parts.map((p) => (
           <li key={p} className="flex items-start gap-2 leading-[1.4]" style={{ fontSize: compact ? '11.5px' : '13px', color: 'rgba(244,243,240,0.85)' }}>
@@ -68,8 +79,8 @@ export default function TileBack({ item, compact, onBack }: { item: ShopItem; co
       {!compact && (
         <div className="flex items-center gap-1.5 flex-wrap mb-6">
           {STEPS.map((s, i) => (
-            <span key={s} className="inline-flex items-center gap-1.5 text-[11px] text-[#7a8494]">
-              <span className="inline-flex items-center justify-center rounded-full text-[10px] font-bold text-[#1e2530]" style={{ width: '16px', height: '16px', background: item.accent }}>{i + 1}</span>
+            <span key={s} className="inline-flex items-center gap-1 text-[11px] text-[#7a8494]">
+              <span className="inline-flex items-center justify-center rounded-full text-[8.5px] font-bold leading-none" style={{ width: '13px', height: '13px', color: item.accent, border: `1px solid ${item.accent}99` }}>{i + 1}</span>
               {s}
               {i < STEPS.length - 1 && <span aria-hidden="true">→</span>}
             </span>
@@ -84,6 +95,7 @@ export default function TileBack({ item, compact, onBack }: { item: ShopItem; co
       >
         Order · {item.price}
       </OrderLink>
+      </div>
     </div>
   );
 }
