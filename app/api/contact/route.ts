@@ -59,7 +59,7 @@ export async function POST(request: Request) {
     const safeService = esc(service);
     const safeMessage = esc(message);
 
-    await resend.emails.send({
+    const { error: sendError } = await resend.emails.send({
       from: process.env.RESEND_FROM_EMAIL ?? 'Parsons Digital <hello@parsonsdigital.com>',
       to: process.env.CONTACT_TO_EMAIL ?? 'liam@parsonsdigital.com',
       replyTo: email,
@@ -102,6 +102,9 @@ export async function POST(request: Request) {
         </html>
       `,
     });
+    // Resend reports failures in the result instead of throwing, so check it — otherwise a
+    // failed send would still show the visitor "message sent".
+    if (sendError) throw new Error(`Resend: ${sendError.name} — ${sendError.message}`);
 
     return NextResponse.json({ success: true });
   } catch (error) {
