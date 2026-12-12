@@ -23,9 +23,9 @@ export default function Nav() {
       }`}
     >
       {/* Logo lockup */}
-      <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '16px', textDecoration: 'none' }}>
+      <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '22px', textDecoration: 'none' }}>
 
-        {/* 48px mark — lifted with a soft shadow + top highlight so it pops */}
+        {/* 48px mark — lifted with a soft shadow + top highlight. Letters intentionally spill past the square (brand design), same proportions as the mobile hero mark. */}
         <div style={{
           width: '48px',
           height: '48px',
@@ -42,19 +42,19 @@ export default function Nav() {
             alignItems: 'center',
             fontFamily: 'Syne, sans-serif',
             fontWeight: 800,
-            fontSize: '14px',
+            fontSize: '20px',
             color: '#f4f3f0',
-            letterSpacing: '-0.04em',
-            gap: '2px',
-            padding: 0,
+            letterSpacing: '-0.03em',
+            gap: '3px',
+            padding: '0 5px',
           }}>
             <span>P</span>
             <div style={{
-              width: '2px',
-              height: '13px',
+              width: '2.5px',
+              height: '16px',
               background: '#0891b2',
               transform: 'rotate(14deg)',
-              borderRadius: '2px',
+              borderRadius: '99px',
               flexShrink: 0,
             }} />
             <span>D</span>

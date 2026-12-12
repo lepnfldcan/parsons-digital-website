@@ -193,10 +193,16 @@ a {
 
 /* SHOP — flip tiles + genie highlight */
 .flip-scene { perspective: 1600px; }
-.flip-card { position: relative; height: 100%; transform-style: preserve-3d; transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+/* Symmetric easing so the card is edge-on exactly at the midpoint (0.35s of 0.7s). */
+.flip-card { position: relative; height: 100%; transform-style: preserve-3d; -webkit-transform-style: preserve-3d; transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1); }
 .flip-card.is-flipped { transform: rotateY(180deg); }
 .flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; height: 100%; }
 .flip-back { position: absolute; inset: 0; transform: rotateY(180deg); }
+/* Safari ignores backface-visibility when a face contains backdrop-filter (the glass price pill),
+   so explicitly hide the side facing away, switching at the edge-on midpoint. */
+.flip-card > .flip-face { transition: visibility 0s linear 0.35s; }
+.flip-card.is-flipped > .flip-face:not(.flip-back) { visibility: hidden; }
+.flip-card:not(.is-flipped) > .flip-back { visibility: hidden; }
 @keyframes genieGlow {
   0%, 100% { box-shadow: 0 0 0 1.5px rgba(34,195,230,0.9), 0 0 24px rgba(34,195,230,0.45); }
   50%      { box-shadow: 0 0 0 2px rgba(34,195,230,1), 0 0 48px rgba(34,195,230,0.7); }
@@ -220,7 +226,7 @@ a {
 .genie-pulse { animation: geniePulse 2.4s ease-out infinite; }
 .genie-pop { animation: geniePop 0.35s cubic-bezier(0.16, 1, 0.3, 1) both; }
 @media (prefers-reduced-motion: reduce) {
-  .flip-card { transition: none; }
+  .flip-card, .flip-card > .flip-face { transition: none; }
   .genie-hover, .genie-pulse, .genie-glow { animation: none; }
 }
 
