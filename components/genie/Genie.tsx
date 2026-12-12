@@ -38,6 +38,15 @@ export default function Genie() {
     return () => clearTimeout(t);
   }, []);
 
+  // Phones: the teaser sits near the top of the screen, so tuck it away once the visitor scrolls.
+  useEffect(() => {
+    const onScroll = () => {
+      if (window.innerWidth < 768 && window.scrollY > 150) setTeaser(false);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   useEffect(() => {
     if (!open) return;
     // Desktop only: on phones, focusing would pop the keyboard over the pills.
@@ -81,7 +90,7 @@ export default function Genie() {
   const showPills = msgs[msgs.length - 1]?.from === 'bot' && (msgs.length === 1 || msgs[msgs.length - 1].noMatch);
 
   return (
-    <div className="fixed z-[90] right-4 bottom-4 md:right-7 md:bottom-7 flex flex-col items-end gap-3">
+    <div className="fixed z-[90] right-5 top-[92px] md:top-auto md:right-7 md:bottom-7 flex flex-col-reverse md:flex-col items-end gap-3">
       {/* Chat panel */}
       {open && (
         <div
@@ -89,7 +98,7 @@ export default function Genie() {
           aria-label="Parsons Digital genie"
           className="genie-pop flex flex-col overflow-hidden"
           style={{
-            width: 'min(370px, calc(100vw - 32px))', maxHeight: 'min(560px, calc(100vh - 140px))',
+            width: 'min(370px, calc(100vw - 32px))', maxHeight: 'min(560px, calc(100vh - 170px))',
             borderRadius: '20px', background: 'rgba(30,37,48,0.92)',
             backdropFilter: 'blur(18px) saturate(140%)', WebkitBackdropFilter: 'blur(18px) saturate(140%)',
             border: '1px solid rgba(244,243,240,0.12)', boxShadow: '0 30px 70px rgba(0,0,0,0.5), 0 0 40px rgba(8,145,178,0.15)',
@@ -168,7 +177,8 @@ export default function Genie() {
         {teaser && !open && (
           <div className="genie-rise flex items-center gap-1" style={{ padding: '9px 8px 9px 14px', borderRadius: '14px', background: 'rgba(30,37,48,0.92)', border: '1px solid rgba(34,195,230,0.35)', boxShadow: '0 10px 30px rgba(0,0,0,0.35), 0 0 24px rgba(34,195,230,0.12)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)' }}>
             <button type="button" onClick={openPanel} className="text-left text-[13px] font-medium text-[#f4f3f0] leading-snug">
-              Don&apos;t know where to start?<br /><span className="text-[#22c3e6] font-semibold">Ask the genie.</span>
+              <span className="md:hidden">Not sure where to start?<br /><span className="text-[#22c3e6] font-semibold">Tap me.</span></span>
+              <span className="hidden md:inline">Don&apos;t know where to start?<br /><span className="text-[#22c3e6] font-semibold">Ask the genie.</span></span>
             </button>
             <button type="button" onClick={() => setTeaser(false)} aria-label="Dismiss" className="self-start rounded-full p-1 text-[#7a8494] hover:text-[#f4f3f0]">
               <svg width="10" height="10" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
@@ -181,12 +191,12 @@ export default function Genie() {
           onClick={() => (open ? setOpen(false) : openPanel())}
           aria-label={open ? 'Close the genie' : 'Open the genie helper'}
           aria-expanded={open}
-          className="relative inline-flex items-center justify-center rounded-full"
-          style={{ width: '68px', height: '68px' }}
+          className="relative inline-flex items-center justify-center rounded-full w-[52px] h-[52px] md:w-[68px] md:h-[68px]"
         >
           <span aria-hidden="true" className="genie-pulse absolute inset-0 rounded-full" style={{ background: 'radial-gradient(circle, rgba(34,195,230,0.45) 0%, transparent 70%)' }} />
           <span aria-hidden="true" className="absolute inset-1 rounded-full" style={{ background: 'radial-gradient(circle at 50% 40%, rgba(34,195,230,0.22), rgba(30,37,48,0.9) 70%)', border: '1px solid rgba(34,195,230,0.35)', boxShadow: '0 12px 30px rgba(0,0,0,0.45), 0 0 26px rgba(34,195,230,0.35)' }} />
-          <span className="genie-hover relative"><GenieBot size={46} /></span>
+          <span aria-hidden="true" className="md:hidden genie-pulse absolute -inset-3 rounded-full" style={{ background: 'radial-gradient(circle, rgba(34,195,230,0.6) 0%, rgba(34,195,230,0.15) 45%, transparent 70%)' }} />
+          <span className="genie-hover relative"><span className="block scale-[0.74] md:scale-100"><GenieBot size={46} /></span></span>
         </button>
       </div>
     </div>
