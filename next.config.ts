@@ -18,6 +18,17 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  // One official address: send www.parsonsdigital.com to parsonsdigital.com (308, keeps the path).
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.parsonsdigital.com" }],
+        destination: "https://parsonsdigital.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

@@ -10,11 +10,13 @@ import Faq from '@/components/sections/Faq';
 import Shop from '@/components/sections/shop/Shop';
 import Genie from '@/components/genie/Genie';
 import OrderSheet from '@/components/order/OrderSheet';
+import { homeJsonLd } from '@/lib/structured-data';
 
 export const metadata: Metadata = {
   title: 'Parsons Digital — Web Design for Service Businesses',
   description:
     'I build clean, fast websites for local businesses — from a single landing page to a fully custom build with booking, payments, or a chatbot.',
+  alternates: { canonical: '/' },
 };
 
 function Divider() {
@@ -24,6 +26,10 @@ function Divider() {
 export default function Home() {
   return (
     <main className="bg-[#1e2530]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd).replace(/</g, '\\u003c') }}
+      />
       <div className="md:hidden">
         <MobileHero />
       </div>
