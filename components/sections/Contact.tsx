@@ -16,9 +16,9 @@ export default function Contact() {
 
         <div className="relative z-10">
           <span style={{
-            fontSize: '9px', fontWeight: 800, color: 'rgba(8,145,178,0.4)',
+            fontSize: '9px', fontWeight: 800, color: 'rgba(8,145,178,0.5)',
             letterSpacing: '0.22em', textTransform: 'uppercase',
-            display: 'block', textAlign: 'center', marginBottom: '20px',
+            display: 'block', textAlign: 'center', marginBottom: '10px',
           }}>
             07 — Get in touch
           </span>

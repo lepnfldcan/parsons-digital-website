@@ -137,7 +137,8 @@ export default function ShopTile({ item, variant, scope }: { item: ShopItem; var
             {item.tagline}
           </p>
         )}
-        <div className="flex items-center gap-3 flex-wrap">
+        {/* Hero: keep clear of the "How it works" button that sits at the right of this row */}
+        <div className="flex items-center gap-3 flex-wrap" style={hero ? { paddingRight: '124px' } : undefined}>
           <OrderButton item={item} size={variant} />
           {item.separately && hero && (
             <span className="text-[12px] text-[#7a8494]">

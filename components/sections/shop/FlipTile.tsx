@@ -65,7 +65,8 @@ export default function FlipTile({ item, compact = false, iconOnly = false, chil
             aria-label={`See how ${item.name} works`}
             className="absolute z-20 inline-flex items-center gap-1.5 rounded-full text-[#f4f3f0] hover:bg-[rgba(244,243,240,0.14)] transition-colors"
             style={{
-              right: compact ? '10px' : '16px', bottom: compact ? '10px' : '16px',
+              // The labelled (hero) button lines up with the Order row instead of sitting below it.
+              right: compact ? '10px' : iconOnly ? '16px' : '28px', bottom: compact ? '10px' : iconOnly ? '16px' : '35px',
               padding: compact || iconOnly ? '7px' : '6px 11px 6px 9px', fontSize: '11.5px', fontWeight: 600,
               background: 'rgba(244,243,240,0.06)', border: '1px solid rgba(244,243,240,0.14)',
             }}

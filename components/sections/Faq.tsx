@@ -31,15 +31,15 @@ export default function Faq() {
     <section id="faq" className="max-w-[1200px] mx-auto">
 
       {/* MOBILE ONLY */}
-      <div className="md:hidden py-[80px] px-8">
+      <div className="md:hidden py-[80px] px-6">
         <span style={{
           fontSize: '9px',
           fontWeight: 800,
-          color: 'rgba(8,145,178,0.4)',
+          color: 'rgba(8,145,178,0.5)',
           letterSpacing: '0.22em',
           textTransform: 'uppercase',
           display: 'block',
-          marginBottom: '24px',
+          marginBottom: '10px',
         }}>
           06 — FAQ
         </span>

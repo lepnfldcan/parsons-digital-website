@@ -7,13 +7,13 @@ export default function WhyMe() {
     <section id="about" className="max-w-[1200px] mx-auto">
 
       {/* MOBILE ONLY — md and below */}
-      <div className="md:hidden py-[80px] px-8" style={{ overflow: 'visible' }}>
+      <div className="md:hidden py-[80px] px-6" style={{ overflow: 'visible' }}>
 
         {/* Section label — Fix 6: single line */}
         <span style={{
           fontSize: '9px',
           fontWeight: 800,
-          color: 'rgba(8,145,178,0.4)',
+          color: 'rgba(8,145,178,0.5)',
           letterSpacing: '0.22em',
           textTransform: 'uppercase',
           display: 'block',

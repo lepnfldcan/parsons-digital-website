@@ -12,7 +12,7 @@ export default function CaseStudy() {
         <span style={{
           fontSize: '9px',
           fontWeight: 800,
-          color: 'rgba(8,145,178,0.4)',
+          color: 'rgba(8,145,178,0.5)',
           letterSpacing: '0.22em',
           textTransform: 'uppercase',
           display: 'block',

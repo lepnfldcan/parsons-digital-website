@@ -31,17 +31,17 @@ export default function HowItWorks() {
     <section id="process" className="max-w-[1200px] mx-auto">
 
       {/* MOBILE ONLY — vertical timeline */}
-      <div className="md:hidden py-[80px] px-8">
+      <div className="md:hidden py-[80px] px-6">
 
         {/* Section label — Fix 1: single line */}
         <span style={{
           fontSize: '9px',
           fontWeight: 800,
-          color: 'rgba(8,145,178,0.4)',
+          color: 'rgba(8,145,178,0.5)',
           letterSpacing: '0.22em',
           textTransform: 'uppercase',
           display: 'block',
-          marginBottom: '24px',
+          marginBottom: '10px',
         }}>
           05 — Process
         </span>
@@ -114,21 +114,23 @@ export default function HowItWorks() {
         </RevealWrapper>
 
         <div className="grid grid-cols-4 gap-0 relative">
-          {/* Connecting line across the top */}
+          {/* Connecting line — runs through the dot centres, first dot to last, fading out at the end */}
           <div
-            className="absolute top-[20px] pointer-events-none"
+            className="absolute pointer-events-none"
             style={{
-              left: '10%',
-              right: '10%',
+              top: '8px',
+              left: '5px',
+              right: 'calc(25% - 5px)',
               height: '1px',
-              background: 'linear-gradient(90deg, transparent, rgba(8,145,178,0.3), rgba(8,145,178,0.3), transparent)',
+              background: 'linear-gradient(90deg, rgba(8,145,178,0.35), rgba(8,145,178,0.35) 85%, rgba(8,145,178,0.1))',
             }}
           />
 
           {steps.map((step, index) => (
             <RevealWrapper key={step.num} delay={STEP_DELAYS[index]}>
-              <div className="px-6 relative">
-                <div className="flex items-center gap-2 text-[11px] font-extrabold text-[#0891b2] tracking-[0.06em] mb-5">
+              <div className="pr-8 relative">
+                {/* Section-coloured backing so the timeline passes behind the dot + number */}
+                <div className="flex w-fit items-center gap-2 text-[11px] font-extrabold text-[#0891b2] tracking-[0.06em] mb-5 bg-[#1e2530] pr-2.5">
                   <div className="w-2.5 h-2.5 rounded-full bg-[#0891b2] flex-shrink-0" />
                   {step.num}
                 </div>
