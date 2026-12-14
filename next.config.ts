@@ -1,5 +1,10 @@
 import type { NextConfig } from "next";
 
+const SITE = "https://parsonsdigital.com";
+
+// Vercel sets VERCEL_ENV at build time: "production", "preview" or "development".
+const vercelEnv = process.env.VERCEL_ENV;
+
 const securityHeaders = [
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -18,22 +23,32 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
-  // One official address: send www.parsonsdigital.com to parsonsdigital.com (308, keeps the path).
+  // One official address: https://parsonsdigital.com.
+  // Permanent (308) redirects keep the path, and Next.js passes the query string through.
   async redirects() {
+    // Host values are patterns; Vercel only routes this project's own domains here.
+    const toApex = (host: string) => ({
+      source: "/:path*",
+      has: [{ type: "host" as const, value: host }],
+      destination: `${SITE}/:path*`,
+      permanent: true,
+    });
     return [
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: "www.parsonsdigital.com" }],
-        destination: "https://parsonsdigital.com/:path*",
-        permanent: true,
-      },
+      toApex("www.parsonsdigital.com"),
+      // Production also answers on *.vercel.app addresses. Send those to the real domain too,
+      // but only for production builds, so preview deployments keep working on their own URLs.
+      ...(vercelEnv === "production" ? [toApex(".*\\.vercel\\.app")] : []),
     ];
   },
   async headers() {
     return [
       {
         source: "/(.*)",
-        headers: securityHeaders,
+        headers: [
+          ...securityHeaders,
+          // Keep preview deployments out of search results.
+          ...(vercelEnv === "preview" ? [{ key: "X-Robots-Tag", value: "noindex" }] : []),
+        ],
       },
     ];
   },

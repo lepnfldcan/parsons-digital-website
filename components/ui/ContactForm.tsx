@@ -11,7 +11,7 @@ type FormState = 'idle' | 'loading' | 'error';
 const opt = (label: string, price: string) => ({ value: `${label} (${price})`, label: `${label} — ${price}` });
 const SERVICE_GROUPS = [
   { label: 'Custom websites', options: Object.values(WEBSITE_TIERS).map((t) => opt(t.name, t.price)) },
-  { label: 'Small digital fixes', options: SHOP_ITEMS.map((i) => opt(i.name, i.price)) },
+  { label: 'Small digital fixes', options: SHOP_ITEMS.map((i) => opt(i.name, i.regularPrice ? `${i.price} founding` : i.price)) },
   { label: 'Power-ups', options: ONE_TIME_POWER_UPS.map((p) => opt(p.label, p.price)) },
   { label: 'Monthly', options: MONTHLY_POWER_UPS.map((p) => opt(p.label, p.price)) },
   { label: 'Something else', options: [{ value: 'Not sure yet', label: 'Not sure yet — help me choose' }, { value: 'Other', label: 'Something else' }] },

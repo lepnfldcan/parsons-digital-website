@@ -14,6 +14,7 @@ const PALETTES: Record<ShopIconKey, Palette> = {
   glowup: { light: '#ffb0cf', base: '#d62976', dark: '#962fbf' }, // Instagram pink → purple
   shield: { light: '#a9f5d6', base: '#34d399', dark: '#0d7a55' },
   landing: { light: '#c3dcff', base: '#60a5fa', dark: '#2253b8' },
+  quickfix: { light: '#ffc99a', base: '#ff8a3d', dark: '#b4440f' },
 };
 
 function Clay({ id, scope, children }: { id: ShopIconKey; scope: string; children: (fill: string, g: string) => ReactNode }) {
@@ -140,15 +141,31 @@ function Landing({ scope }: { scope: string }) {
   );
 }
 
+function QuickFix({ scope }: { scope: string }) {
+  return (
+    <Clay id="quickfix" scope={scope}>
+      {(fill, g) => (
+        <>
+          <circle cx="60" cy="58" r="44" fill={fill} />
+          {/* Lightning bolt: fast fix */}
+          <path d="M66 22L38 64h20l-6 34 30-46H62z" fill="#fff6ee" stroke="#b4440f" strokeWidth="2.5" strokeLinejoin="round" />
+          <Gloss g={g} cx={42} cy={30} rx={12} ry={4.5} />
+        </>
+      )}
+    </Clay>
+  );
+}
+
 const ICONS: Record<ShopIconKey, (p: { scope: string }) => ReactNode> = {
   tapgo: TapGo,
   getfound: GetFound,
   glowup: GlowUp,
   shield: Shield,
   landing: Landing,
+  quickfix: QuickFix,
 };
 
-/** `scope` keeps SVG ids unique when the same icon renders in both mobile and desktop trees. */
+/** `scope` keeps SVG gradient/filter ids unique when the same icon renders more than once. */
 export default function ShopIcon({ icon, scope }: { icon: ShopIconKey; scope: string }) {
   const Icon = ICONS[icon];
   return <Icon scope={scope} />;

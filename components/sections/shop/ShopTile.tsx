@@ -2,40 +2,55 @@ import ShopIcon from '@/components/sections/shop/ShopIcons';
 import type { ShopItem } from '@/lib/shop';
 import OrderLink from '@/components/order/OrderButton';
 
-type Variant = 'hero' | 'tile' | 'compact';
+/**
+ * hero: the big bestseller tile.
+ * tile: compact 2-up tile on phones, full bento tile from md.
+ * wide: full-width row (Quick Fix) with the founding price next to the struck-through regular price.
+ */
+export type ShopTileVariant = 'hero' | 'tile' | 'wide';
 
 const toNumber = (price: string) => Number(price.replace(/[^0-9.]/g, ''));
 
-function PriceTag({ price, size }: { price: string; size: Variant }) {
-  const big = size === 'hero';
+const cardStyle = {
+  background: 'linear-gradient(165deg, rgba(244,243,240,0.06) 0%, rgba(244,243,240,0.02) 100%)',
+  border: '1px solid rgba(244,243,240,0.09)',
+  boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.05)',
+  transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
+} as const;
+
+const glass = {
+  background: 'rgba(244,243,240,0.08)',
+  border: '1px solid rgba(244,243,240,0.14)',
+  backdropFilter: 'blur(10px)',
+  WebkitBackdropFilter: 'blur(10px)',
+} as const;
+
+function PriceTag({ price, hero }: { price: string; hero: boolean }) {
   return (
     <span
-      className="absolute z-10 inline-flex items-center"
-      style={{
-        top: big ? '24px' : '16px', right: big ? '24px' : '16px',
-        padding: big ? '7px 14px' : size === 'compact' ? '3px 9px' : '5px 11px',
-        borderRadius: '9999px',
-        background: 'rgba(244,243,240,0.08)', color: '#f4f3f0',
-        border: '1px solid rgba(244,243,240,0.14)',
-        backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)',
-        fontWeight: 700, fontSize: big ? '18px' : size === 'compact' ? '12.5px' : '14px', letterSpacing: '-0.01em',
-      }}
+      className={`absolute z-10 inline-flex items-center rounded-full text-[#f4f3f0] font-bold tracking-[-0.01em] ${
+        hero
+          ? 'top-6 right-6 px-3.5 py-[7px] text-[18px]'
+          : 'top-4 right-4 px-[9px] py-[3px] text-[12.5px] md:px-[11px] md:py-[5px] md:text-[14px]'
+      }`}
+      style={glass}
     >
       {price}
     </span>
   );
 }
 
-function OrderButton({ item, size }: { item: ShopItem; size: Variant }) {
+function OrderButton({ item, variant }: { item: ShopItem; variant: ShopTileVariant }) {
+  const size =
+    variant === 'hero'
+      ? 'px-5 py-[11px] text-[13px]'
+      : variant === 'wide'
+      ? 'px-[15px] py-2 text-[13px]'
+      : 'px-3 py-[7px] text-[12px] md:px-[15px] md:py-2 md:text-[13px]';
   return (
     <OrderLink
       item={item}
-      className="relative z-10 inline-flex items-center justify-center gap-2 font-semibold text-white no-underline bg-[#0891b2] hover:bg-[#0779a0] transition-colors duration-200"
-      style={{
-        padding: size === 'hero' ? '11px 20px' : size === 'compact' ? '7px 12px' : '8px 15px',
-        fontSize: size === 'compact' ? '12px' : '13px',
-        borderRadius: '8px',
-      }}
+      className={`relative z-10 inline-flex items-center justify-center gap-2 rounded-lg font-semibold text-white no-underline bg-[#0891b2] hover:bg-[#0779a0] transition-colors duration-200 ${size}`}
     >
       Order
       <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -45,24 +60,10 @@ function OrderButton({ item, size }: { item: ShopItem; size: Variant }) {
   );
 }
 
-export default function ShopTile({ item, variant, scope }: { item: ShopItem; variant: Variant; scope: 'm' | 'd' }) {
-  const hero = variant === 'hero';
-  const compact = variant === 'compact';
-  const iconSize = hero ? 'clamp(160px, 14vw, 200px)' : compact ? '62px' : '80px';
-
+/** Coloured stage glow behind the icon + hover ring in the item colour. */
+function Decor({ item, hero }: { item: ShopItem; hero: boolean }) {
   return (
-    <article
-      className="shop-card group relative h-full overflow-hidden flex flex-col transition-[transform,border-color] duration-500 hover:-translate-y-1"
-      style={{
-        borderRadius: compact ? '16px' : '20px',
-        padding: hero ? '28px' : compact ? '16px' : '22px',
-        background: 'linear-gradient(165deg, rgba(244,243,240,0.06) 0%, rgba(244,243,240,0.02) 100%)',
-        border: '1px solid rgba(244,243,240,0.09)',
-        boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.05)',
-        transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
-      }}
-    >
-      {/* Coloured stage glow behind the icon */}
+    <>
       <div
         aria-hidden="true"
         className="absolute pointer-events-none transition-opacity duration-500 opacity-70 group-hover:opacity-100"
@@ -72,14 +73,78 @@ export default function ShopTile({ item, variant, scope }: { item: ShopItem; var
           filter: 'blur(10px)',
         }}
       />
-      {/* Hover ring in the item colour */}
       <div
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500"
         style={{ borderRadius: 'inherit', boxShadow: `inset 0 0 0 1px ${item.accent}40` }}
       />
+    </>
+  );
+}
 
-      <PriceTag price={item.price} size={variant} />
+function Icon({ item, className }: { item: ShopItem; className: string }) {
+  return (
+    <div className={`relative z-[5] ${className}`}>
+      <div className="shop-icon w-full h-full">
+        <ShopIcon icon={item.icon} scope="shop" />
+      </div>
+    </div>
+  );
+}
+
+/** Wide row: icon, then name + what's included, then founding price (regular price struck through) + Order. */
+function WideTile({ item }: { item: ShopItem }) {
+  return (
+    <article
+      className="shop-card group relative overflow-hidden flex flex-col gap-3 md:flex-row md:items-center md:gap-6 rounded-2xl md:rounded-[20px] p-4 md:py-5 md:px-[22px] transition-[transform,border-color] duration-500 hover:-translate-y-1"
+      style={cardStyle}
+    >
+      <Decor item={item} hero={false} />
+      <Icon item={item} className="shrink-0 w-[62px] h-[62px] md:w-20 md:h-20" />
+
+      <div className="relative z-10 flex-1 min-w-0">
+        <h3 className="text-[15px] md:text-[18px] font-extrabold text-[#f4f3f0] tracking-[-0.02em] leading-[1.15] mb-1 md:mb-1.5">
+          {item.name}
+        </h3>
+        <p className="text-[11.5px] md:text-[13px] font-light leading-[1.55] text-[rgba(244,243,240,0.6)] md:max-w-[560px]">
+          {item.tagline}
+        </p>
+      </div>
+
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 md:flex-col md:items-end md:justify-center md:gap-2 md:shrink-0 md:text-right">
+        <div>
+          <div className="flex items-baseline gap-2 md:justify-end">
+            <span className="text-[22px] md:text-[26px] font-extrabold text-[#f4f3f0] tracking-[-0.02em] leading-none">{item.price}</span>
+            {item.regularPrice && (
+              <span className="text-[13px] md:text-[14px] font-medium text-[#7a8494] line-through">
+                <span className="sr-only">Regular price </span>{item.regularPrice}
+              </span>
+            )}
+            <span className="text-[10.5px] font-semibold tracking-[0.08em] text-[#7a8494]">USD</span>
+          </div>
+          {item.foundingNote && (
+            <div className="mt-1 text-[11px] font-medium text-[#ffb37a]">{item.foundingNote}</div>
+          )}
+        </div>
+        <OrderButton item={item} variant="wide" />
+      </div>
+    </article>
+  );
+}
+
+export default function ShopTile({ item, variant }: { item: ShopItem; variant: ShopTileVariant }) {
+  if (variant === 'wide') return <WideTile item={item} />;
+  const hero = variant === 'hero';
+
+  return (
+    <article
+      className={`shop-card group relative h-full overflow-hidden flex flex-col transition-[transform,border-color] duration-500 hover:-translate-y-1 ${
+        hero ? 'rounded-[20px] p-7' : 'rounded-2xl p-4 md:rounded-[20px] md:p-[22px]'
+      }`}
+      style={cardStyle}
+    >
+      <Decor item={item} hero={hero} />
+      <PriceTag price={item.price} hero={hero} />
 
       {item.badge && (
         <span
@@ -97,19 +162,24 @@ export default function ShopTile({ item, variant, scope }: { item: ShopItem; var
       )}
 
       {/* Icon */}
-      <div className={`relative z-[5] ${hero ? 'my-auto self-center' : 'mb-3'}`} style={{ width: iconSize, height: iconSize }}>
-        <div className={`w-full h-full ${hero ? 'shop-idle' : ''}`}>
-          <div className="shop-icon w-full h-full">
-            <ShopIcon icon={item.icon} scope={`${scope}-${variant}`} />
+      {hero ? (
+        <div className="relative z-[5] my-auto self-center w-[clamp(160px,14vw,200px)] h-[clamp(160px,14vw,200px)]">
+          <div className="w-full h-full shop-idle">
+            <div className="shop-icon w-full h-full">
+              <ShopIcon icon={item.icon} scope="shop-hero" />
+            </div>
           </div>
         </div>
-      </div>
+      ) : (
+        <Icon item={item} className="mb-3 w-[62px] h-[62px] md:w-20 md:h-20" />
+      )}
 
       {/* Content */}
       <div className={`relative z-10 ${hero ? 'mt-4' : 'mt-auto'}`}>
         <h3
-          className="font-extrabold text-[#f4f3f0] tracking-[-0.02em] leading-[1.15]"
-          style={{ fontSize: hero ? '28px' : compact ? '15px' : '18px', marginBottom: compact ? '4px' : '6px' }}
+          className={`font-extrabold text-[#f4f3f0] tracking-[-0.02em] leading-[1.15] ${
+            hero ? 'text-[28px] mb-1.5' : 'text-[15px] mb-1 md:text-[18px] md:mb-1.5'
+          }`}
         >
           {item.name}
         </h3>
@@ -132,23 +202,27 @@ export default function ShopTile({ item, variant, scope }: { item: ShopItem; var
             ))}
           </ul>
         )}
-        {!compact && !(hero && item.includes) && (
-          <p className="font-light leading-[1.55]" style={{ fontSize: hero ? '15px' : '13px', color: 'rgba(244,243,240,0.6)', marginBottom: '14px', maxWidth: hero ? '400px' : undefined }}>
+        {!(hero && item.includes) && (
+          <p
+            className={`font-light leading-[1.55] text-[rgba(244,243,240,0.6)] ${
+              hero ? 'text-[15px] mb-3.5 max-w-[400px]' : 'text-[11.5px] mb-3 md:text-[13px] md:mb-3.5'
+            }`}
+          >
             {item.tagline}
           </p>
         )}
         {/* Hero: keep clear of the "How it works" button that sits at the right of this row */}
-        <div className="flex items-center gap-3 flex-wrap" style={hero ? { paddingRight: '124px' } : undefined}>
-          <OrderButton item={item} size={variant} />
+        <div className={`flex items-center gap-3 flex-wrap ${hero ? 'pr-[124px]' : ''}`}>
+          <OrderButton item={item} variant={variant} />
           {item.separately && hero && (
             <span className="text-[12px] text-[#7a8494]">
               Bundle · <span className="line-through">{item.separately}</span> separately
             </span>
           )}
-          {item.separately && variant === 'tile' && (
+          {item.separately && !hero && (
             <span
-              className="font-bold"
-              style={{ fontSize: compact ? '10.5px' : '11.5px', padding: '3px 8px', borderRadius: '8px', color: '#ffe2a3', background: 'rgba(245,181,68,0.14)', border: '1px solid rgba(245,181,68,0.3)' }}
+              className="font-bold text-[10.5px] md:text-[11.5px]"
+              style={{ padding: '3px 8px', borderRadius: '8px', color: '#ffe2a3', background: 'rgba(245,181,68,0.14)', border: '1px solid rgba(245,181,68,0.3)' }}
             >
               Save ${toNumber(item.separately) - toNumber(item.price)}
             </span>

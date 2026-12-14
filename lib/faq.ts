@@ -1,7 +1,12 @@
 export interface FaqItem {
   q: string;
   a: string;
+  /** Extra line shown as its own paragraph under the answer (and included in the FAQPage JSON-LD). */
+  note?: string;
 }
+
+/** The full answer text, exactly as it reads on the page. Used for the FAQPage structured data. */
+export const faqAnswerText = (item: FaqItem) => (item.note ? `${item.a} ${item.note}` : item.a);
 
 export const faqs: FaqItem[] = [
   {
@@ -15,6 +20,7 @@ export const faqs: FaqItem[] = [
   {
     q: 'How does payment work?',
     a: 'A 50% deposit books your spot, and the rest is due when your site goes live. Prices are in US dollars.',
+    note: 'Canadian clients pay in CAD: Quick Fix $39 CAD (founding price), booking setup $129 CAD.',
   },
   {
     q: "What if I don't love the first design?",
@@ -31,5 +37,9 @@ export const faqs: FaqItem[] = [
   {
     q: 'Do you work with clients outside Mexico?',
     a: 'Yes. I work remotely with businesses across Canada, the US and Mexico, by email, video or WhatsApp.',
+  },
+  {
+    q: 'How long do founding prices last?',
+    a: 'Founding prices are for my first 10 small-fix clients and my next 3 website clients. Once those spots are filled, regular prices apply.',
   },
 ];

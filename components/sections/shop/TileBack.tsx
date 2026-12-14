@@ -34,14 +34,14 @@ function TapGoDemo() {
   );
 }
 
-export default function TileBack({ item, compact, onBack }: { item: ShopItem; compact: boolean; onBack: () => void }) {
-  const tapgo = item.icon === 'tapgo' && !compact;
+/** `small`: compact on phones, full size from md (all tiles except the hero). */
+export default function TileBack({ item, small, onBack }: { item: ShopItem; small: boolean; onBack: () => void }) {
+  const tapgo = item.icon === 'tapgo' && !small;
   const parts = item.backPoints ?? item.includes ?? item.tagline.replace(/\.$/, '').split(/\s\+\s|,\s/);
   return (
     <div
-      className="min-h-full flex flex-col"
+      className={`min-h-full flex flex-col ${small ? 'rounded-2xl p-3.5 md:rounded-[20px] md:p-[22px]' : 'rounded-[20px] p-[22px]'}`}
       style={{
-        borderRadius: compact ? '16px' : '20px', padding: compact ? '14px' : '22px',
         background: `linear-gradient(165deg, ${item.accent}14 0%, rgba(30,37,48,0.97) 45%)`,
         border: '1px solid rgba(244,243,240,0.1)',
       }}
@@ -49,7 +49,7 @@ export default function TileBack({ item, compact, onBack }: { item: ShopItem; co
       <div className="flex items-start justify-between gap-2 mb-1">
         <div>
           <div className="text-[10px] font-medium tracking-[0.14em] uppercase text-[#7a8494] mb-0.5">How it works</div>
-          <div className="font-extrabold text-[#f4f3f0] tracking-[-0.02em] leading-[1.2]" style={{ fontSize: compact ? '14px' : '18px' }}>{item.name}</div>
+          <div className={`font-extrabold text-[#f4f3f0] tracking-[-0.02em] leading-[1.2] ${small ? 'text-[14px] md:text-[18px]' : 'text-[18px]'}`}>{item.name}</div>
         </div>
         <button
           type="button"
@@ -68,7 +68,7 @@ export default function TileBack({ item, compact, onBack }: { item: ShopItem; co
       <div className={tapgo ? 'flex flex-col' : 'contents'}>
       <ul className="flex flex-col gap-2 mt-3 mb-5">
         {parts.map((p) => (
-          <li key={p} className="flex items-start gap-2 leading-[1.4]" style={{ fontSize: compact ? '11.5px' : '13px', color: 'rgba(244,243,240,0.85)' }}>
+          <li key={p} className={`flex items-start gap-2 leading-[1.4] text-[rgba(244,243,240,0.85)] ${small ? 'text-[11.5px] md:text-[13px]' : 'text-[13px]'}`}>
             <span aria-hidden="true" style={{ color: item.accent, fontWeight: 800 }}>✓</span>
             {p.charAt(0).toUpperCase() + p.slice(1)}
           </li>
@@ -79,12 +79,13 @@ export default function TileBack({ item, compact, onBack }: { item: ShopItem; co
       <div className="mt-auto pt-4 flex items-center justify-between gap-3" style={{ borderTop: '1px solid rgba(244,243,240,0.08)' }}>
         <OrderLink
           item={item}
-          className="inline-flex items-center gap-2 font-semibold text-white no-underline bg-[#0891b2] hover:bg-[#0779a0] transition-colors"
-          style={{ padding: compact ? '6px 11px' : '8px 14px', fontSize: compact ? '11.5px' : '12.5px', borderRadius: '8px' }}
+          className={`inline-flex items-center gap-2 rounded-lg font-semibold text-white no-underline bg-[#0891b2] hover:bg-[#0779a0] transition-colors ${
+            small ? 'px-[11px] py-1.5 text-[11.5px] md:px-3.5 md:py-2 md:text-[12.5px]' : 'px-3.5 py-2 text-[12.5px]'
+          }`}
         >
           Order · {item.price}
         </OrderLink>
-        {!compact && <span className="text-[11px] text-[#7a8494] whitespace-nowrap">Done in ~48h</span>}
+        <span className={`text-[11px] text-[#7a8494] whitespace-nowrap ${small ? 'hidden md:inline' : ''}`}>Done in ~48h</span>
       </div>
       </div>
     </div>
