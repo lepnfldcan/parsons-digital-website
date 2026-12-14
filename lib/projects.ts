@@ -7,12 +7,11 @@ export type Project = {
   heading: string[];
   body: string;
   tags: ProjectTag[];
-  /** Up to 3 tags shown in the mobile scroll row. */
-  mobileTags: ProjectTag[];
   quote?: { text: string; attribution: string };
   /** Short project story, shown like the quote (no quote marks, not italic) when there's no client quote yet. */
   story?: string;
-  href: string;
+  /** Live site. Leave out while a site isn't launched yet: the card shows "Launching soon" and no links. */
+  href?: string;
   /** Address shown in the browser frame. */
   displayUrl: string;
   /** Desktop screenshot (1440×900) of a section that isn't in the hero. */
@@ -31,11 +30,6 @@ export const PROJECTS: Project[] = [
       { label: 'Booking Integration' },
       { label: 'SEO + OpenGraph' },
       { label: 'Vercel Deployment' },
-    ],
-    mobileTags: [
-      { label: 'Next.js', highlight: true },
-      { label: 'Booking Integration' },
-      { label: 'SEO + OpenGraph' },
     ],
     quote: {
       text: 'I was overwhelmed with decisions and unable to see the forest through the trees. Liam built my website, Google Workspace to be HIPAA compliant, all the integrations, my logo, branding — and handled every ‘can you help me with…?’ along the way. I don’t know where I would be without him.',
@@ -57,13 +51,9 @@ export const PROJECTS: Project[] = [
       { label: 'Local SEO' },
       { label: 'Vercel Deployment' },
     ],
-    mobileTags: [
-      { label: 'Next.js', highlight: true },
-      { label: 'Full Redesign' },
-      { label: 'Local SEO' },
-    ],
     story: 'Dr. Zoe Wilkinson took over a clinic with decades of community trust, and a website that hadn’t changed since 2011. She wanted a fresh, modern look that still felt like the same neighbourhood practice Pinellas County families have relied on for years.',
-    href: 'https://northwest-vet-clinic.vercel.app',
+    // TODO: add href with the real domain (https://northwestvetclinic.com?) once the redesign launches.
+    // Until then the card shows "Launching soon" instead of "Visit the site".
     displayUrl: 'northwestvetclinic.com',
     shot: { src: '/work-northwest-vet-cat-v2.jpg', alt: 'Northwest Veterinary Clinic website: We know your pet by name section' },
   },

@@ -1,11 +1,16 @@
 import { CONTACT } from '@/lib/contact';
 
-export type ShopIconKey = 'tapgo' | 'getfound' | 'glowup' | 'shield' | 'landing';
+export type ShopIconKey = 'tapgo' | 'getfound' | 'glowup' | 'shield' | 'landing' | 'quickfix';
 
 export type ShopItem = {
   id: string;
   name: string;
+  /** What's charged. With regularPrice set, this is the founding price. */
   price: string;
+  /** Regular price, shown struck through next to the founding price. */
+  regularPrice?: string;
+  /** Who the founding price is for, shown under the price. */
+  foundingNote?: string;
   /** Bundles show what the parts cost separately. */
   separately?: string;
   /** "What they get" — from the Mini-Services Menu doc. */
@@ -20,7 +25,10 @@ export type ShopItem = {
   backPoints?: string[];
 };
 
-/** Top 5 from the Mini-Services Menu. First item is the bestseller hero tile. */
+/**
+ * Top 5 from the Mini-Services Menu, then Quick Fix. First item is the bestseller hero tile,
+ * the next four fill the bento grid, and Quick Fix is the wide row underneath (see Shop.tsx).
+ */
 export const SHOP_ITEMS: ShopItem[] = [
   {
     id: 'tap-and-go',
@@ -68,7 +76,21 @@ export const SHOP_ITEMS: ShopItem[] = [
     icon: 'landing',
     accent: '#60a5fa',
   },
+  {
+    id: 'quick-fix',
+    name: 'Quick Fix',
+    price: '$29',
+    regularPrice: '$79',
+    foundingNote: 'Founding price for my first 10 clients',
+    tagline: 'I fix a broken booking link or button, a phone or text link that doesn’t work, or a wrong map or review link, done in about 48 hours.',
+    icon: 'quickfix',
+    accent: '#ff8a3d',
+    backPoints: ['A broken booking link or button', 'A phone or text link that doesn’t work', 'A wrong map or review link'],
+  },
 ];
+
+/** Shop items that get the wide row under the bento grid instead of a tile. */
+export const WIDE_SHOP_ITEM_IDS = ['quick-fix'];
 
 export function orderLink(item: { name: string; price: string }) {
   const text = `Hi Liam! I'd like to order ${item.name} (${item.price}).`;

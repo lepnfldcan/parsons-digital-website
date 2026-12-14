@@ -1,10 +1,12 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import { pageUrls } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Message Sent — Parsons Digital',
   description: 'Your message has been received.',
   robots: { index: false, follow: false },
+  ...pageUrls('/thank-you'),
 };
 
 export default function ThankYou() {

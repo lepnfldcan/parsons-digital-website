@@ -1,9 +1,10 @@
 import { CONTACT } from '@/lib/contact';
-import { faqs } from '@/lib/faq';
+import { faqs, faqAnswerText } from '@/lib/faq';
 
 const SITE = `https://${CONTACT.website}`;
 
 // JSON-LD for the homepage: who the business is, plus the FAQ so Google can show it as a rich result.
+// The FAQPage is built from the same lib/faq.ts data the visible FAQ renders, so the two always match word for word.
 // Organization (not LocalBusiness) because the street address is intentionally hidden.
 export const homeJsonLd = {
   '@context': 'https://schema.org',
@@ -40,7 +41,7 @@ export const homeJsonLd = {
       mainEntity: faqs.map((f) => ({
         '@type': 'Question',
         name: f.q,
-        acceptedAnswer: { '@type': 'Answer', text: f.a },
+        acceptedAnswer: { '@type': 'Answer', text: faqAnswerText(f) },
       })),
     },
   ],

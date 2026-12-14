@@ -6,6 +6,7 @@ import {
 import Nav from '@/components/layout/Nav';
 import MobileNav from '@/components/layout/MobileNav';
 import Footer from '@/components/layout/Footer';
+import { siteMetadata } from '@/lib/seo';
 import './globals.css';
 
 const jakarta = PlusJakartaSans({
@@ -21,20 +22,7 @@ const syne = Syne({
   fallback: ['system-ui', 'sans-serif'],
 });
 
-export const metadata: Metadata = {
-  title: 'Parsons Digital | Web Design & Digital Services',
-  description:
-    'I build websites for service businesses. Clean, mobile-ready, secure, and yours to keep.',
-  metadataBase: new URL('https://parsonsdigital.com'),
-  openGraph: {
-    url: 'https://parsonsdigital.com',
-    title: 'Parsons Digital | Web Design & Digital Services',
-    description:
-      'I build websites for service businesses. Clean, mobile-ready, secure, and yours to keep.',
-    type: 'website',
-    siteName: 'Parsons Digital',
-  },
-};
+export const metadata: Metadata = siteMetadata;
 
 export default function RootLayout({
   children,

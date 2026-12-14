@@ -30,13 +30,12 @@ export function ClayCoin({ glyph, accent, size = 44 }: { glyph: PowerUpGlyph; ac
   );
 }
 
-export function PowerUpCard({ item, compact = false }: { item: PowerUp; compact?: boolean }) {
+/** Power-up card: compact on phones (2-up), full size from md (4-up). */
+export function PowerUpCard({ item }: { item: PowerUp }) {
   return (
     <div
-      className="shop-card group relative h-full flex flex-col gap-3 transition-[transform,border-color] duration-500 hover:-translate-y-0.5"
+      className="shop-card group relative h-full flex flex-col gap-3 p-3.5 rounded-[14px] md:p-[18px] md:rounded-2xl transition-[transform,border-color] duration-500 hover:-translate-y-0.5"
       style={{
-        padding: compact ? '14px' : '18px',
-        borderRadius: compact ? '14px' : '16px',
         background: 'rgba(244,243,240,0.035)',
         border: '1px solid rgba(244,243,240,0.08)',
         transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
@@ -48,22 +47,20 @@ export function PowerUpCard({ item, compact = false }: { item: PowerUp; compact?
         style={{ borderRadius: 'inherit', boxShadow: `inset 0 0 0 1px ${item.accent}40` }}
       />
       <div className="flex items-start justify-between gap-3">
-        <ClayCoin glyph={item.glyph} accent={item.accent} size={compact ? 32 : 38} />
+        <span className="md:hidden"><ClayCoin glyph={item.glyph} accent={item.accent} size={32} /></span>
+        <span className="hidden md:inline-flex"><ClayCoin glyph={item.glyph} accent={item.accent} size={38} /></span>
         <span
-          className="font-bold tracking-[-0.01em] text-[#f4f3f0]"
-          style={{
-            fontSize: compact ? '12px' : '13px', padding: compact ? '3px 8px' : '4px 10px', borderRadius: '9999px',
-            background: 'rgba(244,243,240,0.08)', border: '1px solid rgba(244,243,240,0.14)', whiteSpace: 'nowrap',
-          }}
+          className="font-bold tracking-[-0.01em] text-[#f4f3f0] whitespace-nowrap rounded-full text-[12px] px-2 py-[3px] md:text-[13px] md:px-2.5 md:py-1"
+          style={{ background: 'rgba(244,243,240,0.08)', border: '1px solid rgba(244,243,240,0.14)' }}
         >
           {item.price}
         </span>
       </div>
       <div>
-        <div className="font-bold text-[#f4f3f0] leading-[1.25]" style={{ fontSize: compact ? '13px' : '15px', marginBottom: '4px' }}>
+        <div className="font-bold text-[#f4f3f0] leading-[1.25] mb-1 text-[13px] md:text-[15px]">
           {item.label}
         </div>
-        <p className="font-light leading-[1.5]" style={{ fontSize: compact ? '11.5px' : '12.5px', color: 'rgba(244,243,240,0.55)' }}>
+        <p className="font-light leading-[1.5] text-[11.5px] md:text-[12.5px] text-[rgba(244,243,240,0.55)]">
           {item.description}
         </p>
       </div>
