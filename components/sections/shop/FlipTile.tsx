@@ -1,15 +1,16 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode, type MouseEvent } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type MouseEvent } from 'react';
 import TileBack from '@/components/sections/shop/TileBack';
 import type { ShopItem } from '@/lib/shop';
 
 export const GENIE_EVENT = 'genie:show';
 
 /**
- * Click (or Enter) flips a shop tile to its "how it works" back.
+ * Clicking anywhere on a shop tile flips it to its "how it works" back.
+ * No visible flip button (keyboard users get one on focus): the tile's border pulses softly in its accent colour to invite the tap.
  * The genie can also flip it by dispatching `genie:show` with the item id.
- * `small` tiles (everything but the hero) get an icon-only flip button and a compact back on phones.
+ * `small` tiles (everything but the hero) get a compact back on phones.
  */
 export default function FlipTile({ item, small = false, children }: { item: ShopItem; small?: boolean; children: ReactNode }) {
   const [flipped, setFlipped] = useState(false);
@@ -59,19 +60,21 @@ export default function FlipTile({ item, small = false, children }: { item: Shop
       <div className={`flip-card ${flipped ? 'is-flipped' : ''}`}>
         <div className="flip-face relative cursor-pointer" onClick={toggleFromCard} aria-hidden={flipped}>
           {children}
+          {/* Keyboard / screen-reader flip: hidden until focused, so the tile itself stays uncluttered */}
           <button
             type="button"
             onClick={() => setFlipped(true)}
             tabIndex={flipped ? -1 : 0}
-            aria-label={`See how ${item.name} works`}
-            className={`absolute z-20 inline-flex items-center gap-1.5 rounded-full text-[#f4f3f0] text-[11.5px] font-semibold bg-[rgba(244,243,240,0.06)] border border-[rgba(244,243,240,0.14)] hover:bg-[rgba(244,243,240,0.14)] transition-colors ${
-              // The labelled (hero) button lines up with the Order row instead of sitting below it.
-              small ? 'right-2.5 bottom-2.5 md:right-4 md:bottom-4 p-[7px]' : 'right-7 bottom-[35px] pl-[9px] pr-[11px] py-1.5'
-            }`}
+            className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:z-20 focus-visible:right-3 focus-visible:top-3 focus-visible:rounded-full focus-visible:px-3 focus-visible:py-1.5 focus-visible:text-[12px] focus-visible:font-semibold focus-visible:text-[#f4f3f0] focus-visible:bg-[#1e2530] focus-visible:ring-2 focus-visible:ring-[#22c3e6]"
           >
-            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.5M13 2.5V5h-2.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            {!small && 'How it works'}
+            See how {item.name} works
           </button>
+          {/* Soft pulsing border in the tile's own colour: says "tap me" without a button */}
+          <span
+            aria-hidden="true"
+            className={`tile-pulse ${small ? 'rounded-2xl md:rounded-[20px]' : 'rounded-[20px]'}`}
+            style={{ '--pulse': item.accent, animationDelay: `${(item.id.length % 5) * 0.6}s` } as CSSProperties}
+          />
         </div>
         <div ref={backRef} className="flip-face flip-back" aria-hidden={!flipped}>
           <TileBack item={item} small={small} onBack={() => setFlipped(false)} />

@@ -264,3 +264,18 @@ a {
 .faq-item summary::-webkit-details-marker {
   display: none;
 }
+
+/* Shop tiles: soft border pulse in the tile's accent colour (set as --pulse) */
+.tile-pulse {
+  position: absolute; inset: 0; z-index: 15; pointer-events: none;
+  box-shadow: inset 0 0 0 1px var(--pulse), 0 0 18px -6px var(--pulse);
+  opacity: 0.2;
+  animation: tilePulse 4.5s ease-in-out infinite;
+  transition: opacity 0.3s;
+}
+.flip-face:hover > .tile-pulse { animation: none; opacity: 0.85; }
+@keyframes tilePulse {
+  0%, 100% { opacity: 0.08; }
+  50% { opacity: 0.45; }
+}
+@media (prefers-reduced-motion: reduce) { .tile-pulse { animation: none; opacity: 0.35; } }

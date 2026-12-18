@@ -2,7 +2,7 @@ import SectionEyebrow from '@/components/ui/SectionEyebrow';
 import RevealWrapper from '@/components/ui/RevealWrapper';
 import ShopTile from '@/components/sections/shop/ShopTile';
 import FlipTile from '@/components/sections/shop/FlipTile';
-import { PowerUpCard } from '@/components/sections/shop/PowerUps';
+import { PowerUpRow } from '@/components/sections/shop/PowerUps';
 import CarePlan from '@/components/sections/shop/CarePlan';
 import { SHOP_ITEMS, WIDE_SHOP_ITEM_IDS, ONE_TIME_POWER_UPS, MONTHLY_POWER_UPS } from '@/lib/shop';
 
@@ -56,18 +56,20 @@ export default function Shop() {
       <div className="mt-14 md:mt-20" data-genie-section="power-ups">
         <SectionEyebrow>Power-ups</SectionEyebrow>
         <h3 className="text-[22px] md:text-[24px] font-extrabold tracking-[-0.02em] text-[#f4f3f0] mb-4 md:mb-6">Plug into any site, or run on their own.</h3>
+        {/* Two plain lists with hairlines instead of eight boxed cards */}
         <RevealWrapper>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            {ONE_TIME_POWER_UPS.map((p) => <PowerUpCard key={p.id} item={p} />)}
-          </div>
-        </RevealWrapper>
-        <div className="flex items-center gap-3 mt-6 mb-2.5 md:mt-8 md:mb-4 text-[9px] md:text-[10px] font-extrabold md:font-medium tracking-[0.22em] md:tracking-[0.18em] uppercase text-[rgba(244,243,240,0.4)] md:text-[#7a8494]">
-          Monthly
-          <div aria-hidden="true" className="hidden md:block flex-1 h-px bg-[rgba(244,243,240,0.08)] max-w-[60px]" />
-        </div>
-        <RevealWrapper delay={100}>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            {MONTHLY_POWER_UPS.map((p) => <PowerUpCard key={p.id} item={p} />)}
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-14">
+            {[
+              { title: 'One-time', items: ONE_TIME_POWER_UPS },
+              { title: 'Monthly', items: MONTHLY_POWER_UPS },
+            ].map((list) => (
+              <div key={list.title} className="min-w-0">
+                <div className="text-[10px] font-medium tracking-[0.18em] uppercase text-[#7a8494] pb-1 border-b border-[rgba(244,243,240,0.1)]">{list.title}</div>
+                <ul className="list-none p-0 m-0">
+                  {list.items.map((p) => <PowerUpRow key={p.id} item={p} />)}
+                </ul>
+              </div>
+            ))}
           </div>
         </RevealWrapper>
       </div>

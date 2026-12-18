@@ -10,8 +10,6 @@ import AskWhatsApp from '@/components/order/AskWhatsApp';
  */
 export type ShopTileVariant = 'hero' | 'tile' | 'wide';
 
-const toNumber = (price: string) => Number(price.replace(/[^0-9.]/g, ''));
-
 const cardStyle = {
   background: 'linear-gradient(165deg, rgba(244,243,240,0.06) 0%, rgba(244,243,240,0.02) 100%)',
   border: '1px solid rgba(244,243,240,0.09)',
@@ -70,7 +68,7 @@ function Decor({ item, hero }: { item: ShopItem; hero: boolean }) {
         className="absolute pointer-events-none transition-opacity duration-500 opacity-70 group-hover:opacity-100"
         style={{
           top: hero ? '-10%' : '-25%', left: hero ? '-5%' : '-20%', width: hero ? '90%' : '110%', height: hero ? '75%' : '85%',
-          background: `radial-gradient(circle at 40% 45%, ${item.accent}30 0%, ${item.accent}0d 40%, transparent 70%)`,
+          background: `radial-gradient(circle at 40% 45%, ${item.accent}18 0%, ${item.accent}08 40%, transparent 70%)`,
           filter: 'blur(10px)',
         }}
       />
@@ -121,10 +119,9 @@ function WideTile({ item }: { item: ShopItem }) {
                 <span className="sr-only">Regular price </span>{item.regularPrice}
               </span>
             )}
-            <span className="text-[10.5px] font-semibold tracking-[0.08em] text-[#7a8494]">USD</span>
           </div>
           {item.foundingNote && (
-            <div className="mt-1 text-[11px] font-medium text-[#ffb37a]">{item.foundingNote}</div>
+            <div className="mt-1 text-[11px] font-medium text-[#7a8494]">{item.foundingNote}</div>
           )}
         </div>
         <span className="inline-flex items-center gap-2">
@@ -215,26 +212,11 @@ export default function ShopTile({ item, variant }: { item: ShopItem; variant: S
             {item.tagline}
           </p>
         )}
-        {/* Hero: keep clear of the "How it works" button that sits at the right of this row */}
-        <div className={`flex items-center gap-3 flex-wrap ${hero ? 'pr-[124px]' : ''}`}>
+        <div className="flex items-center gap-3 flex-wrap">
           <span className="inline-flex items-center gap-1.5 md:gap-2">
             <OrderButton item={item} variant={variant} />
-            {/* Small tiles on phones: no room beside the flip button, so WhatsApp lives on the tile's back there. */}
-            <AskWhatsApp product={item.name} size={hero ? 40 : 32} className={hero ? '' : 'max-md:hidden!'} />
+            <AskWhatsApp product={item.name} size={hero ? 40 : 32} />
           </span>
-          {item.separately && hero && (
-            <span className="text-[12px] text-[#7a8494]">
-              Bundle · <span className="line-through">{item.separately}</span> separately
-            </span>
-          )}
-          {item.separately && !hero && (
-            <span
-              className="font-bold text-[10.5px] md:text-[11.5px]"
-              style={{ padding: '3px 8px', borderRadius: '8px', color: '#ffe2a3', background: 'rgba(245,181,68,0.14)', border: '1px solid rgba(245,181,68,0.3)' }}
-            >
-              Save ${toNumber(item.separately) - toNumber(item.price)}
-            </span>
-          )}
         </div>
       </div>
     </article>

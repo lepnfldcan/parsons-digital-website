@@ -23,6 +23,8 @@ export type ShopItem = {
   backPoints?: string[];
   /** Stripe Payment Link. The Order buttons go straight here. */
   stripeUrl: string;
+  /** Animated "how it works" that plays inside the card's back. */
+  explainer?: 'tapgo';
 };
 
 /**
@@ -33,6 +35,7 @@ export const SHOP_ITEMS: ShopItem[] = [
   {
     id: 'tap-and-go',
     stripeUrl: 'https://buy.stripe.com/5kQ14oaisewP7DV7CefQI03',
+    explainer: 'tapgo',
     name: 'The Tap & Go',
     price: '$79',
     separately: '$107',

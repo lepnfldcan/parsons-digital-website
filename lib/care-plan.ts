@@ -15,8 +15,7 @@ export const CARE_PLAN = {
   price: '$69',
   regularPrice: '$99',
   period: '/mo',
-  terms:
-    'USD a month for your first 6 months, for the first 10 clients. After that, $99 USD a month. You can cancel any time. Prices are subject to change.',
+  terms: 'USD a month for 6 months for the first 10 clients, then $99. Cancel any time.',
   stripeUrl: 'https://buy.stripe.com/6oU00k76ggEX8HZ09MfQI0g',
 } as const;
 
@@ -32,7 +31,6 @@ export const FIVE_STAR_STARTER = {
   ],
   price: '$99',
   period: ' setup',
-  terms:
-    'USD one-time setup for the first 10 clients, plus the cost of the stand. The follow-up messages continue as part of the care plan.',
+  terms: 'USD setup for the first 10 clients, plus the stand. Follow-ups continue on the care plan.',
   stripeUrl: 'https://buy.stripe.com/aFadRa62c74nf6n2hUfQI0f',
 } as const;

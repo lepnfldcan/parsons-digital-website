@@ -175,7 +175,7 @@ function PricingCard({ card, isActive, isFlashing }: { card: PricingCardData; is
       ].join(' ')}
     >
       {card.isPopular && (
-        <div className="absolute top-3.5 right-3.5 md:top-4 md:right-4 text-[9px] md:text-[9.5px] font-bold tracking-[0.1em] uppercase text-[#f59e0b] bg-[rgba(245,158,11,0.1)] border border-[rgba(245,158,11,0.25)] px-[7px] py-[2px] md:px-[9px] md:py-[3px] rounded">
+        <div className="absolute top-3.5 right-3.5 md:top-4 md:right-4 text-[9px] md:text-[9.5px] font-bold tracking-[0.1em] uppercase text-[#22c3e6] bg-[rgba(8,145,178,0.1)] border border-[rgba(8,145,178,0.3)] px-[7px] py-[2px] md:px-[9px] md:py-[3px] rounded">
           Most Popular
         </div>
       )}
@@ -224,10 +224,6 @@ function PricingCard({ card, isActive, isFlashing }: { card: PricingCardData; is
         </div>
       )}
 
-      {/* Timeline */}
-      <div className="text-[11px] text-[#7a8494] md:tracking-[0.02em] mb-3 md:mb-5">
-        ⚡ {card.timeline}
-      </div>
 
       {/* CTA: pay the 50% deposit on Stripe; questions go to the contact form */}
       <a
