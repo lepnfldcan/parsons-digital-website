@@ -9,7 +9,7 @@ import { playBoops } from '@/components/genie/boop';
 
 type Msg = { from: 'bot' | 'user'; text: string; noMatch?: boolean };
 
-const GREETING: Msg = { from: 'bot', text: "Hi! I'm Lilybot. What do you need help with?" };
+const GREETING: Msg = { from: 'bot', text: "Hi! I'm Lelebot. What do you need help with?" };
 
 function goTo(intent: GenieIntent) {
   const t = intent.target;
@@ -95,7 +95,7 @@ export default function Genie() {
       {open && (
         <div
           role="dialog"
-          aria-label="Lilybot, the Parsons Digital helper"
+          aria-label="Lelebot, the Parsons Digital helper"
           className="genie-pop flex flex-col overflow-hidden"
           style={{
             width: 'min(370px, calc(100vw - 32px))', maxHeight: 'min(560px, calc(100vh - 170px))',
@@ -108,10 +108,10 @@ export default function Genie() {
           <div className="flex items-center gap-3 px-4 py-3" style={{ borderBottom: '1px solid rgba(244,243,240,0.08)' }}>
             <GenieBot size={34} />
             <div className="flex-1">
-              <div className="text-[14px] font-bold text-[#f4f3f0] leading-tight">Lilybot</div>
+              <div className="text-[14px] font-bold text-[#f4f3f0] leading-tight">Lelebot</div>
               <div className="text-[11px] text-[#7a8494]">Tell me what you need. I&apos;ll show you.</div>
             </div>
-            <button type="button" onClick={() => setOpen(false)} aria-label="Close Lilybot" className="rounded-full p-2 text-[#7a8494] hover:text-[#f4f3f0] hover:bg-[rgba(244,243,240,0.08)] transition-colors">
+            <button type="button" onClick={() => setOpen(false)} aria-label="Close Lelebot" className="rounded-full p-2 text-[#7a8494] hover:text-[#f4f3f0] hover:bg-[rgba(244,243,240,0.08)] transition-colors">
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
             </button>
           </div>
@@ -178,7 +178,7 @@ export default function Genie() {
         {teaser && !open && (
           <div className="genie-rise flex items-center gap-1" style={{ padding: '9px 8px 9px 14px', borderRadius: '14px', background: 'rgba(30,37,48,0.92)', border: '1px solid rgba(245,158,11,0.35)', boxShadow: '0 10px 30px rgba(0,0,0,0.35), 0 0 24px rgba(245,158,11,0.12)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)' }}>
             <button type="button" onClick={openPanel} className="text-left text-[13px] font-medium text-[#f4f3f0] leading-snug">
-              <span>Don&apos;t know where to start?<br /><span className="text-[#f59e0b] font-semibold">Ask Lilybot.</span></span>
+              <span>Don&apos;t know where to start?<br /><span className="text-[#f59e0b] font-semibold">Ask Lelebot.</span></span>
             </button>
             <button type="button" onClick={() => setTeaser(false)} aria-label="Dismiss" className="self-start rounded-full p-1 text-[#7a8494] hover:text-[#f4f3f0]">
               <svg width="10" height="10" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
@@ -189,7 +189,7 @@ export default function Genie() {
         <button
           type="button"
           onClick={() => (open ? setOpen(false) : openPanel())}
-          aria-label={open ? 'Close Lilybot' : 'Open Lilybot, the helper'}
+          aria-label={open ? 'Close Lelebot' : 'Open Lelebot, the helper'}
           aria-expanded={open}
           className="relative inline-flex items-center justify-center rounded-full w-[52px] h-[52px] md:w-[68px] md:h-[68px]"
         >
