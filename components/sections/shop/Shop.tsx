@@ -3,6 +3,7 @@ import RevealWrapper from '@/components/ui/RevealWrapper';
 import ShopTile from '@/components/sections/shop/ShopTile';
 import FlipTile from '@/components/sections/shop/FlipTile';
 import { PowerUpCard } from '@/components/sections/shop/PowerUps';
+import CarePlan from '@/components/sections/shop/CarePlan';
 import { SHOP_ITEMS, WIDE_SHOP_ITEM_IDS, ONE_TIME_POWER_UPS, MONTHLY_POWER_UPS } from '@/lib/shop';
 
 const TILE_DELAYS = [100, 200, 300, 400] as const;
@@ -27,7 +28,7 @@ export default function Shop() {
             </h2>
           </div>
           <p className="text-[14px] md:text-base font-light text-[rgba(244,243,240,0.55)] md:text-[rgba(244,243,240,0.5)] max-w-[480px] leading-[1.65] md:leading-[1.7] md:self-end">
-            Done-for-you, no calls needed. Pick one, message me, and it&apos;s handled — most fixes in 48 hours.
+            Done-for-you, no calls needed. Pick one, pay securely with Stripe, and it&apos;s handled — most fixes in 48 hours.
           </p>
         </div>
       </RevealWrapper>
@@ -69,6 +70,11 @@ export default function Shop() {
             {MONTHLY_POWER_UPS.map((p) => <PowerUpCard key={p.id} item={p} />)}
           </div>
         </RevealWrapper>
+      </div>
+
+      <CarePlan />
+
+      <div>
         <p className="mt-7 md:mt-6 text-[13px] leading-[1.6] text-center md:text-left text-[rgba(244,243,240,0.45)]">
           Agency or consultant?{' '}
           <a

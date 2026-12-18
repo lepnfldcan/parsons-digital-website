@@ -19,7 +19,7 @@ export const faqs: FaqItem[] = [
   },
   {
     q: 'How does payment work?',
-    a: 'A 50% deposit books your spot, and the rest is due when your site goes live. Prices are in US dollars.',
+    a: 'Everything is paid securely through Stripe. For websites, a 50% deposit books your spot, and the rest is due when your site goes live. Shop items are paid up front, and monthly plans are billed to your card each month. Prices are in US dollars.',
     note: 'Canadian clients pay in CAD: Quick Fix $39 CAD (founding price), booking setup $129 CAD.',
   },
   {
@@ -32,7 +32,11 @@ export const faqs: FaqItem[] = [
   },
   {
     q: 'What happens after launch?',
-    a: 'Premium includes 30 days of support. For ongoing updates and backups, Site Maintenance is $100 a month.',
+    a: 'Premium includes 30 days of support. For ongoing updates and backups, Website Maintenance is $100 a month.',
+  },
+  {
+    q: 'What happens after my fix is done?',
+    a: 'Your fix is yours to keep, with nothing more to pay. If you’d like ongoing help, you can join the Website and Google care plan. It covers hosting, updates, small edits, your Google profile, review replies and help getting new reviews. Founding clients pay $69 a month for the first 6 months, then $99 a month, in US dollars. You can cancel any time, with no fees.',
   },
   {
     q: 'Do you work with clients outside Mexico?',

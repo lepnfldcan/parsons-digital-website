@@ -1,6 +1,7 @@
 import ShopIcon from '@/components/sections/shop/ShopIcons';
 import type { ShopItem } from '@/lib/shop';
 import OrderLink from '@/components/order/OrderButton';
+import AskWhatsApp from '@/components/order/AskWhatsApp';
 
 /**
  * hero: the big bestseller tile.
@@ -126,7 +127,10 @@ function WideTile({ item }: { item: ShopItem }) {
             <div className="mt-1 text-[11px] font-medium text-[#ffb37a]">{item.foundingNote}</div>
           )}
         </div>
-        <OrderButton item={item} variant="wide" />
+        <span className="inline-flex items-center gap-2">
+          <OrderButton item={item} variant="wide" />
+          <AskWhatsApp product={item.name} size={34} />
+        </span>
       </div>
     </article>
   );
@@ -213,7 +217,11 @@ export default function ShopTile({ item, variant }: { item: ShopItem; variant: S
         )}
         {/* Hero: keep clear of the "How it works" button that sits at the right of this row */}
         <div className={`flex items-center gap-3 flex-wrap ${hero ? 'pr-[124px]' : ''}`}>
-          <OrderButton item={item} variant={variant} />
+          <span className="inline-flex items-center gap-1.5 md:gap-2">
+            <OrderButton item={item} variant={variant} />
+            {/* Small tiles on phones: no room beside the flip button, so WhatsApp lives on the tile's back there. */}
+            <AskWhatsApp product={item.name} size={hero ? 40 : 32} className={hero ? '' : 'max-md:hidden!'} />
+          </span>
           {item.separately && hero && (
             <span className="text-[12px] text-[#7a8494]">
               Bundle · <span className="line-through">{item.separately}</span> separately

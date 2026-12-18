@@ -1,3 +1,4 @@
+import AskWhatsApp from '@/components/order/AskWhatsApp';
 import type { PowerUp, PowerUpGlyph } from '@/lib/shop';
 
 const GLYPHS: Record<PowerUpGlyph, string> = {
@@ -30,8 +31,9 @@ export function ClayCoin({ glyph, accent, size = 44 }: { glyph: PowerUpGlyph; ac
   );
 }
 
-/** Power-up card: compact on phones (2-up), full size from md (4-up). */
+/** Power-up card: compact on phones (2-up), full size from md (4-up). The whole card links to its Stripe checkout. */
 export function PowerUpCard({ item }: { item: PowerUp }) {
+  const monthly = item.price.endsWith('/mo');
   return (
     <div
       className="shop-card group relative h-full flex flex-col gap-3 p-3.5 rounded-[14px] md:p-[18px] md:rounded-2xl transition-[transform,border-color] duration-500 hover:-translate-y-0.5"
@@ -63,6 +65,18 @@ export function PowerUpCard({ item }: { item: PowerUp }) {
         <p className="font-light leading-[1.5] text-[11.5px] md:text-[12.5px] text-[rgba(244,243,240,0.55)]">
           {item.description}
         </p>
+      </div>
+      <div className="mt-auto flex items-center justify-between gap-2">
+        {/* The ::after overlay makes the whole card open checkout; the WhatsApp button sits above it. */}
+        <a
+          href={item.stripeUrl}
+          aria-label={`${monthly ? 'Subscribe to' : 'Buy'} ${item.label} for ${item.price}, pay securely with Stripe`}
+          className="inline-flex items-center gap-1.5 font-semibold no-underline text-[12px] md:text-[13px] text-[#0891b2] group-hover:text-[#22c3e6] transition-colors after:absolute after:inset-0 after:content-['']"
+        >
+          {monthly ? 'Subscribe' : 'Buy'}
+          <svg width="11" height="11" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </a>
+        <AskWhatsApp product={item.label} size={28} />
       </div>
     </div>
   );

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import RevealWrapper from '@/components/ui/RevealWrapper';
+import AskWhatsApp from '@/components/order/AskWhatsApp';
 
 export interface PricingCardData {
   id: string;
@@ -13,6 +14,9 @@ export interface PricingCardData {
   features: readonly string[];
   timeline: string;
   finePrint?: string;
+  /** 50% deposit charged by the Stripe link. */
+  deposit: string;
+  stripeUrl: string;
   accentColor: string;
   accentGlow: string;
   isPopular?: boolean;
@@ -225,13 +229,18 @@ function PricingCard({ card, isActive, isFlashing }: { card: PricingCardData; is
         ⚡ {card.timeline}
       </div>
 
-      {/* CTA: ghost, turns cyan on hover (desktop) */}
+      {/* CTA: pay the 50% deposit on Stripe; questions go to the contact form */}
       <a
-        href="#contact"
-        className="block text-center py-[11px] rounded-[7px] font-semibold text-[13px] no-underline border border-[rgba(244,243,240,0.15)] text-[rgba(244,243,240,0.7)] transition-colors duration-200 md:hover:border-[#0891b2] md:hover:text-[#0891b2]"
+        href={card.stripeUrl}
+        aria-label={`Book ${card.tier}: pay the ${card.deposit} deposit securely with Stripe`}
+        className="block text-center py-[11px] rounded-[7px] font-semibold text-[13px] no-underline text-white bg-[#0891b2] hover:bg-[#0779a0] transition-colors duration-200"
       >
-        Get in Touch
+        Book now · {card.deposit} deposit
       </a>
+      <div className="mt-2.5 flex items-center justify-between gap-2 text-[11px] text-[#7a8494]">
+        <span>50% today, the rest at launch</span>
+        <AskWhatsApp product={`the ${card.tier} website`} label="Ask first" className="text-[11.5px]" />
+      </div>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import type { ShopItem } from '@/lib/shop';
 import Image from 'next/image';
 import OrderLink from '@/components/order/OrderButton';
+import AskWhatsApp from '@/components/order/AskWhatsApp';
 
 /** Mini demo for The Tap & Go: a contact page on a phone + a real client QR code (Serein Studio). */
 function TapGoDemo() {
@@ -76,7 +77,7 @@ export default function TileBack({ item, small, onBack }: { item: ShopItem; smal
       </ul>
 
       {/* Footer: hairline, then Order + timing on one line */}
-      <div className="mt-auto pt-4 flex items-center justify-between gap-3" style={{ borderTop: '1px solid rgba(244,243,240,0.08)' }}>
+      <div className="mt-auto pt-4 flex items-center gap-2" style={{ borderTop: '1px solid rgba(244,243,240,0.08)' }}>
         <OrderLink
           item={item}
           className={`inline-flex items-center gap-2 rounded-lg font-semibold text-white no-underline bg-[#0891b2] hover:bg-[#0779a0] transition-colors ${
@@ -85,7 +86,8 @@ export default function TileBack({ item, small, onBack }: { item: ShopItem; smal
         >
           Order · {item.price}
         </OrderLink>
-        <span className={`text-[11px] text-[#7a8494] whitespace-nowrap ${small ? 'hidden md:inline' : ''}`}>Done in ~48h</span>
+        <AskWhatsApp product={item.name} size={small ? 30 : 34} />
+        <span className={`ml-auto text-[11px] text-[#7a8494] whitespace-nowrap ${small ? 'hidden md:inline' : ''}`}>Done in ~48h</span>
       </div>
       </div>
     </div>
