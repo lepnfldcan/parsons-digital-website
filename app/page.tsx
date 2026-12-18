@@ -8,7 +8,6 @@ import Contact from '@/components/sections/Contact';
 import Faq from '@/components/sections/Faq';
 import Shop from '@/components/sections/shop/Shop';
 import Genie from '@/components/genie/Genie';
-import OrderSheet from '@/components/order/OrderSheet';
 import { homeJsonLd } from '@/lib/structured-data';
 import { pageUrls } from '@/lib/seo';
 
@@ -44,7 +43,6 @@ export default function Home() {
       <Divider />
       <Contact />
       <Genie />
-      <OrderSheet />
     </main>
   );
 }

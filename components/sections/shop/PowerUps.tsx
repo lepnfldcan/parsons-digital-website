@@ -30,11 +30,14 @@ export function ClayCoin({ glyph, accent, size = 44 }: { glyph: PowerUpGlyph; ac
   );
 }
 
-/** Power-up card: compact on phones (2-up), full size from md (4-up). */
+/** Power-up card: compact on phones (2-up), full size from md (4-up). The whole card links to its Stripe checkout. */
 export function PowerUpCard({ item }: { item: PowerUp }) {
+  const monthly = item.price.endsWith('/mo');
   return (
-    <div
-      className="shop-card group relative h-full flex flex-col gap-3 p-3.5 rounded-[14px] md:p-[18px] md:rounded-2xl transition-[transform,border-color] duration-500 hover:-translate-y-0.5"
+    <a
+      href={item.stripeUrl}
+      aria-label={`${monthly ? 'Subscribe to' : 'Buy'} ${item.label} for ${item.price}, pay securely with Stripe`}
+      className="no-underline shop-card group relative h-full flex flex-col gap-3 p-3.5 rounded-[14px] md:p-[18px] md:rounded-2xl transition-[transform,border-color] duration-500 hover:-translate-y-0.5"
       style={{
         background: 'rgba(244,243,240,0.035)',
         border: '1px solid rgba(244,243,240,0.08)',
@@ -64,6 +67,13 @@ export function PowerUpCard({ item }: { item: PowerUp }) {
           {item.description}
         </p>
       </div>
-    </div>
+      <span
+        className="mt-auto inline-flex items-center gap-1.5 font-semibold text-[12px] md:text-[13px] text-[#0891b2] group-hover:text-[#22c3e6] transition-colors"
+        aria-hidden="true"
+      >
+        {monthly ? 'Subscribe' : 'Buy'}
+        <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </span>
+    </a>
   );
 }

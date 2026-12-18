@@ -9,6 +9,8 @@ const pricingCards: readonly PricingCardData[] = [
     tier: 'Quick Launch',
     price: WEBSITE_TIERS.quickLaunch.price,
     regularPrice: WEBSITE_TIERS.quickLaunch.regularPrice,
+    deposit: WEBSITE_TIERS.quickLaunch.deposit,
+    stripeUrl: WEBSITE_TIERS.quickLaunch.stripeUrl,
     commitment: 'One-time · Yours forever',
     description: "Market-ready in two weeks. A clean, responsive site built from scratch — optimised for Google and ready to convert from day one.",
     features: [
@@ -28,6 +30,8 @@ const pricingCards: readonly PricingCardData[] = [
     tier: 'Professional',
     price: WEBSITE_TIERS.professional.price,
     regularPrice: WEBSITE_TIERS.professional.regularPrice,
+    deposit: WEBSITE_TIERS.professional.deposit,
+    stripeUrl: WEBSITE_TIERS.professional.stripeUrl,
     commitment: 'One-time · Yours forever',
     description: "Built to lead in local search. A custom mobile experience, real SEO, and the analytics to track every lead.",
     features: [
@@ -47,6 +51,8 @@ const pricingCards: readonly PricingCardData[] = [
     tier: 'Premium',
     price: WEBSITE_TIERS.premium.price,
     regularPrice: WEBSITE_TIERS.premium.regularPrice,
+    deposit: WEBSITE_TIERS.premium.deposit,
+    stripeUrl: WEBSITE_TIERS.premium.stripeUrl,
     commitment: 'One-time · Yours forever',
     description: "Market-defining. For practices competing at the top — custom motion throughout, full structure, ADA compliant, 30 days of support.",
     features: [
@@ -78,7 +84,7 @@ export default function Services() {
           </p>
         </RevealWrapper>
         <p className="mt-4 md:mt-0 text-[14px] md:text-base font-light text-[rgba(244,243,240,0.5)] max-w-[480px] leading-[1.7] md:self-end">
-          All sites are mobile-responsive, fully secured, and yours to keep. One-time payments — no subscriptions, no lock-in.
+          All sites are mobile-responsive, fully secured, and yours to keep. One-time price: a 50% deposit books your spot, the rest is due at launch. No subscriptions, no lock-in.
         </p>
       </div>
 
