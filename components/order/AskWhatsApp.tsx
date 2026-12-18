@@ -23,7 +23,7 @@ export default function AskWhatsApp({
   };
   if (label) {
     return (
-      <a {...common} className={`relative z-10 inline-flex items-center gap-1.5 font-semibold text-[#25D366] hover:text-[#4be08a] no-underline transition-colors ${className}`}>
+      <a {...common} className={`relative z-10 inline-flex items-center gap-1.5 font-medium text-[rgba(244,243,240,0.55)] hover:text-[#25D366] no-underline transition-colors ${className}`}>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={WA_PATH} /></svg>
         {label}
       </a>
@@ -33,8 +33,8 @@ export default function AskWhatsApp({
     <a
       {...common}
       aria-label={`Ask about ${product} on WhatsApp first`}
-      className={`relative z-10 shrink-0 inline-flex items-center justify-center rounded-lg text-[#25D366] hover:bg-[rgba(37,211,102,0.12)] transition-colors ${className}`}
-      style={{ width: size, height: size, border: '1px solid rgba(37,211,102,0.35)' }}
+      className={`relative z-10 shrink-0 inline-flex items-center justify-center rounded-lg text-[rgba(244,243,240,0.45)] hover:text-[#25D366] hover:bg-[rgba(37,211,102,0.1)] transition-colors ${className}`}
+      style={{ width: size, height: size }}
     >
       <svg width={Math.round(size * 0.45)} height={Math.round(size * 0.45)} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={WA_PATH} /></svg>
     </a>

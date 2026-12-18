@@ -39,7 +39,7 @@ export default function CarePlan() {
       <RevealWrapper>
         <div className="grid gap-3 md:gap-4 md:grid-cols-[3fr_2fr]">
           {/* Care plan */}
-          <article className="relative overflow-hidden flex flex-col rounded-2xl md:rounded-[20px] p-5 md:p-7" style={{ ...card, background: 'linear-gradient(165deg, rgba(8,145,178,0.12) 0%, rgba(244,243,240,0.03) 60%)' }}>
+          <article className="relative overflow-hidden flex flex-col rounded-2xl md:rounded-[20px] p-5 md:p-7" style={{ ...card, background: 'linear-gradient(165deg, rgba(8,145,178,0.08) 0%, rgba(244,243,240,0.03) 60%)' }}>
             <div className="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#22c3e6] mb-2">{CARE_PLAN.name}</div>
             <h3 className="text-[20px] md:text-[24px] font-extrabold tracking-[-0.02em] leading-[1.2] text-[#f4f3f0] mb-2.5">{CARE_PLAN.heading}</h3>
             <p className="text-[13px] md:text-[14px] font-light leading-[1.65] text-[rgba(244,243,240,0.6)] mb-4">{CARE_PLAN.intro}</p>
@@ -55,7 +55,7 @@ export default function CarePlan() {
                   <span className="text-[28px] font-extrabold text-[#f4f3f0] tracking-[-0.02em] leading-none">{CARE_PLAN.price}<span className="text-[15px] font-semibold text-[rgba(244,243,240,0.6)]">{CARE_PLAN.period}</span></span>
                   <span className="text-[13px] font-medium text-[#7a8494] line-through"><span className="sr-only">Regular price </span>{CARE_PLAN.regularPrice}/mo</span>
                 </div>
-                <p className="mt-1.5 text-[11.5px] leading-[1.5] text-[#7a8494] md:max-w-[340px]"><span className="font-semibold text-[#ffb37a]">Founding rate:</span> {CARE_PLAN.price} {CARE_PLAN.terms}</p>
+                <p className="mt-1.5 text-[11.5px] leading-[1.5] text-[#7a8494] md:max-w-[340px]"><span className="font-semibold text-[#22c3e6]">Founding rate:</span> {CARE_PLAN.price} {CARE_PLAN.terms}</p>
               </div>
               <div className="flex flex-col items-start md:items-end gap-1.5 shrink-0">
                 <PayButton href={CARE_PLAN.stripeUrl} label={`Start the ${CARE_PLAN.name} for ${CARE_PLAN.price} a month, pay securely with Stripe`}>Start for {CARE_PLAN.price}/mo</PayButton>
@@ -65,20 +65,20 @@ export default function CarePlan() {
           </article>
 
           {/* Five-Star Starter */}
-          <article className="relative overflow-hidden flex flex-col rounded-2xl md:rounded-[20px] p-5 md:p-7" style={{ ...card, background: 'linear-gradient(165deg, rgba(251,188,4,0.12) 0%, rgba(244,243,240,0.03) 60%)' }}>
-            <div className="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#fbbc04] mb-2">{FIVE_STAR_STARTER.name}</div>
+          <article className="relative overflow-hidden flex flex-col rounded-2xl md:rounded-[20px] p-5 md:p-7" style={{ ...card, background: 'rgba(244,243,240,0.03)' }}>
+            <div className="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#7a8494] mb-2">{FIVE_STAR_STARTER.name}</div>
             <h3 className="text-[20px] md:text-[22px] font-extrabold tracking-[-0.02em] leading-[1.2] text-[#f4f3f0] mb-2.5">{FIVE_STAR_STARTER.heading}</h3>
             <p className="text-[13px] md:text-[14px] font-light leading-[1.65] text-[rgba(244,243,240,0.6)] mb-4">{FIVE_STAR_STARTER.intro}</p>
             <div className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#7a8494] mb-2">What’s included</div>
             <ul className="flex flex-col gap-2 mb-5">
               {FIVE_STAR_STARTER.includes.map((p) => (
-                <li key={p} className="flex items-start gap-2 text-[12.5px] md:text-[13.5px] leading-[1.45] text-[rgba(244,243,240,0.8)]"><Check color="#fbbc04" />{p}</li>
+                <li key={p} className="flex items-start gap-2 text-[12.5px] md:text-[13.5px] leading-[1.45] text-[rgba(244,243,240,0.8)]"><Check color="#22c3e6" />{p}</li>
               ))}
             </ul>
             <div className="mt-auto pt-4 flex flex-col gap-3" style={{ borderTop: '1px solid rgba(244,243,240,0.08)' }}>
               <div>
                 <span className="text-[28px] font-extrabold text-[#f4f3f0] tracking-[-0.02em] leading-none">{FIVE_STAR_STARTER.price}<span className="text-[15px] font-semibold text-[rgba(244,243,240,0.6)]">{FIVE_STAR_STARTER.period}</span></span>
-                <p className="mt-1.5 text-[11.5px] leading-[1.5] text-[#7a8494]"><span className="font-semibold text-[#ffb37a]">Founding price:</span> {FIVE_STAR_STARTER.price} {FIVE_STAR_STARTER.terms}</p>
+                <p className="mt-1.5 text-[11.5px] leading-[1.5] text-[#7a8494]"><span className="font-semibold text-[#22c3e6]">Founding price:</span> {FIVE_STAR_STARTER.price} {FIVE_STAR_STARTER.terms}</p>
               </div>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                 <PayButton href={FIVE_STAR_STARTER.stripeUrl} label={`Order ${FIVE_STAR_STARTER.name} for ${FIVE_STAR_STARTER.price} setup, pay securely with Stripe`}>Order · {FIVE_STAR_STARTER.price} setup</PayButton>

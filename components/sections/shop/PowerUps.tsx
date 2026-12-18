@@ -31,53 +31,29 @@ export function ClayCoin({ glyph, accent, size = 44 }: { glyph: PowerUpGlyph; ac
   );
 }
 
-/** Power-up card: compact on phones (2-up), full size from md (4-up). The whole card links to its Stripe checkout. */
-export function PowerUpCard({ item }: { item: PowerUp }) {
+/** Power-up row: coin, name + one-line description, price, Buy. The whole row opens Stripe checkout. */
+export function PowerUpRow({ item }: { item: PowerUp }) {
   const monthly = item.price.endsWith('/mo');
   return (
-    <div
-      className="shop-card group relative h-full flex flex-col gap-3 p-3.5 rounded-[14px] md:p-[18px] md:rounded-2xl transition-[transform,border-color] duration-500 hover:-translate-y-0.5"
-      style={{
-        background: 'rgba(244,243,240,0.035)',
-        border: '1px solid rgba(244,243,240,0.08)',
-        transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
-      }}
-    >
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-        style={{ borderRadius: 'inherit', boxShadow: `inset 0 0 0 1px ${item.accent}40` }}
-      />
-      <div className="flex items-start justify-between gap-3">
-        <span className="md:hidden"><ClayCoin glyph={item.glyph} accent={item.accent} size={32} /></span>
-        <span className="hidden md:inline-flex"><ClayCoin glyph={item.glyph} accent={item.accent} size={38} /></span>
-        <span
-          className="font-bold tracking-[-0.01em] text-[#f4f3f0] whitespace-nowrap rounded-full text-[12px] px-2 py-[3px] md:text-[13px] md:px-2.5 md:py-1"
-          style={{ background: 'rgba(244,243,240,0.08)', border: '1px solid rgba(244,243,240,0.14)' }}
-        >
-          {item.price}
-        </span>
-      </div>
-      <div>
-        <div className="font-bold text-[#f4f3f0] leading-[1.25] mb-1 text-[13px] md:text-[15px]">
-          {item.label}
-        </div>
-        <p className="font-light leading-[1.5] text-[11.5px] md:text-[12.5px] text-[rgba(244,243,240,0.55)]">
-          {item.description}
-        </p>
-      </div>
-      <div className="mt-auto flex items-center justify-between gap-2">
-        {/* The ::after overlay makes the whole card open checkout; the WhatsApp button sits above it. */}
+    <li className="group relative flex items-center gap-3.5 py-3.5 md:py-4 border-b border-[rgba(244,243,240,0.07)] last:border-b-0">
+      <ClayCoin glyph={item.glyph} accent={item.accent} size={30} />
+      <div className="flex-1 min-w-0">
         <a
           href={item.stripeUrl}
           aria-label={`${monthly ? 'Subscribe to' : 'Buy'} ${item.label} for ${item.price}, pay securely with Stripe`}
-          className="inline-flex items-center gap-1.5 font-semibold no-underline text-[12px] md:text-[13px] text-[#0891b2] group-hover:text-[#22c3e6] transition-colors after:absolute after:inset-0 after:content-['']"
+          className="block font-semibold text-[14px] md:text-[15px] text-[#f4f3f0] no-underline leading-[1.3] group-hover:text-[#22c3e6] transition-colors after:absolute after:inset-0 after:content-['']"
         >
-          {monthly ? 'Subscribe' : 'Buy'}
-          <svg width="11" height="11" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          {item.label}
         </a>
-        <AskWhatsApp product={item.label} size={28} />
+        <p className="text-[12px] md:text-[12.5px] font-light leading-[1.45] text-[rgba(244,243,240,0.5)] truncate md:whitespace-normal">{item.description}</p>
       </div>
-    </div>
+      <span className="shrink-0 text-[13.5px] md:text-[14px] font-bold text-[#f4f3f0] whitespace-nowrap">{item.price}</span>
+      <span aria-hidden="true" className="hidden md:inline-flex shrink-0 items-center gap-1 text-[12.5px] font-semibold text-[#0891b2] group-hover:text-[#22c3e6] transition-colors">
+        {monthly ? 'Subscribe' : 'Buy'}
+        <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </span>
+      <AskWhatsApp product={item.label} size={28} />
+      <svg aria-hidden="true" className="md:hidden shrink-0 -ml-1 text-[rgba(244,243,240,0.35)]" width="8" height="12" viewBox="0 0 8 12" fill="none"><path d="M2 2l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+    </li>
   );
 }

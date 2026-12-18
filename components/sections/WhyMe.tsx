@@ -29,7 +29,6 @@ export default function WhyMe() {
                 sizes="(max-width: 768px) 280px, 40vw"
               />
             </div>
-            <div aria-hidden="true" className="hidden md:block absolute -bottom-5 -right-5 w-[120px] h-[120px] border-2 border-[rgba(8,145,178,0.3)] rounded-xl pointer-events-none" />
           </div>
         </RevealWrapper>
 

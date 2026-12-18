@@ -11,7 +11,7 @@ const pricingCards: readonly PricingCardData[] = [
     regularPrice: WEBSITE_TIERS.quickLaunch.regularPrice,
     deposit: WEBSITE_TIERS.quickLaunch.deposit,
     stripeUrl: WEBSITE_TIERS.quickLaunch.stripeUrl,
-    commitment: 'One-time · Yours forever',
+    commitment: 'One-time · 2 weeks · Yours forever',
     description: "Market-ready in two weeks. A clean, responsive site built from scratch — optimised for Google and ready to convert from day one.",
     features: [
       '5 custom-designed pages — built from scratch, never from templates',
@@ -22,8 +22,8 @@ const pricingCards: readonly PricingCardData[] = [
     ],
     timeline: '2 week turnaround',
     isPopular: false,
-    accentColor: 'rgba(16,185,129,0.6)',
-    accentGlow: 'rgba(16,185,129,0.15)',
+    accentColor: 'rgba(244,243,240,0.14)',
+    accentGlow: 'rgba(8,145,178,0.12)',
   },
   {
     id: 'professional',
@@ -32,7 +32,7 @@ const pricingCards: readonly PricingCardData[] = [
     regularPrice: WEBSITE_TIERS.professional.regularPrice,
     deposit: WEBSITE_TIERS.professional.deposit,
     stripeUrl: WEBSITE_TIERS.professional.stripeUrl,
-    commitment: 'One-time · Yours forever',
+    commitment: 'One-time · 3–4 weeks · Yours forever',
     description: "Built to lead in local search. A custom mobile experience, real SEO, and the analytics to track every lead.",
     features: [
       'Everything in Quick Launch, plus:',
@@ -43,8 +43,8 @@ const pricingCards: readonly PricingCardData[] = [
     ],
     timeline: '3–4 week turnaround',
     isPopular: true,
-    accentColor: 'rgba(59,130,246,0.6)',
-    accentGlow: 'rgba(59,130,246,0.15)',
+    accentColor: 'rgba(8,145,178,0.7)',
+    accentGlow: 'rgba(8,145,178,0.15)',
   },
   {
     id: 'premium',
@@ -53,7 +53,7 @@ const pricingCards: readonly PricingCardData[] = [
     regularPrice: WEBSITE_TIERS.premium.regularPrice,
     deposit: WEBSITE_TIERS.premium.deposit,
     stripeUrl: WEBSITE_TIERS.premium.stripeUrl,
-    commitment: 'One-time · Yours forever',
+    commitment: 'One-time · 5–6 weeks · Yours forever',
     description: "Market-defining. For practices competing at the top — custom motion throughout, full structure, ADA compliant, 30 days of support.",
     features: [
       'Everything in Professional, plus:',
@@ -64,8 +64,8 @@ const pricingCards: readonly PricingCardData[] = [
     ],
     timeline: '5–6 week turnaround',
     isPopular: false,
-    accentColor: 'rgba(245,158,11,0.6)',
-    accentGlow: 'rgba(245,158,11,0.15)',
+    accentColor: 'rgba(244,243,240,0.14)',
+    accentGlow: 'rgba(8,145,178,0.12)',
   },
 ];
 
