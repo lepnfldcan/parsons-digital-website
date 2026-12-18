@@ -204,8 +204,8 @@ a {
 .flip-card.is-flipped > .flip-face:not(.flip-back) { visibility: hidden; }
 .flip-card:not(.is-flipped) > .flip-back { visibility: hidden; }
 @keyframes genieGlow {
-  0%, 100% { box-shadow: 0 0 0 1.5px rgba(34,195,230,0.9), 0 0 24px rgba(34,195,230,0.45); }
-  50%      { box-shadow: 0 0 0 2px rgba(34,195,230,1), 0 0 48px rgba(34,195,230,0.7); }
+  0%, 100% { box-shadow: 0 0 0 1.5px rgba(245,158,11,0.9), 0 0 24px rgba(245,158,11,0.45); }
+  50%      { box-shadow: 0 0 0 2px rgba(245,158,11,1), 0 0 48px rgba(245,158,11,0.7); }
 }
 .genie-glow { animation: genieGlow 1.2s ease-in-out 3; border-radius: 20px; }
 
@@ -258,7 +258,7 @@ a {
   content: ''; position: absolute; inset: -18px; border-radius: 26px; pointer-events: none;
   animation: genieGlow 1.2s ease-in-out 3;
 }
-@media (prefers-reduced-motion: reduce) { .genie-glow-section::after { animation: none; box-shadow: 0 0 0 2px rgba(34,195,230,0.9); } }
+@media (prefers-reduced-motion: reduce) { .genie-glow-section::after { animation: none; box-shadow: 0 0 0 2px rgba(245,158,11,0.9); } }
 
 /* FAQ accordion: hide the default disclosure triangle in Safari */
 .faq-item summary::-webkit-details-marker {
