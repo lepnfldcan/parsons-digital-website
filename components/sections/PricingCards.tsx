@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import RevealWrapper from '@/components/ui/RevealWrapper';
+import AskWhatsApp from '@/components/order/AskWhatsApp';
 
 export interface PricingCardData {
   id: string;
@@ -236,9 +237,9 @@ function PricingCard({ card, isActive, isFlashing }: { card: PricingCardData; is
       >
         Book now · {card.deposit} deposit
       </a>
-      <div className="mt-2 text-center text-[11px] text-[#7a8494]">
-        50% today, the rest at launch ·{' '}
-        <a href="#contact" className="text-[rgba(244,243,240,0.65)] underline underline-offset-2 decoration-[rgba(244,243,240,0.2)] hover:text-[#0891b2]">Questions?</a>
+      <div className="mt-2.5 flex items-center justify-between gap-2 text-[11px] text-[#7a8494]">
+        <span>50% today, the rest at launch</span>
+        <AskWhatsApp product={`the ${card.tier} website`} label="Ask first" className="text-[11.5px]" />
       </div>
     </div>
   );
