@@ -215,18 +215,11 @@ export default function ShopTile({ item, variant }: { item: ShopItem; variant: S
             {item.tagline}
           </p>
         )}
-        {/* Hero: keep clear of the "How it works" button that sits at the right of this row */}
-        <div className={`flex items-center gap-3 flex-wrap ${hero ? 'pr-[124px]' : ''}`}>
+        <div className="flex items-center gap-3 flex-wrap">
           <span className="inline-flex items-center gap-1.5 md:gap-2">
             <OrderButton item={item} variant={variant} />
-            {/* Small tiles on phones: no room beside the flip button, so WhatsApp lives on the tile's back there. */}
-            <AskWhatsApp product={item.name} size={hero ? 40 : 32} className={hero ? '' : 'max-md:hidden!'} />
+            <AskWhatsApp product={item.name} size={hero ? 40 : 32} />
           </span>
-          {item.separately && hero && (
-            <span className="text-[12px] text-[#7a8494]">
-              Bundle · <span className="line-through">{item.separately}</span> separately
-            </span>
-          )}
           {item.separately && !hero && (
             <span
               className="font-bold text-[10.5px] md:text-[11.5px]"
