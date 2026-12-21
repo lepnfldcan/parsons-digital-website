@@ -40,8 +40,24 @@ const nextConfig: NextConfig = {
       ...(vercelEnv === "production" ? [toApex(".*\\.vercel\\.app")] : []),
     ];
   },
+  // Sales previews for prospects live in public/previews/<name>/index.html.
+  // This lets /previews/<name> open them without the /index.html part.
+  async rewrites() {
+    return [
+      {
+        source: "/previews/:slug",
+        destination: "/previews/:slug/index.html",
+      },
+    ];
+  },
   async headers() {
     return [
+      // Prospect previews are private samples: keep them out of search results.
+      // They are also left out of the sitemap and every menu.
+      {
+        source: "/previews/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }],
+      },
       {
         source: "/(.*)",
         headers: [
