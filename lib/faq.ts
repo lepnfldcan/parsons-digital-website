@@ -24,7 +24,7 @@ export const faqs: FaqItem[] = [
   },
   {
     q: 'Can I pay for my website monthly?',
-    a: 'Yes. Instead of paying up front, you can pay monthly for 24 months, and your first month books your spot. Hosting and the Website and Google care plan are included the whole time. You can pay off the rest of the build price at any time, with no fee. After 24 months the site is fully yours, and you can keep the care plan or stop.',
+    a: 'Yes. Instead of paying up front, you can pay monthly for 24 months, and your first month books your spot. Founding prices for my first 10 monthly clients are $99, $149 or $199 a month (regular $119, $169 or $229), in US dollars. Hosting and the Website and Google care plan are included the whole time. You can pay off the rest of the build price at any time, with no fee. After 24 months the site is fully yours, and you can keep the care plan or stop.',
     note: 'Until it is paid off, the site stays on my hosting. If payments stop, the site goes offline until they restart or the balance is paid. Your domain is always in your name.',
   },
   {

@@ -19,6 +19,9 @@ export interface PricingCardData {
   deposit: string;
   /** Pay-monthly price (24 months, hosting + care plan included). */
   monthly?: string;
+  monthlyRegular?: string;
+  /** Stripe link that starts the monthly subscription. */
+  monthlyStripeUrl?: string;
   stripeUrl: string;
   accentColor: string;
   accentGlow: string;
@@ -203,7 +206,11 @@ function PricingCard({ card, isActive, isFlashing }: { card: PricingCardData; is
         {card.commitment}
         {card.monthly && (
           <div className="mt-1.5 text-[12px] md:text-[12.5px] text-[rgba(244,243,240,0.7)]">
-            or <span className="font-semibold text-[#22c3e6]">{card.monthly}/mo</span> for {PAY_MONTHLY.months} months, {PAY_MONTHLY.label}
+            or <span className="font-semibold text-[#22c3e6]">{card.monthly}/mo</span>
+            {card.monthlyRegular && (
+              <span className="ml-1 text-[#7a8494] line-through"><span className="sr-only">Regular price </span>{card.monthlyRegular}</span>
+            )}{' '}
+            for {PAY_MONTHLY.months} months, {PAY_MONTHLY.label}
           </div>
         )}
       </div>
@@ -242,10 +249,24 @@ function PricingCard({ card, isActive, isFlashing }: { card: PricingCardData; is
         Book now · {card.deposit} deposit
       </a>
       <div className="mt-2.5 flex items-center justify-between gap-2 text-[11px] text-[#7a8494]">
-        <span>50% today, the rest at launch</span>
+        <span>
+          50% today, the rest at launch
+          {card.monthly && card.monthlyStripeUrl && (
+            <>
+              {' · '}
+              <a
+                href={card.monthlyStripeUrl}
+                aria-label={`Pay monthly for ${card.tier}: ${card.monthly} a month for ${PAY_MONTHLY.months} months, with Stripe`}
+                className="font-medium text-[#22c3e6] hover:text-[#f4f3f0] no-underline transition-colors"
+              >
+                Pay monthly
+              </a>
+            </>
+          )}
+        </span>
         <AskWhatsApp
           product={card.monthly ? `the ${card.tier} website (pay once or ${card.monthly}/mo)` : `the ${card.tier} website`}
-          label={card.monthly ? 'Ask about monthly' : 'Ask first'}
+          label="Ask first"
           className="text-[11.5px]"
         />
       </div>
