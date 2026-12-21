@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import RevealWrapper from '@/components/ui/RevealWrapper';
 import AskWhatsApp from '@/components/order/AskWhatsApp';
+import { PAY_MONTHLY } from '@/lib/pricing';
 
 export interface PricingCardData {
   id: string;
@@ -16,6 +17,11 @@ export interface PricingCardData {
   finePrint?: string;
   /** 50% deposit charged by the Stripe link. */
   deposit: string;
+  /** Pay-monthly price (24 months, hosting + care plan included). */
+  monthly?: string;
+  monthlyRegular?: string;
+  /** Stripe link that starts the monthly subscription. */
+  monthlyStripeUrl?: string;
   stripeUrl: string;
   accentColor: string;
   accentGlow: string;
@@ -198,6 +204,15 @@ function PricingCard({ card, isActive, isFlashing }: { card: PricingCardData; is
       {/* Commitment */}
       <div className="text-[11.5px] md:text-[12px] text-[#7a8494] mb-3 md:mb-5">
         {card.commitment}
+        {card.monthly && (
+          <div className="mt-1.5 text-[12px] md:text-[12.5px] text-[rgba(244,243,240,0.7)]">
+            or <span className="font-semibold text-[#22c3e6]">{card.monthly}/mo</span>
+            {card.monthlyRegular && (
+              <span className="ml-1 text-[#7a8494] line-through"><span className="sr-only">Regular price </span>{card.monthlyRegular}</span>
+            )}{' '}
+            for {PAY_MONTHLY.months} months, {PAY_MONTHLY.label}
+          </div>
+        )}
       </div>
 
       {/* Description: its bottom border is the divider. From md, min height = 4 lines so the
@@ -234,8 +249,26 @@ function PricingCard({ card, isActive, isFlashing }: { card: PricingCardData; is
         Book now · {card.deposit} deposit
       </a>
       <div className="mt-2.5 flex items-center justify-between gap-2 text-[11px] text-[#7a8494]">
-        <span>50% today, the rest at launch</span>
-        <AskWhatsApp product={`the ${card.tier} website`} label="Ask first" className="text-[11.5px]" />
+        <span>
+          50% today, the rest at launch
+          {card.monthly && card.monthlyStripeUrl && (
+            <>
+              {' · '}
+              <a
+                href={card.monthlyStripeUrl}
+                aria-label={`Pay monthly for ${card.tier}: ${card.monthly} a month for ${PAY_MONTHLY.months} months, with Stripe`}
+                className="font-medium text-[#22c3e6] hover:text-[#f4f3f0] no-underline transition-colors"
+              >
+                Pay monthly
+              </a>
+            </>
+          )}
+        </span>
+        <AskWhatsApp
+          product={card.monthly ? `the ${card.tier} website (pay once or ${card.monthly}/mo)` : `the ${card.tier} website`}
+          label="Ask first"
+          className="text-[11.5px]"
+        />
       </div>
     </div>
   );

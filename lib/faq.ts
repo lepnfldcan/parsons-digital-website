@@ -11,7 +11,7 @@ export const faqAnswerText = (item: FaqItem) => (item.note ? `${item.a} ${item.n
 export const faqs: FaqItem[] = [
   {
     q: 'Do I own my website?',
-    a: "Yes. Your domain, the site's code and every account (hosting, Google, email) are set up in your name. There's no contract tying you to me.",
+    a: "Yes. Your domain, the site's code and every account (hosting, Google, email) are set up in your name. If you pay up front, there's no contract tying you to me.",
   },
   {
     q: 'Who hosts it?',
@@ -19,8 +19,13 @@ export const faqs: FaqItem[] = [
   },
   {
     q: 'How does payment work?',
-    a: 'Everything is paid securely through Stripe. For websites, a 50% deposit books your spot, and the rest is due when your site goes live. Shop items are paid up front, and monthly plans are billed to your card each month. Prices are in US dollars.',
+    a: 'Everything is paid securely through Stripe. For websites, you can pay once (a 50% deposit books your spot, the rest is due when your site goes live) or monthly. Shop items are paid up front, and monthly plans are billed to your card each month. Prices are in US dollars.',
     note: 'Canadian clients pay in CAD: Quick Fix $39 CAD (founding price), booking setup $129 CAD.',
+  },
+  {
+    q: 'Can I pay for my website monthly?',
+    a: 'Yes. Instead of paying up front, you can pay monthly for 24 months, and your first month books your spot. Founding prices for my first 10 monthly clients are $99, $149 or $199 a month (regular $119, $169 or $229), in US dollars. Hosting and the Website and Google care plan are included the whole time. You can pay off the rest of the build price at any time, with no fee. After 24 months the site is fully yours, and you can keep the care plan or stop.',
+    note: 'Until it is paid off, the site stays on my hosting. If payments stop, the site goes offline until they restart or the balance is paid. Your domain is always in your name.',
   },
   {
     q: "What if I don't love the first design?",
