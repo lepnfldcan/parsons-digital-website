@@ -10,6 +10,7 @@ const pricingCards: readonly PricingCardData[] = [
     price: WEBSITE_TIERS.quickLaunch.price,
     regularPrice: WEBSITE_TIERS.quickLaunch.regularPrice,
     deposit: WEBSITE_TIERS.quickLaunch.deposit,
+    monthly: WEBSITE_TIERS.quickLaunch.monthly,
     stripeUrl: WEBSITE_TIERS.quickLaunch.stripeUrl,
     commitment: 'One-time · 2 weeks · Yours forever',
     description: "Market-ready in two weeks. A clean, responsive site built from scratch — optimised for Google and ready to convert from day one.",
@@ -31,6 +32,7 @@ const pricingCards: readonly PricingCardData[] = [
     price: WEBSITE_TIERS.professional.price,
     regularPrice: WEBSITE_TIERS.professional.regularPrice,
     deposit: WEBSITE_TIERS.professional.deposit,
+    monthly: WEBSITE_TIERS.professional.monthly,
     stripeUrl: WEBSITE_TIERS.professional.stripeUrl,
     commitment: 'One-time · 3–4 weeks · Yours forever',
     description: "Built to lead in local search. A custom mobile experience, real SEO, and the analytics to track every lead.",
@@ -52,6 +54,7 @@ const pricingCards: readonly PricingCardData[] = [
     price: WEBSITE_TIERS.premium.price,
     regularPrice: WEBSITE_TIERS.premium.regularPrice,
     deposit: WEBSITE_TIERS.premium.deposit,
+    monthly: WEBSITE_TIERS.premium.monthly,
     stripeUrl: WEBSITE_TIERS.premium.stripeUrl,
     commitment: 'One-time · 5–6 weeks · Yours forever',
     description: "Market-defining. For practices competing at the top — custom motion throughout, full structure, ADA compliant, 30 days of support.",
@@ -84,7 +87,7 @@ export default function Services() {
           </p>
         </RevealWrapper>
         <p className="mt-4 md:mt-0 text-[14px] md:text-base font-light text-[rgba(244,243,240,0.5)] max-w-[480px] leading-[1.7] md:self-end">
-          All sites are mobile-responsive, fully secured, and yours to keep. One-time price: a 50% deposit books your spot, the rest is due at launch. No subscriptions, no lock-in.
+          All sites are mobile-responsive, fully secured, and yours to keep. Pay once (a 50% deposit books your spot, the rest at launch) or spread it out monthly with hosting and care included.
         </p>
       </div>
 
