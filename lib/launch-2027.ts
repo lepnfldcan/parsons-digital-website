@@ -83,7 +83,7 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
         tagline: '3 pages for salons, nail studios, massage and other small shops.',
         price: '$199',
         regularPrice: '$900',
-        note: '$399 from July.',
+        note: 'Canadian clients pay CA$199. $399 from July.',
         terms: 'one-time',
         stripeUrl: '',
       },
