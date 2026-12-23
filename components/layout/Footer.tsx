@@ -36,7 +36,8 @@ export default function Footer() {
           <span aria-hidden="true" className="hidden md:inline md:order-3 text-[rgba(244,243,240,0.3)] tracking-[0.04em]">&nbsp;·&nbsp;</span>
 
           <div className="md:order-5 md:w-full text-[rgba(244,243,240,0.2)] tracking-[0.04em] leading-[1.7] md:leading-[1.9]">
-            {CONTACT.website} &nbsp;·&nbsp; {CONTACT.location}
+            {CONTACT.website} &nbsp;·&nbsp; {CONTACT.location} &nbsp;·&nbsp;{' '}
+            <a href="/terms" className="text-[rgba(244,243,240,0.35)] no-underline hover:text-[#f4f3f0]">Terms</a>
           </div>
         </div>
       </div>

@@ -1,7 +1,7 @@
 import SectionEyebrow from '@/components/ui/SectionEyebrow';
 import RevealWrapper from '@/components/ui/RevealWrapper';
 import { CARE_PLAN, FIVE_STAR_STARTER } from '@/lib/care-plan';
-import AskWhatsApp from '@/components/order/AskWhatsApp';
+import AskWhatsApp, { askLink } from '@/components/order/AskWhatsApp';
 
 const card = {
   background: 'rgba(244,243,240,0.035)',
@@ -55,10 +55,10 @@ export default function CarePlan() {
                   <span className="text-[28px] font-extrabold text-[#f4f3f0] tracking-[-0.02em] leading-none">{CARE_PLAN.price}<span className="text-[15px] font-semibold text-[rgba(244,243,240,0.6)]">{CARE_PLAN.period}</span></span>
                   <span className="text-[13px] font-medium text-[#7a8494] line-through"><span className="sr-only">Regular price </span>{CARE_PLAN.regularPrice}/mo</span>
                 </div>
-                <p className="mt-1.5 text-[11.5px] leading-[1.5] text-[#7a8494] md:max-w-[340px]"><span className="font-semibold text-[#22c3e6]">Founding rate:</span> {CARE_PLAN.price} {CARE_PLAN.terms}</p>
+                <p className="mt-1.5 text-[11.5px] leading-[1.5] text-[#7a8494] md:max-w-[340px]"><span className="font-semibold text-[#22c3e6]">Launch price:</span> {CARE_PLAN.price} {CARE_PLAN.terms}</p>
               </div>
               <div className="flex flex-col items-start md:items-end gap-1.5 shrink-0">
-                <PayButton href={CARE_PLAN.stripeUrl} label={`Start the ${CARE_PLAN.name} for ${CARE_PLAN.price} a month, pay securely with Stripe`}>Start for {CARE_PLAN.price}/mo</PayButton>
+                <PayButton href={CARE_PLAN.stripeUrl || askLink('the care plan')} label={`Start the ${CARE_PLAN.name} for ${CARE_PLAN.price} a month, pay securely with Stripe`}>Start for {CARE_PLAN.price}/mo</PayButton>
                 <AskWhatsApp product="the care plan" label="Ask about the care plan" className="text-[12px]" />
               </div>
             </div>
@@ -78,7 +78,7 @@ export default function CarePlan() {
             <div className="mt-auto pt-4 flex flex-col gap-3" style={{ borderTop: '1px solid rgba(244,243,240,0.08)' }}>
               <div>
                 <span className="text-[28px] font-extrabold text-[#f4f3f0] tracking-[-0.02em] leading-none">{FIVE_STAR_STARTER.price}<span className="text-[15px] font-semibold text-[rgba(244,243,240,0.6)]">{FIVE_STAR_STARTER.period}</span></span>
-                <p className="mt-1.5 text-[11.5px] leading-[1.5] text-[#7a8494]"><span className="font-semibold text-[#22c3e6]">Founding price:</span> {FIVE_STAR_STARTER.price} {FIVE_STAR_STARTER.terms}</p>
+                <p className="mt-1.5 text-[11.5px] leading-[1.5] text-[#7a8494]"><span className="font-semibold text-[#22c3e6]">Launch price:</span> {FIVE_STAR_STARTER.price} {FIVE_STAR_STARTER.terms}</p>
               </div>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                 <PayButton href={FIVE_STAR_STARTER.stripeUrl} label={`Order ${FIVE_STAR_STARTER.name} for ${FIVE_STAR_STARTER.price} setup, pay securely with Stripe`}>Order · {FIVE_STAR_STARTER.price} setup</PayButton>

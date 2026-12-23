@@ -1,0 +1,83 @@
+/**
+ * Plain-language terms, one section per service. Each Stripe checkout links its section (/terms#id).
+ * Copy from the "Parsons Digital service agreements (draft)" doc, Dec 23, 2026.
+ * DRAFT: Liam reviews these, ideally with a lawyer, before they go live. Words in [brackets] are blanks.
+ */
+export type TermsSection = { id: string; title: string; intro: string; points: [string, string][] };
+
+export const TERMS_UPDATED = 'December 23, 2026';
+
+export const TERMS: TermsSection[] = [
+  {
+    id: 'all-services',
+    title: 'Terms for every service',
+    intro: 'These apply to everything you buy from Parsons Digital. Each service below adds its own terms.',
+    points: [
+      ['Who I am', 'Parsons Digital is run by Liam Parsons. You can reach me at [business email] or on WhatsApp at +52 55 4540 2582.'],
+      ['What you pay', 'The price shown at checkout, in the currency shown there. Payments go through Stripe, and Stripe emails your receipt.'],
+      ['Launch prices', 'Prices marked as launch prices are for orders placed by June 30, 2027, or until the stated number of clients is reached. The price you pay is locked for what you bought.'],
+      ['What I need from you', 'Access to the accounts I’m working on (website, domain, Google profile or booking tool) and any text or photos the work needs. I start once I have them. If I don’t hear back within 30 days, I may close the order and refund any work I haven’t started.'],
+      ['What you own', 'Your domain, your content and your accounts stay in your name. A site I build for you is yours once it’s paid in full. Pay-monthly sites have their own rule below.'],
+      ['Refunds', 'If I haven’t started the work, you get a full refund. Once the work is delivered, I don’t refund it, but I’ll fix anything that doesn’t match what you ordered. Monthly plans aren’t refunded for part of a month.'],
+      ['Reviews', 'After your work is done, I’ll ask once for an honest review. Leaving one is up to you, and it never changes your price.'],
+      ['Third-party costs', 'Domain fees, booking tool fees, paid Google or ad accounts and similar costs are yours unless a service says it covers them.'],
+      ['Limits', 'I do careful work, but I can’t promise rankings, bookings or sales. My total responsibility for any problem is limited to what you paid me for that service in the last 3 months.'],
+      ['Changes to these terms', 'I may update these terms. Changes don’t affect an order you’ve already paid for, and monthly clients get 30 days’ notice by email.'],
+      ['Law', 'These terms are governed by the laws of [province, state or country].'],
+    ],
+  },
+  {
+    id: 'care-plan',
+    title: 'Website and Google care plan',
+    intro: 'The care plan keeps your website and Google profile working every month for $27 a month for your first 3 months, then $69 a month, in USD. You can cancel any time.',
+    points: [
+      ['What’s included each month', 'Hosting and security updates for your website; up to 30 minutes of small edits, like hours, prices, photos or text; Google Business Profile upkeep; replies to your Google reviews in your voice; and help getting new reviews with a review link and QR code.'],
+      ['What’s not included', 'New pages, redesigns, ads and bigger jobs. I’ll quote those separately before I start. Unused edit time doesn’t carry over.'],
+      ['Billing', 'Stripe charges your card on the same day each month. The first 3 months are $27 each; from month 4 the charge is $69 a month.'],
+      ['Cancelling', 'Cancel any time from the link in your Stripe receipt or by messaging me. The plan stops at the end of the month you’ve paid for, with no fee.'],
+      ['Missed payments', 'Stripe retries a failed payment for up to 2 weeks. If it still fails, I pause the work until the card is updated.'],
+      ['If you cancel', 'A site you’ve paid for in full stays yours. I’ll help move its hosting into your own account.'],
+      ['Price changes', 'Your $69 rate holds as long as you stay on the plan, unless I give you 30 days’ notice by email.'],
+    ],
+  },
+  {
+    id: 'pay-monthly',
+    title: 'Pay-monthly website',
+    intro: 'Instead of paying up front, you pay for your website monthly for 24 months, with hosting and the care plan included the whole time.',
+    points: [
+      ['Prices', 'Founding prices for the first 10 monthly clients are $99, $149 or $199 a month for Quick Launch, Professional or Premium, in USD (regular $119, $169 or $229).'],
+      ['Starting', 'Your first monthly payment books your spot, and Stripe charges the same day each month after that.'],
+      ['What’s included', 'The website package you picked, with its pages and revision rounds; hosting; and everything in the Website and Google care plan.'],
+      ['Paying it off early', 'You can pay off the rest at any time, with no fee. The amount left is the up-front price of your package minus the monthly payments you’ve made.'],
+      ['Hosting until it’s paid off', 'Your site stays on my hosting until it’s paid off. Your domain is always in your name.'],
+      ['If payments stop', 'After a failed payment, I’ll email you. If it isn’t fixed within 14 days, the site goes offline until payments restart or the balance is paid. Nothing more is charged once you stop.'],
+      ['After 24 months', 'The site is fully yours. You can keep the care plan at its normal price or stop.'],
+    ],
+  },
+  {
+    id: 'ai-receptionist',
+    title: 'AI receptionist for trades',
+    intro: 'An AI phone receptionist answers your calls, takes messages and books jobs, for a $199 setup fee plus $149 a month, in USD. You can cancel any time.',
+    points: [
+      ['Setup', 'I set up the receptionist with your business details, hours, services and booking rules, and test it with you before it goes live.'],
+      ['Monthly', 'The $149 covers the phone service, up to [number] minutes of calls a month, script updates and a monthly call summary. Extra minutes are billed at cost, and I’ll tell you before that happens.'],
+      ['Telling callers', 'The receptionist tells callers it’s an automated assistant. If calls are recorded, it says so at the start of the call.'],
+      ['What it can’t do', 'It can make mistakes, so check bookings it makes and don’t use it for emergencies. You stay responsible for what you promise customers.'],
+      ['Cancelling', 'Cancel any time from your Stripe receipt or by message. Service stops at the end of the paid month. The setup fee isn’t refunded once the receptionist is live.'],
+    ],
+  },
+  {
+    id: 'one-time',
+    title: 'One-time services',
+    intro: 'These are paid in full at checkout. The terms for every service above apply to each one.',
+    points: [
+      ['Quick Fix ($27 for the first 20 clients, then $49)', 'One small fix, like a broken booking link or button, a phone or text link that doesn’t work, or a wrong map or review link. Usually done within 48 hours of getting access.'],
+      ['Booking setup ($99)', 'I connect your booking tool, like Calendly or Jane, to your website and Google profile. The booking tool’s own fees are yours.'],
+      ['Small-shop site ($199)', 'A 3-page website with one round of changes, ready in about [number] business days after I get your text and photos.'],
+      ['Trades site ($299)', 'A 5-page website with click-to-call buttons and one round of changes, ready in about [number] business days.'],
+      ['Med spa site ($499)', 'A website with up to [number] pages and one round of changes, ready in about [number] business days.'],
+      ['Five-Star Starter ($99 plus the stand)', 'A countertop stand with a QR code to your Google review page, plus follow-up messages asking customers for a review. The stand is billed at cost before I order it. Follow-ups go only to customers who agreed to hear from you, every customer is asked the same way, and nobody gets a reward for a review. Follow-ups continue as part of the care plan.'],
+      ['Hosting and domains', 'Sites are hosted on Vercel in an account in your name, which is free for most small sites. A domain, if you need one, is yours to buy and own.'],
+    ],
+  },
+];

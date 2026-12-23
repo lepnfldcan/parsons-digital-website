@@ -12,11 +12,12 @@ export const CARE_PLAN = {
     'Replies to your Google reviews, written in your voice',
     'Help getting new reviews, with a review link and QR code you can share',
   ],
-  price: '$69',
-  regularPrice: '$99',
+  price: '$27',
+  regularPrice: '$129',
   period: '/mo',
-  terms: 'USD a month for 6 months for the first 10 clients, then $99. Cancel any time.',
-  stripeUrl: 'https://buy.stripe.com/6oU00k76ggEX8HZ09MfQI0g',
+  terms: 'USD a month for your first 3 months, then $69 a month. Cancel any time.',
+  // New link ($69/mo with the LAUNCH27 code filled in) goes here once it's made in Stripe.
+  stripeUrl: '',
 } as const;
 
 export const FIVE_STAR_STARTER = {
@@ -31,6 +32,6 @@ export const FIVE_STAR_STARTER = {
   ],
   price: '$99',
   period: ' setup',
-  terms: 'USD setup for the first 10 clients, plus the stand. Follow-ups continue on the care plan.',
+  terms: 'USD setup, plus the cost of the stand. Follow-ups continue on the care plan.',
   stripeUrl: 'https://buy.stripe.com/aFadRa62c74nf6n2hUfQI0f',
 } as const;

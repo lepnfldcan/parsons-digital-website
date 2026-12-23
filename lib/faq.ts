@@ -20,7 +20,7 @@ export const faqs: FaqItem[] = [
   {
     q: 'How does payment work?',
     a: 'Everything is paid securely through Stripe. For websites, you can pay once (a 50% deposit books your spot, the rest is due when your site goes live) or monthly. Shop items are paid up front, and monthly plans are billed to your card each month. Prices are in US dollars.',
-    note: 'Canadian clients pay in CAD: Quick Fix $39 CAD (founding price), booking setup $129 CAD.',
+    note: 'Canadian clients pay in CAD for small fixes: Quick Fix CA$27 (launch price), booking setup CA$129. Every checkout asks you to tick that you agree to the terms for that service, and Stripe emails your receipt.',
   },
   {
     q: 'Can I pay for my website monthly?',
@@ -41,14 +41,18 @@ export const faqs: FaqItem[] = [
   },
   {
     q: 'What happens after my fix is done?',
-    a: 'Your fix is yours to keep, with nothing more to pay. If you’d like ongoing help, you can join the Website and Google care plan. It covers hosting, updates, small edits, your Google profile, review replies and help getting new reviews. Founding clients pay $69 a month for the first 6 months, then $99 a month, in US dollars. You can cancel any time, with no fees.',
+    a: 'Your fix is yours to keep, with nothing more to pay. If you’d like ongoing help, you can join the Website and Google care plan. It covers hosting, updates, small edits, your Google profile, review replies and help getting new reviews. At launch prices it’s $27 a month for your first 3 months, then $69 a month, in US dollars. You can cancel any time, with no fees.',
   },
   {
     q: 'Do you work with clients outside Mexico?',
     a: 'Yes. I work remotely with businesses across Canada, the US and Mexico, by email, video or WhatsApp.',
   },
   {
-    q: 'How long do founding prices last?',
-    a: 'Founding prices are for my first 10 small-fix clients and my next 3 website clients. Once those spots are filled, regular prices apply.',
+    q: 'How long do launch prices last?',
+    a: 'Launch prices are for orders placed by June 30, 2027. The $27 Quick Fix is for my first 20 clients, then it’s $49. Website founding rates are for my next 3 website clients. Whatever you pay, your price is locked for what you bought.',
+  },
+  {
+    q: 'What am I agreeing to when I pay?',
+    a: 'Each service has short, plain-language terms on my terms page: what’s included, how billing works and how to cancel. Stripe checkout links them and asks you to tick that you agree before you pay.',
   },
 ];

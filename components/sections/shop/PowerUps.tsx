@@ -1,4 +1,4 @@
-import AskWhatsApp from '@/components/order/AskWhatsApp';
+import AskWhatsApp, { askLink } from '@/components/order/AskWhatsApp';
 import type { PowerUp, PowerUpGlyph } from '@/lib/shop';
 
 const GLYPHS: Record<PowerUpGlyph, string> = {
@@ -39,7 +39,7 @@ export function PowerUpRow({ item }: { item: PowerUp }) {
       <ClayCoin glyph={item.glyph} accent={item.accent} size={30} />
       <div className="flex-1 min-w-0">
         <a
-          href={item.stripeUrl}
+          href={item.stripeUrl || askLink(item.label)}
           aria-label={`${monthly ? 'Subscribe to' : 'Buy'} ${item.label} for ${item.price}, pay securely with Stripe`}
           className="block font-semibold text-[14px] md:text-[15px] text-[#f4f3f0] no-underline leading-[1.3] group-hover:text-[#22c3e6] transition-colors after:absolute after:inset-0 after:content-['']"
         >
@@ -47,7 +47,12 @@ export function PowerUpRow({ item }: { item: PowerUp }) {
         </a>
         <p className="text-[12px] md:text-[12.5px] font-light leading-[1.45] text-[rgba(244,243,240,0.5)] truncate md:whitespace-normal">{item.description}</p>
       </div>
-      <span className="shrink-0 text-[13.5px] md:text-[14px] font-bold text-[#f4f3f0] whitespace-nowrap">{item.price}</span>
+      <span className="shrink-0 text-[13.5px] md:text-[14px] font-bold text-[#f4f3f0] whitespace-nowrap">
+        {item.price}
+        {item.regularPrice && (
+          <span className="ml-1.5 text-[12px] font-medium text-[#7a8494] line-through"><span className="sr-only">Regular price </span>{item.regularPrice}</span>
+        )}
+      </span>
       <span aria-hidden="true" className="hidden md:inline-flex shrink-0 items-center gap-1 text-[12.5px] font-semibold text-[#0891b2] group-hover:text-[#22c3e6] transition-colors">
         {monthly ? 'Subscribe' : 'Buy'}
         <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
