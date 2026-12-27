@@ -20,7 +20,7 @@ export const faqs: FaqItem[] = [
   {
     q: 'How does payment work?',
     a: 'Everything is paid securely through Stripe. For websites, you can pay once (a 50% deposit books your spot, the rest is due when your site goes live) or monthly. Shop items are one-off payments, and monthly plans are billed to your card each month with no lock-in. Prices are in US dollars.',
-    note: 'Canadian clients pay in CAD for small fixes: Quick Fix CA$27 (launch price), booking setup CA$129. Stripe emails your receipt.',
+    note: 'Canadian clients pay the same number in CAD on launch prices, for example Quick Fix CA$27 and booking setup CA$99. Stripe emails your receipt.',
   },
   {
     q: 'Can I pay for my website monthly?',
