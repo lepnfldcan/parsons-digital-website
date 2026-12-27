@@ -8,13 +8,13 @@
 import { useState, useEffect } from 'react';
 
 const navLinks = [
-  { label: 'Work', href: '#work' },
-  { label: 'Pricing', href: '#services' },
-  { label: 'Shop', href: '#shop' },
-  { label: 'Why Me', href: '#about' },
-  { label: 'Process', href: '#process' },
-  { label: 'FAQ', href: '#faq' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Work', href: '/#work' },
+  { label: 'Pricing', href: '/#services' },
+  { label: 'Shop', href: '/#shop' },
+  { label: 'Why Me', href: '/#about' },
+  { label: 'Process', href: '/#process' },
+  { label: 'FAQ', href: '/#faq' },
+  { label: 'Contact', href: '/#contact' },
 ];
 
 export default function MobileNav() {
