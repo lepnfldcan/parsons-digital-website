@@ -33,6 +33,14 @@ export default function Shop() {
         </div>
       </RevealWrapper>
 
+      <a
+        href="/2027"
+        className="flex flex-wrap items-center justify-between gap-2 mb-4 md:mb-6 px-4 py-3 rounded-xl no-underline text-[14px] text-[#f4f3f0] bg-[rgba(255,138,61,0.1)] border border-[rgba(255,138,61,0.4)] hover:bg-[rgba(255,138,61,0.18)] transition-colors"
+      >
+        <span><span className="font-extrabold text-[#ff8a3d]">2027 launch menu:</span> every launch price in one place, from $27 fixes to new sites.</span>
+        <span className="font-semibold">See the prices →</span>
+      </a>
+
       {/* Bento storefront */}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4 md:grid-rows-[repeat(2,minmax(270px,auto))]">
         <RevealWrapper className="col-span-2 md:row-span-2">
