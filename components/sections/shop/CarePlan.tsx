@@ -55,7 +55,7 @@ export default function CarePlan() {
                   <span className="text-[28px] font-extrabold text-[#f4f3f0] tracking-[-0.02em] leading-none">{CARE_PLAN.price}<span className="text-[15px] font-semibold text-[rgba(244,243,240,0.6)]">{CARE_PLAN.period}</span></span>
                   <span className="text-[13px] font-medium text-[#7a8494] line-through"><span className="sr-only">Regular price </span>{CARE_PLAN.regularPrice}/mo</span>
                 </div>
-                <p className="mt-1.5 text-[11.5px] leading-[1.5] text-[#7a8494] md:max-w-[340px]"><span className="font-semibold text-[#22c3e6]">Launch price:</span> {CARE_PLAN.price} {CARE_PLAN.terms}</p>
+                <p className="mt-1.5 text-[11.5px] leading-[1.5] text-[#7a8494] md:max-w-[340px]"><span className="font-semibold text-[#22c3e6]">Launch price:</span> {CARE_PLAN.price} {CARE_PLAN.terms} <a href="/terms#care-plan" className="underline underline-offset-2 hover:text-[#f4f3f0]">Terms</a></p>
               </div>
               <div className="flex flex-col items-start md:items-end gap-1.5 shrink-0">
                 <PayButton href={CARE_PLAN.stripeUrl || askLink('the care plan')} label={`Start the ${CARE_PLAN.name} for ${CARE_PLAN.price} a month, pay securely with Stripe`}>Start for {CARE_PLAN.price}/mo</PayButton>

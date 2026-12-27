@@ -19,8 +19,8 @@ export const faqs: FaqItem[] = [
   },
   {
     q: 'How does payment work?',
-    a: 'Everything is paid securely through Stripe. For websites, you can pay once (a 50% deposit books your spot, the rest is due when your site goes live) or monthly. Shop items are paid up front, and monthly plans are billed to your card each month. Prices are in US dollars.',
-    note: 'Canadian clients pay in CAD for small fixes: Quick Fix CA$27 (launch price), booking setup CA$129. Every checkout asks you to tick that you agree to the terms for that service, and Stripe emails your receipt.',
+    a: 'Everything is paid securely through Stripe. For websites, you can pay once (a 50% deposit books your spot, the rest is due when your site goes live) or monthly. Shop items are one-off payments, and monthly plans are billed to your card each month with no lock-in. Prices are in US dollars.',
+    note: 'Canadian clients pay in CAD for small fixes: Quick Fix CA$27 (launch price), booking setup CA$129. Stripe emails your receipt.',
   },
   {
     q: 'Can I pay for my website monthly?',
@@ -53,6 +53,6 @@ export const faqs: FaqItem[] = [
   },
   {
     q: 'What am I agreeing to when I pay?',
-    a: 'Each service has short, plain-language terms on my terms page: what’s included, how billing works and how to cancel. Stripe checkout links them and asks you to tick that you agree before you pay.',
+    a: 'Each service has short, plain-language terms on my terms page at parsonsdigital.com/terms: what’s included, whether it’s a one-off payment or monthly, and how to cancel. Monthly plans have no lock-in, and you can cancel any time.',
   },
 ];

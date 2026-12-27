@@ -28,7 +28,7 @@ export default function Shop() {
             </h2>
           </div>
           <p className="text-[14px] md:text-base font-light text-[rgba(244,243,240,0.55)] md:text-[rgba(244,243,240,0.5)] max-w-[480px] leading-[1.65] md:leading-[1.7] md:self-end">
-            Done-for-you, no calls needed. Pick one, pay securely with Stripe, and it&apos;s handled — most fixes in 48 hours.
+            Done-for-you, no calls needed. Each one is a one-off payment through Stripe, with nothing more to pay, and most fixes are done in 48 hours.
           </p>
         </div>
       </RevealWrapper>
@@ -68,6 +68,12 @@ export default function Shop() {
                 <ul className="list-none p-0 m-0">
                   {list.items.map((p) => <PowerUpRow key={p.id} item={p} />)}
                 </ul>
+                <p className="mt-2 text-[12px] leading-[1.5] text-[#7a8494]">
+                  {list.title === 'Monthly'
+                    ? 'Billed by Stripe each month. No lock-in, cancel any time.'
+                    : 'Paid once, with nothing more to pay.'}{' '}
+                  <a href="/terms" className="text-[rgba(244,243,240,0.55)] underline underline-offset-2 hover:text-[#f4f3f0]">Terms</a>
+                </p>
               </div>
             ))}
           </div>
