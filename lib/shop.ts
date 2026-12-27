@@ -91,7 +91,7 @@ export const SHOP_ITEMS: ShopItem[] = [
     name: 'Quick Fix',
     price: '$27',
     regularPrice: '$99',
-    foundingNote: 'Launch price for my first 20 clients, then $49',
+    foundingNote: 'Launch price until June 30, 2027, then $49',
     tagline: 'I fix a broken booking link or button, a phone or text link that doesn’t work, or a wrong map or review link, done in about 48 hours.',
     icon: 'quickfix',
     accent: '#ff8a3d',

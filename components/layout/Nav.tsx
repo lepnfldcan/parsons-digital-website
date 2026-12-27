@@ -1,10 +1,15 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 
 export default function Nav() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const pathname = usePathname();
+  // Light-background pages (e.g. the /2027 flyer) need the nav solid from the top,
+  // or the near-white wordmark is invisible. Keep every other page transparent at the top.
+  const lightPage = pathname === '/2027';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -19,7 +24,9 @@ export default function Nav() {
       className={`fixed top-0 left-0 right-0 z-[100] px-[60px] py-6 hidden md:flex items-center justify-between transition-[background,padding] duration-[400ms] ${
         isScrolled
           ? 'bg-[rgba(30,37,48,0.95)] backdrop-blur-md !py-4 border-b border-[rgba(244,243,240,0.08)]'
-          : 'bg-transparent'
+          : lightPage
+            ? 'bg-[rgba(30,37,48,0.97)] backdrop-blur-md border-b border-[rgba(244,243,240,0.08)]'
+            : 'bg-transparent'
       }`}
     >
       {/* Logo lockup */}

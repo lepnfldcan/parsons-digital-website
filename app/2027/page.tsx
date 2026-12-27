@@ -26,8 +26,15 @@ const PALETTES = {
     save: '#111111', saveInk: '#c6f432', hotSave: '#111111', hotSaveInk: '#c6f432', btn: '#111111', btnInk: '#ffffff',
     btnHover: '#3a3a3a', card: '#ffffff', muted: '#4a4a48', yr: '#c6f432',
   },
+  // Clean white: red + near-black on white. No cream — modern, not editorial.
+  redWhite: {
+    bg: '#ffffff', band: '#c8202a', bandInk: '#ffffff', hero: '#ffffff', heroInk: '#141414', ink: '#141414', line: '#141414',
+    tag: '#c8202a', tagInk: '#ffffff', tile: '#141414', tileInk: '#ffffff', hotTile: '#c8202a', hotTileInk: '#ffffff',
+    save: '#141414', saveInk: '#ffffff', hotSave: '#f2c14e', hotSaveInk: '#141414', btn: '#141414', btnInk: '#ffffff',
+    btnHover: '#c8202a', card: '#ffffff', muted: '#6b6b6b', yr: '#c8202a',
+  },
 } as const;
-const ACTIVE: keyof typeof PALETTES = 'redCream';
+const ACTIVE: keyof typeof PALETTES = 'redWhite';
 const C = PALETTES[ACTIVE];
 
 export const metadata: Metadata = {
@@ -55,6 +62,7 @@ const display: CSSProperties = { fontFamily: 'var(--font-anton), Impact, sans-se
 
 function Card({ item }: { item: LaunchItem }) {
   const hot = !!item.featured;
+  const monthly = item.period === '/mo';
   const href = item.stripeUrl || askLink(item.name);
   return (
     <article className="relative flex flex-col" style={{ background: C.card, border: `2px solid ${C.line}` }}>
@@ -72,20 +80,37 @@ function Card({ item }: { item: LaunchItem }) {
         </svg>
       </div>
       <div className="flex flex-col gap-2 flex-1 px-4 pt-3.5 pb-4">
+        <span
+          className="self-start text-[11px] font-extrabold uppercase tracking-[0.08em] px-2 py-0.5"
+          style={monthly ? { background: C.ink, color: C.bg } : { border: `1.5px solid ${C.line}`, color: C.muted }}
+        >
+          {monthly ? 'Monthly' : 'One-time'}
+        </span>
         <h3 className="m-0 text-[20px] leading-[1.15] font-extrabold">{item.name}</h3>
         <p className="m-0 text-[15px]" style={{ color: C.muted }}>{item.tagline}</p>
-        <div className="mt-auto flex flex-wrap items-end gap-2.5">
+        {item.exampleUrl && (
+          <a
+            href={item.exampleUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="self-start m-0 text-[13.5px] font-bold underline underline-offset-2"
+            style={{ color: C.ink }}
+          >
+            See an example &rarr;
+          </a>
+        )}
+        <div className="mt-auto">
           <span
-            className="text-[44px] leading-none pt-1.5 pb-1 px-3"
+            className="inline-block text-[44px] leading-none pt-1.5 pb-1 px-3"
             style={{ ...display, background: C.tag, color: C.tagInk, clipPath: 'polygon(0 0,100% 0,100% 100%,10px 100%,0 calc(100% - 10px))' }}
           >
             {item.price}
             {item.period && <small className="text-[20px]">{item.period}</small>}
           </span>
           {item.regularPrice && (
-            <span className="text-[15px]" style={{ color: C.muted }}>
+            <p className="mt-2 m-0 text-[15px]" style={{ color: C.muted }}>
               Reg. <s className="font-bold"><span className="sr-only">Regular price </span>{item.regularPrice}</s>
-            </span>
+            </p>
           )}
         </div>
         {item.note && <p className="m-0 text-[13.5px]">{item.note}</p>}
@@ -93,6 +118,9 @@ function Card({ item }: { item: LaunchItem }) {
           {item.billing}{' '}
           <Link href={`/terms#${item.terms}`} className="font-normal underline underline-offset-2" style={{ color: C.muted }}>Terms</Link>
         </p>
+        {item.upsell && (
+          <p className="m-0 text-[13px] font-bold" style={{ color: C.tag }}>{item.upsell}</p>
+        )}
         <a
           href={href}
           className="launch-btn block text-center no-underline font-extrabold uppercase py-3 min-h-[44px]"
@@ -130,8 +158,8 @@ export default function Launch2027() {
           <h1 className="mt-3.5 mb-2.5 text-[clamp(32px,5vw,52px)] leading-[1.05] uppercase" style={display}>
             Launch deals for small businesses
           </h1>
-          <p className="m-0 text-[17px] max-w-[46ch]">
-            New websites, quick fixes and monthly care at launch prices for my first clients. Every price shows the regular price beside it.
+          <p className="m-0 text-[17px] max-w-[48ch]">
+            Websites, quick fixes and monthly care at my 2027 launch prices, while I take on my first clients. These rates run January through June—after that, prices go up. Where there is a regular price, it is shown with the launch price, so you can see exactly what you save.
           </p>
         </div>
         <div
@@ -141,7 +169,7 @@ export default function Launch2027() {
           <div>
             <small className="font-extrabold text-[16px] uppercase">Quick fixes</small>
             <b className="block text-[clamp(64px,12vw,110px)] leading-[0.9]" style={display}>$27</b>
-            <small className="font-extrabold text-[16px] uppercase">First {LAUNCH.quickFixLimit} clients</small>
+            <small className="font-extrabold text-[16px] uppercase">Until July</small>
           </div>
         </div>
       </header>
@@ -153,7 +181,7 @@ export default function Launch2027() {
             <span aria-hidden="true" className="flex-1 h-1" style={{ background: C.line }} />
           </h2>
           <p className="m-0 mb-4 text-[15px]" style={{ color: C.muted }}>{g.intro}</p>
-          <div className="grid gap-3.5 max-w-[1240px] grid-cols-[repeat(auto-fill,minmax(250px,1fr))]">
+          <div className={`grid gap-3.5 grid-cols-1 sm:grid-cols-2 ${g.items.length === 2 ? 'lg:grid-cols-2 max-w-[768px]' : 'lg:grid-cols-3 max-w-[1152px]'}`}>
             {g.items.map((item) => <Card key={item.id} item={item} />)}
           </div>
         </section>
@@ -163,7 +191,7 @@ export default function Launch2027() {
         <h2 className="m-0 mb-4 text-[clamp(30px,4vw,44px)] leading-none uppercase" style={display}>How buying works</h2>
         <ol className="grid gap-3.5 max-w-[1240px] md:grid-cols-3 list-none p-0 m-0">
           {[
-            ['Pick and pay', 'Press Buy now. Stripe shows the price and the terms, and you tick that you agree before you pay.'],
+            ['Pick and pay', 'Press Buy now. Stripe shows the price and terms—just check the box to agree before you pay.'],
             ['Get your receipt', 'Stripe emails your receipt, and I email you a welcome note with what happens next.'],
             ['I get to work', 'I message you within one business day for any logins or photos I need.'],
           ].map(([t, d]) => (
@@ -176,8 +204,9 @@ export default function Launch2027() {
       </section>
 
       <p className="m-0 px-[max(5vw,16px)] pt-5 pb-9 text-[14px]" style={{ color: C.muted, background: C.card, borderTop: `6px solid ${C.line}` }}>
-        Launch prices are for orders placed January 1 to {LAUNCH.ends}. Prices in USD unless marked CA$. Every checkout links the{' '}
-        <Link href="/terms" className="underline underline-offset-2" style={{ color: C.ink }}>terms</Link> for that service. Questions first? Every card has a WhatsApp button.
+        Launch prices are for orders placed January 1 to {LAUNCH.ends}. Every checkout links the{' '}
+        <Link href="/terms" className="underline underline-offset-2" style={{ color: C.ink }}>terms</Link> for that service. Questions first?{' '}
+        <a href={askLink('the 2027 launch prices')} className="underline underline-offset-2" style={{ color: C.ink }}>Message me on WhatsApp</a>.
       </p>
     </main>
   );

@@ -19,12 +19,12 @@ export const faqs: FaqItem[] = [
   },
   {
     q: 'How does payment work?',
-    a: 'Everything is paid securely through Stripe. For websites, you can pay once (a 50% deposit books your spot, the rest is due when your site goes live) or monthly. Shop items are one-off payments, and monthly plans are billed to your card each month with no lock-in. Prices are in US dollars.',
-    note: 'Canadian clients pay in CAD for small fixes: Quick Fix CA$27 (launch price), booking setup CA$129. Stripe emails your receipt.',
+    a: 'Everything is paid securely through Stripe. For websites, you can pay once (a 50% deposit books your spot, the rest is due when your site goes live) or monthly. Shop items are one-off payments, and monthly plans are billed to your card each month with no lock-in.',
+    note: 'Stripe emails your receipt.',
   },
   {
     q: 'Can I pay for my website monthly?',
-    a: 'Yes. Instead of paying up front, you can pay monthly for 24 months, and your first month books your spot. Founding prices for my first 10 monthly clients are $99, $149 or $199 a month (regular $119, $169 or $229), in US dollars. Hosting and the Website and Google care plan are included the whole time. You can pay off the rest of the build price at any time, with no fee. After 24 months the site is fully yours, and you can keep the care plan or stop.',
+    a: 'Yes. Instead of paying up front, you can pay monthly for 24 months, and your first month books your spot. Founding prices for my first 10 monthly clients are $99, $149 or $199 a month (regular $119, $169 or $229). Hosting and the Monthly Care Plan are included the whole time. You can pay off the rest of the build price at any time, with no fee. After 24 months the site is fully yours, and you can keep the care plan or stop.',
     note: 'Until it is paid off, the site stays on my hosting. If payments stop, the site goes offline until they restart or the balance is paid. Your domain is always in your name.',
   },
   {
@@ -41,7 +41,7 @@ export const faqs: FaqItem[] = [
   },
   {
     q: 'What happens after my fix is done?',
-    a: 'Your fix is yours to keep, with nothing more to pay. If you’d like ongoing help, you can join the Website and Google care plan. It covers hosting, updates, small edits, your Google profile, review replies and help getting new reviews. At launch prices it’s $27 a month for your first 3 months, then $69 a month, in US dollars. You can cancel any time, with no fees.',
+    a: 'Your fix is yours to keep, with nothing more to pay. If you’d like ongoing help, you can join the Monthly Care Plan. It covers hosting, updates, small edits, your Google profile, review replies and help getting new reviews. At launch prices it’s $27 a month for your first 3 months, then $69 a month. You can cancel any time, with no fees.',
   },
   {
     q: 'Do you work with clients outside Mexico?',
@@ -49,7 +49,7 @@ export const faqs: FaqItem[] = [
   },
   {
     q: 'How long do launch prices last?',
-    a: 'Launch prices are for orders placed by June 30, 2027. The $27 Quick Fix is for my first 20 clients, then it’s $49. Website founding rates are for my next 3 website clients. Whatever you pay, your price is locked for what you bought.',
+    a: 'Launch prices are for orders placed by June 30, 2027. The $27 Quick Fix becomes $49 from July. Website founding rates are for my next 3 website clients. Whatever you pay, your price is locked for what you bought.',
   },
   {
     q: 'What am I agreeing to when I pay?',
