@@ -53,6 +53,6 @@ export const faqs: FaqItem[] = [
   },
   {
     q: 'What am I agreeing to when I pay?',
-    a: 'Each service has short, plain-language terms on my terms page at parsonsdigital.com/terms: what’s included, whether it’s a one-off payment or monthly, and how to cancel. Monthly plans have no lock-in, and you can cancel any time.',
+    a: 'Each service has short, plain-language terms on my terms page at parsonsdigital.com/terms: what’s included, whether it’s a one-off payment or monthly, and how to cancel. At Stripe checkout you tick a box to agree to those terms before you pay. Monthly plans have no lock-in, and you can cancel any time.',
   },
 ];
