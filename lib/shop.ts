@@ -86,8 +86,8 @@ export const SHOP_ITEMS: ShopItem[] = [
   },
   {
     id: 'quick-fix',
-    // New $27 launch link goes here once it's made in Stripe (the old $29 link is retired).
-    stripeUrl: '',
+    // $27 launch link (US$27 or CA$27), limited to 20 payments in Stripe. The old $29 link is retired.
+    stripeUrl: 'https://buy.stripe.com/5kQ14o1LW60jaQ709MfQI0k',
     name: 'Quick Fix',
     price: '$27',
     regularPrice: '$99',
@@ -119,7 +119,7 @@ export type PowerUp = {
 
 /** Power-ups: work with a website or on their own. Labels, prices and descriptions carried over from the original section. */
 export const ONE_TIME_POWER_UPS: PowerUp[] = [
-  { id: 'voice', label: 'AI Receptionist setup', price: '$199', regularPrice: '$499', description: 'Never miss a call. Answers, takes messages and books jobs 24/7. Then $149 a month.', glyph: 'voice', accent: '#22c3e6', stripeUrl: '' },
+  { id: 'voice', label: 'AI Receptionist setup', price: '$199', regularPrice: '$499', description: 'Never miss a call. Answers, takes messages and books jobs 24/7. Then $149 a month.', glyph: 'voice', accent: '#22c3e6', stripeUrl: 'https://buy.stripe.com/aFabJ2fCM74n7DV09MfQI0p' },
   { id: 'chatbot', label: 'AI Chatbot', price: '$600', description: 'Answer the questions you get asked every day — automatically.', glyph: 'chat', accent: '#60a5fa', stripeUrl: 'https://buy.stripe.com/3cI00k62cdsL5vN3lYfQI0a' },
   { id: 'gbp-setup', label: 'GBP Setup', price: '$79', description: 'Get found in local search and Google Maps from day one.', glyph: 'pin', accent: '#f5b544', stripeUrl: 'https://buy.stripe.com/8x228s4Y8agz0btaOqfQI08' },
   { id: 'booking', label: 'Booking Integration', price: '$99', regularPrice: '$199', description: 'Connect Calendly, Jane, or your preferred scheduler to your site.', glyph: 'calendar', accent: '#34d399', stripeUrl: 'https://buy.stripe.com/3cI8wQ2Q04Wfgarf4GfQI02' },
@@ -127,7 +127,7 @@ export const ONE_TIME_POWER_UPS: PowerUp[] = [
 
 export const MONTHLY_POWER_UPS: PowerUp[] = [
   { id: 'gbp-monthly', label: 'GBP Management + Local SEO', price: '$150/mo', description: 'Keep your Google presence active and your rankings climbing.', glyph: 'chart', accent: '#f5b544', stripeUrl: 'https://buy.stripe.com/9B66oIbmwagz6zR7CefQI0d' },
-  { id: 'voice-monthly', label: 'AI Receptionist monthly', price: '$149/mo', regularPrice: '$299/mo', description: 'Phone line, script updates, call log review and a monthly summary.', glyph: 'signal', accent: '#22c3e6', stripeUrl: '' },
+  { id: 'voice-monthly', label: 'AI Receptionist monthly', price: '$149/mo', regularPrice: '$299/mo', description: 'Phone line, script updates, call log review and a monthly summary.', glyph: 'signal', accent: '#22c3e6', stripeUrl: 'https://buy.stripe.com/aFabJ2fCM74n7DV09MfQI0p' },
   { id: 'maintenance', label: 'Website Maintenance', price: '$100/mo', description: 'Content edits, dependency updates, uptime monitoring, priority support.', glyph: 'wrench', accent: '#ff7a6b', stripeUrl: 'https://buy.stripe.com/cNicN6ais74nbUb2hUfQI0e' },
   { id: 'chatbot-monthly', label: 'AI Chatbot Hosting', price: '$75/mo', description: 'Uptime, retraining when FAQs change, monthly usage report.', glyph: 'bubbles', accent: '#60a5fa', stripeUrl: 'https://buy.stripe.com/dRm6oI2Q01K30bt6yafQI0b' },
 ];
