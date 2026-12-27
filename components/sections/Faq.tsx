@@ -1,6 +1,6 @@
 import SectionEyebrow from '@/components/ui/SectionEyebrow';
 import RevealWrapper from '@/components/ui/RevealWrapper';
-import { faqs } from '@/lib/faq';
+import { visibleFaqs as faqs } from '@/lib/faq';
 
 // The FAQPage JSON-LD in lib/structured-data.ts is built from the same `faqs` data,
 // so what's shown here and what Google reads always match word for word.

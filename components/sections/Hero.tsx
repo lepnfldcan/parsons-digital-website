@@ -1,4 +1,5 @@
 import HeroDevices from '@/components/ui/HeroDevices';
+import { SHOW_LEGACY_OFFERS } from '@/lib/offers';
 
 // One hero for every screen size. Below md it keeps the phone look (PD mark, stacked glow buttons,
 // circuit gleam, staggered reveal); from md up it's the desktop layout, with the devices visual from xl.
@@ -126,7 +127,7 @@ export default function Hero() {
           </div>
 
           <p className={`mt-5 md:mt-6 text-[11px] md:text-[12px] leading-[1.6] tracking-[0.06em] text-[rgba(244,243,240,0.55)] ${reveal.proof}`}>
-            Full sites in 2 to 6 weeks &nbsp;·&nbsp; Small fixes in 48 hours
+            {SHOW_LEGACY_OFFERS ? <>Full sites in 2 to 6 weeks &nbsp;·&nbsp; Small fixes in 48 hours</> : <>Small fixes in 48 hours &nbsp;·&nbsp; Website delivery date agreed before I start</>}
           </p>
         </div>
 

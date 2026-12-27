@@ -7,6 +7,8 @@ import CaseStudy from '@/components/sections/CaseStudy';
 import Contact from '@/components/sections/Contact';
 import Faq from '@/components/sections/Faq';
 import Shop from '@/components/sections/shop/Shop';
+import LaunchMenu from '@/components/sections/LaunchMenu';
+import { SHOW_LEGACY_OFFERS } from '@/lib/offers';
 import Genie from '@/components/genie/Genie';
 import { homeJsonLd } from '@/lib/structured-data';
 import { pageUrls } from '@/lib/seo';
@@ -14,7 +16,7 @@ import { pageUrls } from '@/lib/seo';
 export const metadata: Metadata = {
   title: 'Parsons Digital — Web Design for Service Businesses',
   description:
-    'I build clean, fast websites for local businesses — from a single landing page to a fully custom build with booking, payments, or a chatbot.',
+    'Websites from $199, $27 quick fixes and monthly website and Google care for small businesses in Canada, the US and Mexico. 2027 launch prices.',
   ...pageUrls('/'),
 };
 
@@ -32,8 +34,14 @@ export default function Home() {
       <Hero />
       <CaseStudy />
       <Divider />
-      <Services />
-      <Shop />
+      {SHOW_LEGACY_OFFERS ? (
+        <>
+          <Services />
+          <Shop />
+        </>
+      ) : (
+        <LaunchMenu />
+      )}
       <Divider />
       <WhyMe />
       <Divider />

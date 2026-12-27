@@ -4,18 +4,26 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { WEBSITE_TIERS } from '@/lib/pricing';
 import { SHOP_ITEMS, ONE_TIME_POWER_UPS, MONTHLY_POWER_UPS } from '@/lib/shop';
+import { LAUNCH_GROUPS } from '@/lib/launch-2027';
+import { SHOW_LEGACY_OFFERS } from '@/lib/offers';
 
 type FormState = 'idle' | 'loading' | 'error';
 
 // Built from the same data the page shows, so the prices here can't drift out of date.
 const opt = (label: string, price: string) => ({ value: `${label} (${price})`, label: `${label} — ${price}` });
-const SERVICE_GROUPS = [
+const OTHER = { label: 'Something else', options: [{ value: 'Not sure yet', label: 'Not sure yet — help me choose' }, { value: 'Other', label: 'Something else' }] };
+const LAUNCH_SERVICE_GROUPS = [
+  ...LAUNCH_GROUPS.map((g) => ({ label: g.title, options: g.items.map((i) => opt(i.name, `${i.price}${i.period ?? ''}`)) })),
+  OTHER,
+];
+const LEGACY_SERVICE_GROUPS = [
   { label: 'Custom websites', options: Object.values(WEBSITE_TIERS).map((t) => opt(t.name, t.price)) },
   { label: 'Small digital fixes', options: SHOP_ITEMS.map((i) => opt(i.name, i.regularPrice ? `${i.price} launch price` : i.price)) },
   { label: 'Power-ups', options: ONE_TIME_POWER_UPS.map((p) => opt(p.label, p.price)) },
   { label: 'Monthly', options: MONTHLY_POWER_UPS.map((p) => opt(p.label, p.price)) },
-  { label: 'Something else', options: [{ value: 'Not sure yet', label: 'Not sure yet — help me choose' }, { value: 'Other', label: 'Something else' }] },
+  OTHER,
 ];
+const SERVICE_GROUPS = SHOW_LEGACY_OFFERS ? LEGACY_SERVICE_GROUPS : LAUNCH_SERVICE_GROUPS;
 
 export default function ContactForm() {
   const router = useRouter();

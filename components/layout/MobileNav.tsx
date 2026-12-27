@@ -6,12 +6,13 @@
 // Hybrid: logo left + slide from right, but dark brand aesthetic throughout
 
 import { useState, useEffect } from 'react';
+import { SHOW_LEGACY_OFFERS } from '@/lib/offers';
 
 const navLinks = [
   { label: '2027 prices', href: '/2027' },
   { label: 'Work', href: '/#work' },
   { label: 'Pricing', href: '/#services' },
-  { label: 'Shop', href: '/#shop' },
+  ...(SHOW_LEGACY_OFFERS ? [{ label: 'Shop', href: '/#shop' }] : []),
   { label: 'Why Me', href: '/#about' },
   { label: 'Process', href: '/#process' },
   { label: 'FAQ', href: '/#faq' },

@@ -13,7 +13,7 @@ export const CARE_PLAN = {
     'Help getting new reviews, with a review link and QR code you can share',
   ],
   price: '$27',
-  regularPrice: '$129',
+  regularPrice: '$69',
   period: '/mo',
   terms: 'USD a month for your first 3 months, then $69 a month. Cancel any time.',
   // $69/mo link; LAUNCH27 takes $42 off for the first 3 months (redeem by Jun 30, 2027).

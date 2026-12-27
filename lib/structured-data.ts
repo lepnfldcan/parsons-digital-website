@@ -1,5 +1,5 @@
 import { CONTACT } from '@/lib/contact';
-import { faqs, faqAnswerText } from '@/lib/faq';
+import { visibleFaqs as faqs, faqAnswerText } from '@/lib/faq';
 
 const SITE = `https://${CONTACT.website}`;
 
