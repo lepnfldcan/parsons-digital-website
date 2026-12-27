@@ -28,7 +28,7 @@ export const TERMS: TermsSection[] = [
   {
     id: 'care-plan',
     title: 'Website and Google care plan',
-    intro: 'The care plan keeps your website and Google profile working every month for $27 a month for your first 3 months, then $69 a month, in USD. You can cancel any time.',
+    intro: 'The care plan keeps your website and Google profile working every month for $27 a month for your first 3 months, then $69 a month, in USD (Canadian clients pay CA$27, then CA$69). You can cancel any time.',
     points: [
       ['What’s included each month', 'Hosting and security updates for your website; up to 30 minutes of small edits, like hours, prices, photos or text; Google Business Profile upkeep; replies to your Google reviews in your voice; and help getting new reviews with a review link and QR code.'],
       ['What’s not included', 'New pages, redesigns, ads and bigger jobs. I’ll quote those separately before I start. Unused edit time doesn’t carry over.'],
@@ -44,7 +44,7 @@ export const TERMS: TermsSection[] = [
     title: 'Pay-monthly website',
     intro: 'Instead of paying up front, you pay for your website monthly for 24 months, with hosting and the care plan included the whole time.',
     points: [
-      ['Prices', 'Founding prices for the first 10 monthly clients are $99, $149 or $199 a month for Quick Launch, Professional or Premium, in USD (regular $119, $169 or $229).'],
+      ['Prices', 'Founding prices for the first 10 monthly clients are $99, $149 or $199 a month for Quick Launch, Professional or Premium, in USD (regular $119, $169 or $229). Canadian clients pay the same founding price in CAD (CA$99, CA$149 or CA$199 a month).'],
       ['Starting', 'Your first monthly payment books your spot, and Stripe charges the same day each month after that.'],
       ['What’s included', 'The website package you picked, with its pages and revision rounds; hosting; and everything in the Website and Google care plan.'],
       ['Paying it off early', 'You can pay off the rest at any time, with no fee. The amount left is the up-front price of your package minus the monthly payments you’ve made.'],
@@ -56,7 +56,7 @@ export const TERMS: TermsSection[] = [
   {
     id: 'ai-receptionist',
     title: 'AI receptionist for trades',
-    intro: 'An AI phone receptionist answers your calls, takes messages and books jobs, for a $199 setup fee plus $149 a month, in USD. You can cancel any time.',
+    intro: 'An AI phone receptionist answers your calls, takes messages and books jobs, for a $199 setup fee plus $149 a month, in USD (Canadian clients pay CA$199 setup plus CA$149 a month). You can cancel any time.',
     points: [
       ['Setup', 'I set up the receptionist with your business details, hours, services and booking rules, and test it with you before it goes live.'],
       ['Monthly', 'The $149 covers the phone service, the monthly call minutes we agree at setup, script updates and a monthly call summary. Extra minutes are billed at cost, and I’ll tell you before that happens.'],
