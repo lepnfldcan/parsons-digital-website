@@ -18,8 +18,14 @@ export type LaunchItem = {
   regularPrice?: string;
   /** Small line under the price: who it's for or what it becomes. */
   note?: string;
+  /** How it's billed, in plain words. Same wording as checkout, receipt and welcome email. */
+  billing: string;
   /** Section of /terms the checkout links to. */
   terms: string;
+  /** Icon on the card. */
+  icon: 'wrench' | 'cal' | 'star' | 'shop' | 'tool' | 'spark' | 'heart' | 'phone';
+  /** Short badge on the card, e.g. "Save $72". */
+  save?: string;
   stripeUrl: string;
   /** Highlight this card. */
   featured?: boolean;
@@ -41,6 +47,9 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
     items: [
       {
         id: 'quick-fix',
+        billing: 'One-off payment. Nothing more to pay.',
+        icon: 'wrench',
+        save: 'Save $72',
         name: 'Quick Fix',
         tagline: 'One broken booking link, button, phone link or map link, fixed in about 48 hours.',
         price: '$27',
@@ -52,6 +61,9 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
       },
       {
         id: 'booking-setup',
+        billing: 'One-off payment. Your booking tool’s own fees are yours.',
+        icon: 'cal',
+        save: 'Save $100',
         name: 'Booking setup',
         tagline: 'Your booking tool, like Calendly or Jane, connected to your site and Google profile.',
         price: '$99',
@@ -62,6 +74,8 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
       },
       {
         id: 'five-star-starter',
+        billing: 'One-off setup, plus the stand at cost. Follow-ups run on the care plan.',
+        icon: 'star',
         name: 'Five-Star Starter',
         tagline: 'A countertop review stand with a QR code, plus follow-ups that ask every customer for a Google review.',
         price: '$99',
@@ -79,6 +93,9 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
     items: [
       {
         id: 'small-shop-site',
+        billing: 'One-off payment. The site is yours once paid.',
+        icon: 'shop',
+        save: 'Save $701',
         name: 'Small-shop site',
         tagline: '3 pages for salons, nail studios, massage and other small shops.',
         price: '$199',
@@ -89,6 +106,9 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
       },
       {
         id: 'trades-site',
+        billing: 'One-off payment. The site is yours once paid.',
+        icon: 'tool',
+        save: 'Save $1,201',
         name: 'Trades site',
         tagline: '5 pages with click-to-call buttons for roofers, plumbers, HVAC and electricians.',
         price: '$299',
@@ -100,11 +120,14 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
       },
       {
         id: 'med-spa-site',
+        billing: 'One-off payment. The site is yours once paid.',
+        icon: 'spark',
+        save: 'Save $1,901',
         name: 'Med spa site',
         tagline: 'A polished site for med spas and aesthetic clinics, built to turn visits into bookings.',
         price: '$499',
         regularPrice: '$2,400',
-        note: '$899 from July.',
+        note: 'Canadian clients pay CA$499. $899 from July.',
         terms: 'one-time',
         stripeUrl: '',
       },
@@ -117,6 +140,9 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
     items: [
       {
         id: 'care-plan',
+        billing: 'Monthly: $27 a month for your first 3 months, then $69 a month. No lock-in, cancel any time.',
+        icon: 'heart',
+        save: '3 months at $27',
         name: 'Website and Google care plan',
         tagline: 'Hosting, security, small edits, Google profile upkeep and replies to your reviews.',
         price: '$27',
@@ -129,6 +155,9 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
       },
       {
         id: 'ai-receptionist',
+        billing: 'Monthly: $149 a month plus a one-off $199 setup. No lock-in, cancel any time.',
+        icon: 'phone',
+        save: 'Save $150/mo',
         name: 'AI receptionist for trades',
         tagline: 'Answers your calls, takes messages and books jobs while you’re on the job.',
         price: '$149',

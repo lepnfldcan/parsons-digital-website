@@ -86,6 +86,14 @@ export default function Hero() {
           </div>
           <div aria-hidden="true" className={`md:hidden w-8 h-px mb-3 bg-[#0891b2] opacity-60 ${reveal.line}`} />
 
+          <a
+            href="/2027"
+            className={`inline-flex items-center gap-2 mb-5 md:mb-6 px-3.5 py-2 rounded-full no-underline text-[13px] font-semibold text-[#f4f3f0] bg-[rgba(255,138,61,0.14)] border border-[rgba(255,138,61,0.5)] hover:bg-[rgba(255,138,61,0.24)] transition-colors ${reveal.eyebrow}`}
+          >
+            <span className="font-extrabold text-[#ff8a3d]">2027 launch prices</span> Quick fixes $27, sites from $199
+            <ArrowRight />
+          </a>
+
           <div className={`flex items-center gap-2.5 mb-5 md:mb-7 text-[#0891b2] text-[10px] md:text-[11px] font-semibold md:font-medium tracking-[0.18em] uppercase ${reveal.eyebrow}`}>
             <div aria-hidden="true" className="hidden md:block w-7 h-px bg-[#0891b2]" />
             Digital Solutions for Service Businesses

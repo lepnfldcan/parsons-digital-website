@@ -91,6 +91,12 @@ export default function Nav() {
       {/* Links + CTA */}
       <div className="flex items-center gap-8">
       <a
+        href="/2027"
+        className="text-[13px] font-semibold text-[#ff8a3d] no-underline transition-colors duration-200 hover:text-[#f4f3f0]"
+      >
+        2027 prices
+      </a>
+      <a
         href="/#faq"
         className="text-[13px] font-medium text-[rgba(244,243,240,0.6)] no-underline transition-colors duration-200 hover:text-[#0891b2]"
       >
