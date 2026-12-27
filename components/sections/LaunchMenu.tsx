@@ -68,7 +68,7 @@ export default function LaunchMenu() {
             </h2>
           </div>
           <p className="mt-3 md:mt-0 text-[14px] md:text-base font-light text-[rgba(244,243,240,0.5)] max-w-[480px] leading-[1.7] md:self-end">
-            For orders placed by {LAUNCH.ends}. Pay securely with Stripe, or ask me on WhatsApp first. Prices in USD unless marked CA$.
+            For orders placed by {LAUNCH.ends}. Pay securely with Stripe, or ask me on WhatsApp first. Prices are in US dollars. Canadian businesses pay the same number in Canadian dollars.
           </p>
         </div>
       </RevealWrapper>

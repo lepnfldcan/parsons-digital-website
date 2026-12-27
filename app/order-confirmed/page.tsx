@@ -20,7 +20,7 @@ export default function OrderConfirmed() {
         </div>
         <h1 className="text-[28px] font-extrabold tracking-[-0.02em] text-[#f4f3f0] mb-3">Payment received. Thank you!</h1>
         <p className="text-[15px] leading-[1.7] text-[rgba(244,243,240,0.6)] mb-3">
-          Stripe has emailed your receipt. I&apos;ll message you within one business day to get started and ask for anything I need.
+          Stripe has emailed your receipt. I&apos;ll message you the same business day to get started and ask for anything I need.
         </p>
         <p className="text-[15px] leading-[1.7] text-[rgba(244,243,240,0.6)] mb-9">
           The terms you agreed to are on my <Link href="/terms" className="text-[#22c3e6] no-underline">terms page</Link>. Questions? Message me on{' '}

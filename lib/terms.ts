@@ -3,7 +3,10 @@
  * Copy from the "Parsons Digital service agreements (draft)" doc, Dec 23, 2026.
  * Put live Dec 27, 2026 on Liam's yes, for him to double-check (ideally with a lawyer).
  */
-export type TermsSection = { id: string; title: string; intro: string; points: [string, string][] };
+import { SHOW_LEGACY_OFFERS } from '@/lib/offers';
+
+/** show: 'legacy' sections only appear while SHOW_LEGACY_OFFERS is on (pay-monthly, hidden until July 2027). */
+export type TermsSection = { id: string; title: string; intro: string; points: [string, string][]; show?: 'legacy' };
 
 export const TERMS_UPDATED = 'December 23, 2026';
 
@@ -17,7 +20,7 @@ export const TERMS: TermsSection[] = [
       ['What you pay', 'The price shown at checkout, in the currency shown there. Payments go through Stripe, and Stripe emails your receipt.'],
       ['Launch prices', 'Prices marked as launch prices are for orders placed by June 30, 2027, or until the stated number of clients is reached. The price you pay is locked for what you bought.'],
       ['What I need from you', 'Access to the accounts I’m working on (website, domain, Google profile or booking tool) and any text or photos the work needs. I start once I have them. If I don’t hear back within 30 days, I may close the order and refund any work I haven’t started.'],
-      ['What you own', 'Your domain, your content and your accounts stay in your name. A site I build for you is yours once it’s paid in full. Pay-monthly sites have their own rule below.'],
+      ['What you own', 'Your domain, your content and your accounts stay in your name. A site I build for you is yours once it’s paid in full.' + (SHOW_LEGACY_OFFERS ? ' Pay-monthly sites have their own rule below.' : '')],
       ['Refunds', 'If I haven’t started the work, you get a full refund. Once the work is delivered, I don’t refund it, but I’ll fix anything that doesn’t match what you ordered. Monthly plans aren’t refunded for part of a month.'],
       ['Reviews', 'After your work is done, I’ll ask once for an honest review. Leaving one is up to you, and it never changes your price.'],
       ['Third-party costs', 'Domain fees, booking tool fees, paid Google or ad accounts and similar costs are yours unless a service says it covers them.'],
@@ -41,6 +44,7 @@ export const TERMS: TermsSection[] = [
   },
   {
     id: 'pay-monthly',
+    show: 'legacy',
     title: 'Pay-monthly website',
     intro: 'Instead of paying up front, you pay for your website monthly for 24 months, with hosting and the care plan included the whole time.',
     points: [
@@ -80,3 +84,6 @@ export const TERMS: TermsSection[] = [
     ],
   },
 ];
+
+/** The sections shown on /terms right now. */
+export const VISIBLE_TERMS = TERMS.filter((t) => !t.show || SHOW_LEGACY_OFFERS);

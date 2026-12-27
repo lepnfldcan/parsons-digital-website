@@ -23,7 +23,7 @@ export default function Contact() {
 
         <RevealWrapper delay={100}>
           <p className="text-[15px] md:text-[16px] font-light text-[rgba(244,243,240,0.45)] max-w-[320px] md:max-w-[420px] mx-auto mb-8 md:mb-12 leading-[1.7] text-center">
-            Send me a message and tell me what you&apos;re working with. I&apos;ll get back to you same day.
+            Send me a message and tell me what you&apos;re working with. I&apos;ll get back to you the same business day.
           </p>
         </RevealWrapper>
 

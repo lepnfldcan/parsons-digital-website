@@ -17,6 +17,6 @@ export const STEPS = [
   {
     num: '04',
     title: 'Launch & hand off',
-    desc: 'Launch, hand it over, done. Post-launch support included.',
+    desc: 'Launch, hand it over, done. Yours to keep.',
   },
 ] as const;

@@ -3,7 +3,7 @@ import SectionEyebrow from '@/components/ui/SectionEyebrow';
 import RevealWrapper from '@/components/ui/RevealWrapper';
 
 const STATS = [
-  { value: '6–12', unit: 'hr', label: 'Support response time' },
+  { value: 'Same day', unit: '.', label: 'Replies on business days' },
   { value: '100', unit: '%', label: 'Mobile-responsive builds' },
   { value: 'Forever', unit: '.', label: 'You own every file, every line of code' },
 ];
@@ -49,7 +49,7 @@ export default function WhyMe() {
 
           <RevealWrapper delay={200}>
             <p className="text-[13px] text-[rgba(244,243,240,0.4)] leading-[1.7]">
-              Got a project in mind? Reach out — I&apos;ll get back to you same day.<br />
+              Got a project in mind? Reach out — I&apos;ll get back to you the same business day.<br />
               <a
                 href="mailto:liam@parsonsdigital.com"
                 className="inline-block py-2.5 min-h-[44px] font-semibold tracking-[0.01em] text-[#0891b2] no-underline hover:underline md:inline md:p-0 md:min-h-0 md:font-normal md:tracking-normal"

@@ -54,7 +54,7 @@ export default function ThankYou() {
           lineHeight: 1.7,
           marginBottom: '36px',
         }}>
-          I&apos;ll get back to you within one business day. If it&apos;s urgent, you can also reach me on{' '}
+          I&apos;ll get back to you the same business day. If it&apos;s urgent, you can also reach me on{' '}
           <a
             href="https://wa.me/525545402582"
             target="_blank"

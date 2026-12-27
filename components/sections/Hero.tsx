@@ -106,7 +106,7 @@ export default function Hero() {
           </h1>
 
           <p className={`mb-8 text-[15px] leading-[1.65] text-[rgba(244,243,240,0.6)] md:mb-12 md:max-w-[540px] md:text-[18px] md:leading-[1.7] md:text-[rgba(244,243,240,0.55)] font-light ${reveal.tagline}`}>
-            Custom websites and quick digital fixes for service businesses in Canada, the US and Mexico. One-time pricing, you own everything, and you work directly with me.
+            Custom websites and quick digital fixes for service businesses in Canada, the US and Mexico. Clear prices, you own everything, and you work directly with me.
           </p>
 
           <div className={`flex flex-col items-start gap-4 md:flex-row md:items-center md:gap-5 ${reveal.buttons}`}>

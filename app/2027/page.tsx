@@ -165,7 +165,7 @@ export default function Launch2027() {
           {[
             ['Pick and pay', 'Press Buy now. Stripe shows the price and the terms, and you tick that you agree before you pay.'],
             ['Get your receipt', 'Stripe emails your receipt, and I email you a welcome note with what happens next.'],
-            ['I get to work', 'I message you within one business day for any logins or photos I need.'],
+            ['I get to work', 'I message you the same business day for any logins or photos I need.'],
           ].map(([t, d]) => (
             <li key={t} className="p-4" style={{ background: C.card, border: `2px solid ${C.line}` }}>
               <b className="block text-[18px] mb-1">{t}</b>
@@ -176,7 +176,7 @@ export default function Launch2027() {
       </section>
 
       <p className="m-0 px-[max(5vw,16px)] pt-5 pb-9 text-[14px]" style={{ color: C.muted, background: C.card, borderTop: `6px solid ${C.line}` }}>
-        Launch prices are for orders placed January 1 to {LAUNCH.ends}. Prices in USD unless marked CA$. Every checkout links the{' '}
+        Launch prices are for orders placed January 1 to {LAUNCH.ends}. Prices are in US dollars. Canadian businesses pay the same number in Canadian dollars. Every checkout links the{' '}
         <Link href="/terms" className="underline underline-offset-2" style={{ color: C.ink }}>terms</Link> for that service. Questions first? Every card has a WhatsApp button.
       </p>
     </main>
