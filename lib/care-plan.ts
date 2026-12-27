@@ -16,8 +16,8 @@ export const CARE_PLAN = {
   regularPrice: '$129',
   period: '/mo',
   terms: 'USD a month for your first 3 months, then $69 a month. Cancel any time.',
-  // New link ($69/mo with the LAUNCH27 code filled in) goes here once it's made in Stripe.
-  stripeUrl: '',
+  // $69/mo link; LAUNCH27 takes $42 off for the first 3 months (redeem by Jun 30, 2027).
+  stripeUrl: 'https://buy.stripe.com/7sY7sM0HSgEXbUb8GifQI0o?prefilled_promo_code=LAUNCH27',
 } as const;
 
 export const FIVE_STAR_STARTER = {

@@ -2,7 +2,7 @@
  * 2027 launch menu: the prices on /launch-2027, January 1 to June 30, 2027.
  * Source: the "Parsons Digital pricing plan" doc (Dec 23, 2026). Prices in USD unless marked CA$.
  *
- * stripeUrl is left empty until the matching Stripe Payment Link exists. While it's empty,
+ * stripeUrl is the item's Stripe Payment Link (made Dec 27, 2026). If one is ever left empty,
  * the button opens WhatsApp with a question about that item instead of a checkout.
  */
 export type LaunchItem = {
@@ -56,7 +56,7 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
         regularPrice: '$99',
         note: 'For my first 20 clients, then $49. Canadian clients pay CA$27.',
         terms: 'one-time',
-        stripeUrl: '',
+        stripeUrl: 'https://buy.stripe.com/5kQ14o1LW60jaQ709MfQI0k',
         featured: true,
       },
       {
@@ -102,7 +102,7 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
         regularPrice: '$900',
         note: 'Canadian clients pay CA$199. $399 from July.',
         terms: 'one-time',
-        stripeUrl: '',
+        stripeUrl: 'https://buy.stripe.com/8x28wQ62cbkD1fx8GifQI0l',
       },
       {
         id: 'trades-site',
@@ -115,7 +115,7 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
         regularPrice: '$1,500',
         note: '$599 from July.',
         terms: 'one-time',
-        stripeUrl: '',
+        stripeUrl: 'https://buy.stripe.com/28E5kE8ak4Wfe2j09MfQI0m',
         featured: true,
       },
       {
@@ -129,7 +129,7 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
         regularPrice: '$2,400',
         note: 'Canadian clients pay CA$499. $899 from July.',
         terms: 'one-time',
-        stripeUrl: '',
+        stripeUrl: 'https://buy.stripe.com/8x228sfCM4Wf7DV1dQfQI0n',
       },
     ],
   },
@@ -150,7 +150,7 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
         regularPrice: '$129/mo',
         note: 'For your first 3 months, then $69 a month.',
         terms: 'care-plan',
-        stripeUrl: '',
+        stripeUrl: 'https://buy.stripe.com/7sY7sM0HSgEXbUb8GifQI0o?prefilled_promo_code=LAUNCH27',
         featured: true,
       },
       {
@@ -165,7 +165,7 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
         regularPrice: '$299/mo',
         note: 'Plus $199 setup (regular $499).',
         terms: 'ai-receptionist',
-        stripeUrl: '',
+        stripeUrl: 'https://buy.stripe.com/aFabJ2fCM74n7DV09MfQI0p',
       },
     ],
   },
