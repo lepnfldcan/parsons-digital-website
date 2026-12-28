@@ -47,11 +47,13 @@ const LAUNCH_INTENTS: GenieIntent[] = [
 ];
 
 // With the full range showing: launch answers for what the launch menu sells, full-range answers for the rest.
-const FULL_RANGE_IDS = ['qr', 'landing', 'instagram', 'security'];
+const FULL_RANGE_IDS = ['qr', 'landing', 'security'];
 const MIXED_INTENTS: GenieIntent[] = [
   ...LAUNCH_INTENTS.map((i) =>
+    i.id === 'google' ? { ...i, keywords: ['review', 'reviews', 'stars', 'qr stand'] } :
     i.id === 'website' ? { ...i, reply: `Launch websites start at ${cheapestSite}, and custom builds start at $1,200. Here are the launch sites.` } : i,
   ),
+  { id: 'gbp', glow: { color: '#fbbc04' }, pill: 'Improve my Google profile', keywords: ['business profile', 'google profile', 'gbp', 'optimize', 'optimise', 'optimization', 'maps', 'found', 'rank', 'seo', 'search'], reply: 'Google Business Profile Optimization tunes up the profile you already have. Have a look.', target: { kind: 'tile', id: 'get-found' } },
   ...LEGACY_INTENTS.filter((i) => FULL_RANGE_IDS.includes(i.id)),
 ];
 

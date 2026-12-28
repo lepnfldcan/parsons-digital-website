@@ -16,4 +16,4 @@ export const LAUNCH_MENU_OVERLAP = ['quick-fix', 'booking', 'voice', 'voice-mont
 export const IN_LAUNCH_MENU: string[] = [];
 
 /** Offers hidden everywhere (Shop, Power-ups, contact form). Kept in lib/shop.ts so they can come back. */
-export const HIDDEN_OFFERS = ['maintenance']; // Website Maintenance $100/mo: hidden on Liam's word, Dec 28, 2026
+export const HIDDEN_OFFERS = ['maintenance', 'instagram-glow-up']; // Website Maintenance $100/mo and Instagram Glow-Up: hidden on Liam's word, Dec 28, 2026

@@ -48,10 +48,11 @@ export const SHOP_ITEMS: ShopItem[] = [
   {
     id: 'get-found',
     stripeUrl: 'https://buy.stripe.com/28E28s3U4coH3nF7CefQI04',
-    name: 'Get Found',
+    // Was "Get Found". Renamed Dec 28, 2026 for businesses that already have a Google profile.
+    name: 'Google Business Profile Optimization',
     price: '$109',
-    separately: '$147',
-    tagline: 'Google Business glow-up + review request kit + review QR card.',
+    tagline: 'Already on Google? I tune up your profile so more people find you, plus a review request kit and review QR card.',
+    backPoints: ['Your Google profile tuned up: details, categories, photos', 'A review request kit', 'A review QR card'],
     icon: 'getfound',
     accent: '#fbbc04',
   },

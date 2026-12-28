@@ -46,7 +46,7 @@ export default function Shop() {
           <FlipTile item={hero}><ShopTile item={hero} variant="hero" /></FlipTile>
         </RevealWrapper>
         {rest.map((item, i) => (
-          <RevealWrapper key={item.id} delay={TILE_DELAYS[i % TILE_DELAYS.length]}>
+          <RevealWrapper key={item.id} delay={TILE_DELAYS[i % TILE_DELAYS.length]} className={rest.length % 2 === 1 && i === rest.length - 1 ? 'col-span-2' : undefined}>
             <FlipTile item={item} small><ShopTile item={item} variant="tile" /></FlipTile>
           </RevealWrapper>
         ))}

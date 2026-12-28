@@ -76,9 +76,9 @@ export const TERMS: TermsSection[] = [
     points: [
       ['Quick Fix ($27 until March 31, 2027, then $49)', 'One small fix, like a broken booking link or button, a phone or text link that doesn’t work, or a wrong map or review link. Usually done within 48 hours of getting access.'],
       ['Booking setup ($99)', 'I connect your booking tool, like Calendly or Jane, to your website and Google profile. The booking tool’s own fees are yours.'],
-      ['Small-shop site ($199)', 'A 3-page website with one round of changes. I’ll give you a delivery date before I start, counted from when I get your text and photos.'],
-      ['Trades site ($299)', 'A 5-page website with click-to-call buttons and one round of changes, with a delivery date agreed before I start.'],
-      ['Med spa site ($499)', 'A website with up to 5 pages and one round of changes, with a delivery date agreed before I start.'],
+      ['Small-shop site ($199)', 'A 3-page website with your hours, map and contact details, and one round of changes. I’ll give you a delivery date before I start, counted from when I get your text and photos.'],
+      ['Trades site ($299)', 'A 5-page website with pages for your services and the areas you serve, click-to-call on every page, a quote request form and one round of changes, with a delivery date agreed before I start.'],
+      ['Med spa site ($499)', 'A website with up to 5 pages, including a page for each treatment, your booking tool connected and a before-and-after gallery, and one round of changes, with a delivery date agreed before I start.'],
       ['Five-Star Starter ($99 plus the stand)', 'A countertop stand with a QR code to your Google review page, plus follow-up messages asking customers for a review. The stand is billed at cost before I order it. Follow-ups go only to customers who agreed to hear from you, every customer is asked the same way, and nobody gets a reward for a review. Follow-ups continue as part of the Care Plan.'],
       ['Paying for a website in 3 payments', 'Your first payment books your spot, and Stripe charges the same card a month later and two months later. The 3 payments are $70, $105 or $175 for the small-shop, trades or med spa site. Your site goes live after the first payment and is yours once all 3 are paid. If a payment is missed, the site is paused until it’s caught up.'],
       ['Hosting and domains', 'Sites are hosted on Vercel in an account in your name, which is free for most small sites. A domain, if you need one, is yours to buy and own.'],
