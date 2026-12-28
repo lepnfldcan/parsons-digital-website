@@ -34,13 +34,12 @@ export default function Home() {
       <Hero />
       <CaseStudy />
       <Divider />
-      {SHOW_LEGACY_OFFERS ? (
+      <LaunchMenu />
+      {SHOW_LEGACY_OFFERS && (
         <>
           <Services />
           <Shop />
         </>
-      ) : (
-        <LaunchMenu />
       )}
       <Divider />
       <WhyMe />

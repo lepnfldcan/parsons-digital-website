@@ -11,7 +11,7 @@ import { SHOW_LEGACY_OFFERS } from '@/lib/offers';
 const navLinks = [
   { label: '2027 prices', href: '/2027' },
   { label: 'Work', href: '/#work' },
-  { label: 'Pricing', href: '/#services' },
+  { label: 'Pricing', href: '/#launch' },
   ...(SHOW_LEGACY_OFFERS ? [{ label: 'Shop', href: '/#shop' }] : []),
   { label: 'Why Me', href: '/#about' },
   { label: 'Process', href: '/#process' },

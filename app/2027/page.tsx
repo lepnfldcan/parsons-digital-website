@@ -10,8 +10,7 @@ const anton = Anton({ variable: '--font-anton', subsets: ['latin'], weight: '400
 const archivo = Archivo({ variable: '--font-archivo', subsets: ['latin'], weight: ['400', '700', '800'] });
 
 /**
- * Flyer colours. Liam is choosing between these two (Dec 2026).
- * To switch, change ACTIVE to 'blackLime'.
+ * Flyer colours. Liam chose red and white (Dec 28, 2026).
  */
 const PALETTES = {
   redCream: {
@@ -20,6 +19,12 @@ const PALETTES = {
     save: '#2a2626', saveInk: '#fbf3e4', hotSave: '#f2c14e', hotSaveInk: '#2a2626', btn: '#2a2626', btnInk: '#fbf3e4',
     btnHover: '#c8202a', card: '#fffaf2', muted: '#5b524c', yr: '#c8202a',
   },
+  redWhite: {
+    bg: '#ffffff', band: '#c8202a', bandInk: '#ffffff', hero: '#ffffff', heroInk: '#1c1c1c', ink: '#1c1c1c', line: '#1c1c1c',
+    tag: '#c8202a', tagInk: '#ffffff', tile: '#1c1c1c', tileInk: '#ffffff', hotTile: '#c8202a', hotTileInk: '#ffffff',
+    save: '#1c1c1c', saveInk: '#ffffff', hotSave: '#ffffff', hotSaveInk: '#c8202a', btn: '#1c1c1c', btnInk: '#ffffff',
+    btnHover: '#c8202a', card: '#ffffff', muted: '#555555', yr: '#c8202a',
+  },
   blackLime: {
     bg: '#ededea', band: '#111111', bandInk: '#c6f432', hero: '#111111', heroInk: '#ffffff', ink: '#111111', line: '#111111',
     tag: '#c6f432', tagInk: '#111111', tile: '#111111', tileInk: '#ffffff', hotTile: '#c6f432', hotTileInk: '#111111',
@@ -27,7 +32,7 @@ const PALETTES = {
     btnHover: '#3a3a3a', card: '#ffffff', muted: '#4a4a48', yr: '#c6f432',
   },
 } as const;
-const ACTIVE: keyof typeof PALETTES = 'redCream';
+const ACTIVE: keyof typeof PALETTES = 'redWhite';
 const C = PALETTES[ACTIVE];
 
 export const metadata: Metadata = {
@@ -116,7 +121,7 @@ export default function Launch2027() {
   return (
     <main
       className={`${anton.variable} ${archivo.variable} flex-1 pt-[72px] md:pt-[88px]`}
-      style={{ background: C.bg, color: C.ink, fontFamily: 'var(--font-archivo), system-ui, sans-serif' }}
+      style={{ background: `linear-gradient(#1e2530, #1e2530) top / 100% 88px no-repeat, ${C.bg}`, color: C.ink, fontFamily: 'var(--font-archivo), system-ui, sans-serif' }}
     >
       <style>{`.launch-btn:hover,.launch-btn:focus-visible{background:${C.btnHover}!important;outline:3px solid ${C.line};outline-offset:2px}`}</style>
 
@@ -137,7 +142,7 @@ export default function Launch2027() {
             Launch deals for small businesses
           </h1>
           <p className="m-0 text-[17px] max-w-[46ch]">
-            New websites, quick fixes and monthly care at launch prices for my first clients. Every price shows the regular price beside it.
+            Selected quick wins and starter websites at launch prices. For custom websites and my full range of services, see parsonsdigital.com.
           </p>
         </div>
         <div
@@ -182,7 +187,7 @@ export default function Launch2027() {
       </section>
 
       <p className="m-0 px-[max(5vw,16px)] pt-5 pb-9 text-[14px]" style={{ color: C.muted, background: C.card, borderTop: `6px solid ${C.line}` }}>
-        Launch prices are for orders placed January 1 to {LAUNCH.ends}. Prices are in US dollars. Canadian businesses pay the same number in Canadian dollars. Every checkout links the{' '}
+        Launch prices are for orders placed January 1 to {LAUNCH.ends}. Every checkout links the{' '}
         <Link href="/terms" className="underline underline-offset-2" style={{ color: C.ink }}>terms</Link> for that service. Questions first? Every card has a WhatsApp button.
       </p>
     </main>

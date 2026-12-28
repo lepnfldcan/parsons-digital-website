@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { WEBSITE_TIERS } from '@/lib/pricing';
 import { SHOP_ITEMS, ONE_TIME_POWER_UPS, MONTHLY_POWER_UPS } from '@/lib/shop';
 import { LAUNCH_GROUPS } from '@/lib/launch-2027';
-import { SHOW_LEGACY_OFFERS } from '@/lib/offers';
+import { SHOW_LEGACY_OFFERS, IN_LAUNCH_MENU } from '@/lib/offers';
 
 type FormState = 'idle' | 'loading' | 'error';
 
@@ -16,14 +16,17 @@ const LAUNCH_SERVICE_GROUPS = [
   ...LAUNCH_GROUPS.map((g) => ({ label: g.title, options: g.items.map((i) => opt(i.name, `${i.price}${i.period ?? ''}`)) })),
   OTHER,
 ];
-const LEGACY_SERVICE_GROUPS = [
+// Full range showing: launch specials first, then custom websites and the rest (offers in the launch menu listed once).
+const notInLaunch = <T extends { id: string }>(xs: T[]) => xs.filter((x) => !IN_LAUNCH_MENU.includes(x.id));
+const MIXED_SERVICE_GROUPS = [
+  ...LAUNCH_SERVICE_GROUPS.slice(0, -1).map((g) => ({ ...g, label: `Launch specials: ${g.label.toLowerCase()}` })),
   { label: 'Custom websites', options: Object.values(WEBSITE_TIERS).map((t) => opt(t.name, t.price)) },
-  { label: 'Small digital fixes', options: SHOP_ITEMS.map((i) => opt(i.name, i.regularPrice ? `${i.price} launch price` : i.price)) },
-  { label: 'Power-ups', options: ONE_TIME_POWER_UPS.map((p) => opt(p.label, p.price)) },
-  { label: 'Monthly', options: MONTHLY_POWER_UPS.map((p) => opt(p.label, p.price)) },
+  { label: 'Small digital fixes', options: notInLaunch(SHOP_ITEMS).map((i) => opt(i.name, i.price)) },
+  { label: 'Power-ups', options: notInLaunch(ONE_TIME_POWER_UPS).map((p) => opt(p.label, p.price)) },
+  { label: 'Monthly', options: notInLaunch(MONTHLY_POWER_UPS).map((p) => opt(p.label, p.price)) },
   OTHER,
 ];
-const SERVICE_GROUPS = SHOW_LEGACY_OFFERS ? LEGACY_SERVICE_GROUPS : LAUNCH_SERVICE_GROUPS;
+const SERVICE_GROUPS = SHOW_LEGACY_OFFERS ? MIXED_SERVICE_GROUPS : LAUNCH_SERVICE_GROUPS;
 
 export default function ContactForm() {
   const router = useRouter();

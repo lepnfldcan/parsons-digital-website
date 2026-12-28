@@ -13,7 +13,7 @@ export default function Contact() {
       />
 
       <div className="relative z-10">
-        <SectionEyebrow num="07" center desktopMb="md:mb-12">Get in touch</SectionEyebrow>
+        <SectionEyebrow num="08" center desktopMb="md:mb-12">Get in touch</SectionEyebrow>
 
         <RevealWrapper>
           <h2 className="text-[clamp(36px,5vw,64px)] font-extrabold tracking-[-0.03em] leading-[1.08] text-[#f4f3f0] mb-3 md:mb-4 max-w-[700px] mx-auto text-center">

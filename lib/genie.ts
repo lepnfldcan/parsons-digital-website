@@ -46,7 +46,16 @@ const LAUNCH_INTENTS: GenieIntent[] = [
   { id: 'care', glow: { color: '#22c3e6' }, pill: 'Monthly help with my site', keywords: ['care', 'maintenance', 'monthly', 'hosting', 'updates', 'edits', 'security', 'keep'], reply: `The care plan is ${price('care-plan')} for your first 3 months. Here it is.`, target: { kind: 'section', id: 'care-plan' } },
 ];
 
-export const GENIE_INTENTS: GenieIntent[] = SHOW_LEGACY_OFFERS ? LEGACY_INTENTS : LAUNCH_INTENTS;
+// With the full range showing: launch answers for what the launch menu sells, full-range answers for the rest.
+const FULL_RANGE_IDS = ['qr', 'landing', 'instagram', 'security'];
+const MIXED_INTENTS: GenieIntent[] = [
+  ...LAUNCH_INTENTS.map((i) =>
+    i.id === 'website' ? { ...i, reply: `Launch websites start at ${cheapestSite}, and custom builds start at $1,200. Here are the launch sites.` } : i,
+  ),
+  ...LEGACY_INTENTS.filter((i) => FULL_RANGE_IDS.includes(i.id)),
+];
+
+export const GENIE_INTENTS: GenieIntent[] = SHOW_LEGACY_OFFERS ? MIXED_INTENTS : LAUNCH_INTENTS;
 
 /** Best intent for free text, or null. Longest keyword match wins so "landing page" beats "page". */
 export function matchIntent(text: string): GenieIntent | null {

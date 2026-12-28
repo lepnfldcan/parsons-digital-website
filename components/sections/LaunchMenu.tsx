@@ -64,17 +64,17 @@ function Card({ item }: { item: LaunchItem }) {
 
 export default function LaunchMenu() {
   return (
-    <section id="services" className="max-w-[1200px] mx-auto py-20 px-6 md:py-[120px] md:px-[60px]">
+    <section id="launch" className="max-w-[1200px] mx-auto py-20 px-6 md:py-[120px] md:px-[60px]">
       <RevealWrapper>
         <div className="mb-8 md:mb-12 md:grid md:grid-cols-2 md:gap-10 md:items-end">
           <div>
-            <SectionEyebrow num="02">Pricing</SectionEyebrow>
+            <SectionEyebrow num="02">Launch specials</SectionEyebrow>
             <h2 className="text-[clamp(32px,4vw,52px)] font-extrabold leading-[1.1] tracking-[-0.02em] text-[#f4f3f0]">
-              {LAUNCH.year} launch prices.
+              {LAUNCH.year} launch specials.
             </h2>
           </div>
           <p className="mt-3 md:mt-0 text-[14px] md:text-base font-light text-[rgba(244,243,240,0.5)] max-w-[480px] leading-[1.7] md:self-end">
-            For orders placed by {LAUNCH.ends}. Pay securely with Stripe, or ask me on WhatsApp first. Prices are in US dollars. Canadian businesses pay the same number in Canadian dollars.
+            Selected quick wins and starter websites at launch prices, for orders placed by {LAUNCH.ends}. Looking for something bigger? My custom websites and full range of services are below.
           </p>
         </div>
       </RevealWrapper>
