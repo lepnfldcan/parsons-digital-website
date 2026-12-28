@@ -41,7 +41,7 @@ export const faqs: FaqItem[] = [
   },
   {
     q: 'What happens after my fix or website is done?',
-    a: 'It’s yours to keep, with nothing more to pay. Premium websites include 30 days of support. If you’d like ongoing help, you can join the Care Plan. It covers hosting, updates, small edits, your Google profile, review replies and help getting new reviews. At launch prices it’s $27 a month for your first 3 months, then $69 a month. You can cancel any time, with no fees.',
+    a: 'It’s yours to keep, with nothing more to pay. Premium websites include 30 days of support. If you’d like ongoing help, you can join the Care Plan. It covers hosting, updates, small edits (up to 30 minutes a month), your Google profile, review replies and help getting new reviews. At launch prices it’s $27 a month for your first 3 months, then $69 a month. You can cancel any time, with no fees.',
   },
   {
     q: 'Do you work with clients outside Mexico?',
