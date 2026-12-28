@@ -5,6 +5,7 @@ import FlipTile from '@/components/sections/shop/FlipTile';
 import { PowerUpRow } from '@/components/sections/shop/PowerUps';
 import { SHOP_ITEMS as ALL_SHOP_ITEMS, WIDE_SHOP_ITEM_IDS, ONE_TIME_POWER_UPS as ALL_ONE_TIME, MONTHLY_POWER_UPS as ALL_MONTHLY } from '@/lib/shop';
 import { IN_LAUNCH_MENU } from '@/lib/offers';
+import CarePlan from '@/components/sections/shop/CarePlan';
 
 // Offers in the launch menu above are left out here, so each one appears once.
 const notInLaunch = <T extends { id: string }>(xs: T[]) => xs.filter((x) => !IN_LAUNCH_MENU.includes(x.id));
@@ -85,6 +86,8 @@ export default function Shop() {
           </div>
         </RevealWrapper>
       </div>
+
+      {!IN_LAUNCH_MENU.includes('care-plan') && <CarePlan />}
 
       <div>
         <p className="mt-7 md:mt-6 text-[13px] leading-[1.6] text-center md:text-left text-[rgba(244,243,240,0.45)]">

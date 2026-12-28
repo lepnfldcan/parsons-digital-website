@@ -6,8 +6,11 @@
  */
 export const SHOW_LEGACY_OFFERS = true;
 
+/** Shop item and power-up ids (lib/shop.ts) that are also sold in the launch menu. */
+export const LAUNCH_MENU_OVERLAP = ['quick-fix', 'booking', 'voice', 'voice-monthly', 'care-plan'];
+
 /**
- * Items sold in the launch menu. The Shop and Power-ups leave these out so each offer appears once, at one price.
- * Shop item ids and power-up ids from lib/shop.ts.
+ * Overlapping offers to leave out of the Shop and Power-ups. Empty for now: Liam wants everything shown (Dec 28, 2026).
+ * To show each offer only once, set this to LAUNCH_MENU_OVERLAP.
  */
-export const IN_LAUNCH_MENU = ['quick-fix', 'booking', 'voice', 'voice-monthly'];
+export const IN_LAUNCH_MENU: string[] = [];
