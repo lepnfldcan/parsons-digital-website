@@ -1,11 +1,11 @@
 /**
  * Website tiers — the founding rate is what's charged; the regular price is shown struck through.
  * The Stripe link takes the 50% deposit; the rest is due when the site goes live.
- * `monthly` is the pay-monthly option: 24 months, hosting and the care plan included.
+ * `monthly` is the pay-monthly option: 24 months, hosting and the Care Plan included.
  * Founding monthly price for the first 10 clients, regular price shown struck through.
  * monthlyStripeUrl starts the subscription (the first month books the spot).
  */
-export const PAY_MONTHLY = { months: 24, label: 'hosting and care plan included' } as const;
+export const PAY_MONTHLY = { months: 24, label: 'hosting and Care Plan included' } as const;
 
 export const WEBSITE_TIERS = {
   quickLaunch: { name: 'Quick Launch', price: '$1,200', regularPrice: '$1,899', deposit: '$600', monthly: '$99', monthlyRegular: '$119', monthlyStripeUrl: 'https://buy.stripe.com/dRmdRaaisdsL1fx5u6fQI0q', stripeUrl: 'https://buy.stripe.com/28E00k1LW1K3gare0CfQI0h' },

@@ -1,10 +1,10 @@
 /** Copy from the "Parsons Digital care plan copy" doc. Prices in USD. */
 export const CARE_PLAN = {
   id: 'care-plan',
-  name: 'Website and Google care plan',
+  name: 'Care Plan',
   heading: 'Keep your website and Google profile working, every month',
   intro:
-    'A fix solves today’s problem. The care plan keeps your site and Google profile in good shape after that, so new customers can always find you, book with you and trust what they see.',
+    'A fix solves today’s problem. The Care Plan keeps your site and Google profile in good shape after that, so new customers can always find you, book with you and trust what they see.',
   includes: [
     'Hosting and security updates for your website',
     'Small edits each month, like new hours, prices, photos or text (up to 30 minutes a month)',
@@ -32,6 +32,6 @@ export const FIVE_STAR_STARTER = {
   ],
   price: '$99',
   period: ' setup',
-  terms: 'USD setup, plus the cost of the stand. Follow-ups continue on the care plan.',
+  terms: 'USD setup, plus the cost of the stand. Follow-ups continue on the Care Plan.',
   stripeUrl: 'https://buy.stripe.com/aFadRa62c74nf6n2hUfQI0f',
 } as const;

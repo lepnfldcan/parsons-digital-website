@@ -142,7 +142,7 @@ export default function Launch2027() {
             Launch deals for small businesses
           </h1>
           <p className="m-0 text-[17px] max-w-[46ch]">
-            Selected quick wins and starter websites at launch prices. For custom websites and my full range of services, see parsonsdigital.com.
+            Selected quick wins and starter websites at launch prices. These rates run January through June—after that, prices go up. For custom websites and my full range of services, see parsonsdigital.com.
           </p>
         </div>
         <div
@@ -174,7 +174,7 @@ export default function Launch2027() {
         <h2 className="m-0 mb-4 text-[clamp(30px,4vw,44px)] leading-none uppercase" style={display}>How buying works</h2>
         <ol className="grid gap-3.5 max-w-[1240px] md:grid-cols-3 list-none p-0 m-0">
           {[
-            ['Pick and pay', 'Press Buy now. Stripe shows the price and the terms, and you tick that you agree before you pay.'],
+            ['Pick and pay', 'Press Buy now. Stripe shows the price and terms—just check the box to agree before you pay.'],
             ['Get your receipt', 'Stripe emails your receipt, and I email you a welcome note with what happens next.'],
             ['I get to work', 'I message you the same business day for any logins or photos I need.'],
           ].map(([t, d]) => (

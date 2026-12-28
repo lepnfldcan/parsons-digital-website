@@ -19,7 +19,7 @@ export const faqs: FaqItem[] = [
   },
   {
     q: 'Who hosts it?',
-    a: "Your site runs on Vercel, a fast, secure hosting platform, in an account in your name. For most small sites it's free. Monthly plans like the care plan are optional extras, never required.",
+    a: "Your site runs on Vercel, a fast, secure hosting platform, in an account in your name. For most small sites it's free. Monthly plans like the Care Plan are optional extras, never required.",
   },
   {
     q: 'How does payment work?',
@@ -28,7 +28,7 @@ export const faqs: FaqItem[] = [
   },
   {
     q: 'Can I pay for a custom website monthly?',
-    a: 'Yes. Instead of paying up front, you can pay monthly for 24 months, and your first month books your spot. Founding prices for my first 10 monthly clients are $99, $149 or $199 a month for Quick Launch, Professional or Premium (regular $119, $169 or $229). Hosting and the Website and Google care plan are included the whole time. You can pay off the rest of the build price at any time, with no fee. After 24 months the site is fully yours, and you can keep the care plan or stop.',
+    a: 'Yes. Instead of paying up front, you can pay monthly for 24 months, and your first month books your spot. Founding prices for my first 10 monthly clients are $99, $149 or $199 a month for Quick Launch, Professional or Premium (regular $119, $169 or $229). Hosting and the Care Plan are included the whole time. You can pay off the rest of the build price at any time, with no fee. After 24 months the site is fully yours, and you can keep the Care Plan or stop.',
     note: 'Until it is paid off, the site stays on my hosting. If payments stop, the site goes offline until they restart or the balance is paid. Your domain is always in your name.',
   },
   {
@@ -41,7 +41,7 @@ export const faqs: FaqItem[] = [
   },
   {
     q: 'What happens after my fix or website is done?',
-    a: 'It’s yours to keep, with nothing more to pay. Premium websites include 30 days of support. If you’d like ongoing help, you can join the Website and Google care plan. It covers hosting, updates, small edits, your Google profile, review replies and help getting new reviews. At launch prices it’s $27 a month for your first 3 months, then $69 a month. You can cancel any time, with no fees.',
+    a: 'It’s yours to keep, with nothing more to pay. Premium websites include 30 days of support. If you’d like ongoing help, you can join the Care Plan. It covers hosting, updates, small edits, your Google profile, review replies and help getting new reviews. At launch prices it’s $27 a month for your first 3 months, then $69 a month. You can cancel any time, with no fees.',
   },
   {
     q: 'Do you work with clients outside Mexico?',

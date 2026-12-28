@@ -58,8 +58,8 @@ export default function CarePlan() {
                 <p className="mt-1.5 text-[11.5px] leading-[1.5] text-[#7a8494] md:max-w-[340px]"><span className="font-semibold text-[#22c3e6]">Launch price:</span> {CARE_PLAN.price} {CARE_PLAN.terms} <a href="/terms#care-plan" className="underline underline-offset-2 hover:text-[#f4f3f0]">Terms</a></p>
               </div>
               <div className="flex flex-col items-start md:items-end gap-1.5 shrink-0">
-                <PayButton href={CARE_PLAN.stripeUrl || askLink('the care plan')} label={`Start the ${CARE_PLAN.name} for ${CARE_PLAN.price} a month, pay securely with Stripe`}>Start for {CARE_PLAN.price}/mo</PayButton>
-                <AskWhatsApp product="the care plan" label="Ask about the care plan" className="text-[12px]" />
+                <PayButton href={CARE_PLAN.stripeUrl || askLink('the Care Plan')} label={`Start the ${CARE_PLAN.name} for ${CARE_PLAN.price} a month, pay securely with Stripe`}>Start for {CARE_PLAN.price}/mo</PayButton>
+                <AskWhatsApp product="the Care Plan" label="Ask about the Care Plan" className="text-[12px]" />
               </div>
             </div>
           </article>
