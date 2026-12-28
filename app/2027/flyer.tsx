@@ -146,7 +146,7 @@ export function FlyerShell({ children }: { children: ReactNode }) {
           {[
             ['Pick and pay', 'Press Buy now. Stripe shows the price and terms—just check the box to agree before you pay.'],
             ['Get your receipt', 'Stripe emails your receipt, and I email you a welcome note with what happens next.'],
-            ['I get to work', 'I message you the same business day for any logins or photos I need.'],
+            ['I get to work', 'I message you the same business day for any logins I need. Want new text or photos? Send them within a week, or I launch with what you have and add them later.'],
           ].map(([t, d]) => (
             <li key={t} className="p-4" style={{ background: C.card, border: `2px solid ${C.line}` }}>
               <b className="block text-[18px] mb-1">{t}</b>

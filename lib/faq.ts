@@ -37,7 +37,7 @@ export const faqs: FaqItem[] = [
   },
   {
     q: 'How long does it take?',
-    a: 'Fixes and shop items are usually done within 48 hours. For a launch website, I give you a delivery date before I start, counted from when I get your text and photos. Custom websites take about 2 weeks for Quick Launch, 3 to 4 weeks for Professional and 5 to 6 weeks for Premium.',
+    a: 'Fixes and shop items are usually done within 48 hours. For a launch website, I give you a delivery date before I start. I use the content on your current site, and any new text or photos you send within a week. Custom websites take about 2 weeks for Quick Launch, 3 to 4 weeks for Professional and 5 to 6 weeks for Premium.',
   },
   {
     q: 'What happens after my fix or website is done?',
