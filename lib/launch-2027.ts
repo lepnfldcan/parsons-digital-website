@@ -136,7 +136,7 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
         save: 'Save $1,901',
         name: 'Med spa site',
         tagline: 'A polished, premium site for med spas and aesthetic clinics, built to turn visits into bookings.',
-        includes: ['A page for each treatment', 'Online booking connected', 'Before-and-after gallery'],
+        includes: ['Up to 8 pages, with one for each treatment', 'Online booking connected', 'Before-and-after gallery'],
         price: '$499',
         regularPrice: '$2,400',
         note: 'Goes up to $899 on July 1.',
