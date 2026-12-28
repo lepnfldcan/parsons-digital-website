@@ -79,6 +79,13 @@ function Card({ item }: { item: LaunchItem }) {
       <div className="flex flex-col gap-2 flex-1 px-4 pt-3.5 pb-4">
         <h3 className="m-0 text-[20px] leading-[1.15] font-extrabold">{item.name}</h3>
         <p className="m-0 text-[15px]" style={{ color: C.muted }}>{item.tagline}</p>
+        {item.includes && (
+          <ul className="m-0 p-0 list-none flex flex-col gap-1 text-[14px]">
+            {item.includes.map((x) => (
+              <li key={x} className="flex gap-2"><span aria-hidden="true" style={{ color: C.tag }}>✓</span>{x}</li>
+            ))}
+          </ul>
+        )}
         <div className="mt-auto flex flex-wrap items-end gap-2.5">
           <span
             className="text-[44px] leading-none pt-1.5 pb-1 px-3"
@@ -104,6 +111,7 @@ function Card({ item }: { item: LaunchItem }) {
           {item.billing}{' '}
           <Link href={`/terms#${item.terms}`} className="font-normal underline underline-offset-2" style={{ color: C.muted }}>Terms</Link>
         </p>
+        {item.finePrint && <p className="m-0 text-[12px]" style={{ color: C.muted }}>{item.finePrint}</p>}
         <a
           href={href}
           className="launch-btn block text-center no-underline font-extrabold uppercase py-3 min-h-[44px]"

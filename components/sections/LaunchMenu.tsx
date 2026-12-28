@@ -22,6 +22,13 @@ function Card({ item }: { item: LaunchItem }) {
     >
       <h4 className="text-[17px] md:text-[18px] font-extrabold tracking-[-0.01em] text-[#f4f3f0] leading-[1.2] mb-1.5">{item.name}</h4>
       <p className="text-[13px] md:text-[13.5px] font-light leading-[1.55] text-[rgba(244,243,240,0.6)] mb-4">{item.tagline}</p>
+      {item.includes && (
+        <ul className="list-none p-0 m-0 mb-4 flex flex-col gap-1 text-[13px] text-[rgba(244,243,240,0.8)]">
+          {item.includes.map((x) => (
+            <li key={x} className="flex gap-2"><span aria-hidden="true" className="text-[#22c3e6]">✓</span>{x}</li>
+          ))}
+        </ul>
+      )}
 
       <div className="mt-auto">
         <div className="flex items-baseline gap-2">
@@ -46,6 +53,7 @@ function Card({ item }: { item: LaunchItem }) {
           {item.billing}{' '}
           <Link href={`/terms#${item.terms}`} className="underline underline-offset-2 hover:text-[#f4f3f0]">Terms</Link>
         </p>
+        {item.finePrint && <p className="mt-1 text-[11px] leading-[1.5] text-[#7a8494]">{item.finePrint}</p>}
 
         <div className="mt-4 flex items-center gap-2">
           <a

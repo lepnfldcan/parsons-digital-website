@@ -27,6 +27,10 @@ export type LaunchItem = {
   /** Short badge on the card, e.g. "Save $72". */
   save?: string;
   stripeUrl: string;
+  /** Short list of what's included, shown as ticks under the tagline. */
+  includes?: string[];
+  /** Limits, in small print under the billing line. */
+  finePrint?: string;
   /** Websites: pay in 3 monthly payments instead. stripeUrl stays empty until the Stripe link exists. */
   installment?: { amount: string; stripeUrl?: string };
   /** Highlight this card. */
@@ -75,10 +79,10 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
       },
       {
         id: 'five-star-starter',
-        billing: 'One-off setup, plus the stand at cost. Follow-ups run on the Care Plan.',
+        billing: 'One-off setup, plus the stand at cost.',
         icon: 'star',
         name: 'Five-Star Starter',
-        tagline: 'Turn happy customers into Google reviews — a countertop QR stand, plus automated review requests switched on inside your own tools. Set up once, and it runs in the background for you.',
+        tagline: 'Turn happy customers into Google reviews — a countertop QR stand, plus automated review requests switched on inside your own tools, kept running with the Care Plan.',
         price: '$99',
         period: ' setup',
         terms: 'one-time',
@@ -147,7 +151,15 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
         icon: 'heart',
         save: '3 months at $27',
         name: 'Care Plan',
-        tagline: 'Hosting, security, small edits, Google profile upkeep and replies to your reviews.',
+        tagline: 'Your website and Google profile, looked after every month.',
+        includes: [
+          'Website hosting and security',
+          'Small edits each month',
+          'Google Business Profile kept current',
+          'Replies to your Google reviews',
+          'Help getting new reviews (review link and QR code)',
+        ],
+        finePrint: 'Edits up to 30 minutes a month. Review replies up to 10 a month.',
         price: '$27',
         period: '/mo',
         regularPrice: '$69/mo',
