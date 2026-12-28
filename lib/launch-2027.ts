@@ -27,6 +27,8 @@ export type LaunchItem = {
   /** Short badge on the card, e.g. "Save $72". */
   save?: string;
   stripeUrl: string;
+  /** Websites: pay in 3 monthly payments instead. stripeUrl stays empty until the Stripe link exists. */
+  installment?: { amount: string; stripeUrl?: string };
   /** Highlight this card. */
   featured?: boolean;
 };
@@ -93,7 +95,8 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
     items: [
       {
         id: 'small-shop-site',
-        billing: 'One-off payment. The site is yours once paid.',
+        billing: 'The site is yours once paid in full.',
+        installment: { amount: '$67' },
         icon: 'shop',
         save: 'Save $701',
         name: 'Small-shop site',
@@ -106,7 +109,8 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
       },
       {
         id: 'trades-site',
-        billing: 'One-off payment. The site is yours once paid.',
+        billing: 'The site is yours once paid in full.',
+        installment: { amount: '$100' },
         icon: 'tool',
         save: 'Save $1,201',
         name: 'Trades site',
@@ -120,7 +124,8 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
       },
       {
         id: 'med-spa-site',
-        billing: 'One-off payment. The site is yours once paid.',
+        billing: 'The site is yours once paid in full.',
+        installment: { amount: '$167' },
         icon: 'spark',
         save: 'Save $1,901',
         name: 'Med spa site',

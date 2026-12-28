@@ -72,7 +72,7 @@ export const TERMS: TermsSection[] = [
   {
     id: 'one-time',
     title: 'One-time services',
-    intro: 'These are paid in full at checkout. The terms for every service above apply to each one.',
+    intro: 'These are paid in full at checkout, except websites, which can also be paid in 3 monthly payments. The terms for every service above apply to each one.',
     points: [
       ['Quick Fix ($27 for the first 20 clients, then $49)', 'One small fix, like a broken booking link or button, a phone or text link that doesn’t work, or a wrong map or review link. Usually done within 48 hours of getting access.'],
       ['Booking setup ($99)', 'I connect your booking tool, like Calendly or Jane, to your website and Google profile. The booking tool’s own fees are yours.'],
@@ -80,6 +80,7 @@ export const TERMS: TermsSection[] = [
       ['Trades site ($299)', 'A 5-page website with click-to-call buttons and one round of changes, with a delivery date agreed before I start.'],
       ['Med spa site ($499)', 'A website with up to 5 pages and one round of changes, with a delivery date agreed before I start.'],
       ['Five-Star Starter ($99 plus the stand)', 'A countertop stand with a QR code to your Google review page, plus follow-up messages asking customers for a review. The stand is billed at cost before I order it. Follow-ups go only to customers who agreed to hear from you, every customer is asked the same way, and nobody gets a reward for a review. Follow-ups continue as part of the care plan.'],
+      ['Paying for a website in 3 payments', 'Your first payment books your spot, and Stripe charges the same card a month later and two months later. The 3 payments are $67, $100 or $167 for the small-shop, trades or med spa site (the same numbers in CA$ for Canadian clients), so they add up to $1 or $2 more than paying once. Your site goes live after the first payment and is yours once all 3 are paid. If a payment is missed, the site is paused until it’s caught up.'],
       ['Hosting and domains', 'Sites are hosted on Vercel in an account in your name, which is free for most small sites. A domain, if you need one, is yours to buy and own.'],
     ],
   },

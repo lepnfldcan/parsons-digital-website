@@ -36,6 +36,12 @@ function Card({ item }: { item: LaunchItem }) {
           )}
         </div>
         {item.note && <p className="mt-1.5 text-[12px] leading-[1.5] text-[#7a8494]">{item.note}</p>}
+        {item.installment && (
+          <p className="mt-1 text-[12.5px] leading-[1.5] font-medium text-[rgba(244,243,240,0.8)]">
+            Or 3 monthly payments of {item.installment.amount}
+            {item.installment.stripeUrl && <>{' '}<a href={item.installment.stripeUrl} className="underline underline-offset-2 font-semibold">Pay monthly</a></>}
+          </p>
+        )}
         <p className="mt-1 text-[12px] leading-[1.5] text-[#7a8494]">
           {item.billing}{' '}
           <Link href={`/terms#${item.terms}`} className="underline underline-offset-2 hover:text-[#f4f3f0]">Terms</Link>

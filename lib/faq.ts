@@ -41,7 +41,7 @@ export const faqs: FaqItem[] = [
   },
   {
     q: 'How does payment work?',
-    a: 'Everything is paid securely through Stripe. Fixes and websites are one-off payments. Monthly plans are billed to your card each month, with no lock-in. Prices are in US dollars.',
+    a: 'Everything is paid securely through Stripe. Fixes are one-off payments. Websites can be paid once or in 3 monthly payments. Monthly plans are billed to your card each month, with no lock-in. Prices are in US dollars.',
     note: 'Canadian clients pay the same number in CAD, for example Quick Fix CA$27 and booking setup CA$99. Stripe emails your receipt.',
     show: 'launch',
   },
