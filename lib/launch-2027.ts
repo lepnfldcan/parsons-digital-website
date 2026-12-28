@@ -159,7 +159,7 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
           'Replies to your Google reviews',
           'Help getting new reviews (review link and QR code)',
         ],
-        finePrint: 'Edits up to 30 minutes a month. Review replies up to 10 a month.',
+        finePrint: 'Edits up to 30 minutes a month.',
         price: '$27',
         period: '/mo',
         regularPrice: '$69/mo',

@@ -16,7 +16,7 @@ export const CARE_PLAN = {
   regularPrice: '$69',
   period: '/mo',
   terms: 'a month for your first 3 months, then $69 a month. Cancel any time.',
-  finePrint: 'Edits up to 30 minutes a month. Review replies up to 10 a month.',
+  finePrint: 'Edits up to 30 minutes a month.',
   // $69/mo link; LAUNCH27 takes $42 off for the first 3 months (redeem by Jun 30, 2027).
   stripeUrl: 'https://buy.stripe.com/7sY7sM0HSgEXbUb8GifQI0o?prefilled_promo_code=LAUNCH27',
 } as const;
