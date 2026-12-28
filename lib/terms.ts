@@ -18,7 +18,7 @@ export const TERMS: TermsSection[] = [
     points: [
       ['Who I am', 'Parsons Digital is run by Liam Parsons. You can reach me at liam@parsonsdigital.com or on WhatsApp at +52 55 4540 2582.'],
       ['What you pay', 'The price shown at checkout, in the currency shown there. Payments go through Stripe, and Stripe emails your receipt.'],
-      ['Launch prices', 'Prices marked as launch prices are for orders placed by June 30, 2027, or until the stated number of clients is reached. The price you pay is locked for what you bought.'],
+      ['Launch prices', 'Prices marked as launch prices are for orders placed by June 30, 2027, or by the earlier date shown for that service. The price you pay is locked for what you bought.'],
       ['What I need from you', 'Access to the accounts I’m working on (website, domain, Google profile or booking tool) and any text or photos the work needs. I start once I have them. If I don’t hear back within 30 days, I may close the order and refund any work I haven’t started.'],
       ['What you own', 'Your domain, your content and your accounts stay in your name. A site I build for you is yours once it’s paid in full.' + (SHOW_LEGACY_OFFERS ? ' Pay-monthly sites have their own rule below.' : '')],
       ['Refunds', 'If I haven’t started the work, you get a full refund. Once the work is delivered, I don’t refund it, but I’ll fix anything that doesn’t match what you ordered. Monthly plans aren’t refunded for part of a month.'],
@@ -63,7 +63,7 @@ export const TERMS: TermsSection[] = [
     intro: 'An AI phone receptionist answers your calls, takes messages and books jobs, for a $199 setup fee plus $149 a month. You can cancel any time.',
     points: [
       ['Setup', 'I set up the receptionist with your business details, hours, services and booking rules, and test it with you before it goes live.'],
-      ['Monthly', 'The $149 covers the phone service, the monthly call minutes we agree at setup, script updates and a monthly call summary. Extra minutes are billed at cost, and I’ll tell you before that happens.'],
+      ['Monthly', 'The $149 covers the phone service, 500 call minutes a month, script updates and a monthly call summary. Extra minutes are $0.25 each, added to the same monthly card charge.'],
       ['Telling callers', 'The receptionist tells callers it’s an automated assistant. If calls are recorded, it says so at the start of the call.'],
       ['What it can’t do', 'It can make mistakes, so check bookings it makes and don’t use it for emergencies. You stay responsible for what you promise customers.'],
       ['Cancelling', 'Cancel any time from your Stripe receipt or by message. Service stops at the end of the paid month. The setup fee isn’t refunded once the receptionist is live.'],
@@ -74,7 +74,7 @@ export const TERMS: TermsSection[] = [
     title: 'One-time services',
     intro: 'These are paid in full at checkout, except websites, which can also be paid in 3 monthly payments. The terms for every service above apply to each one.',
     points: [
-      ['Quick Fix ($27 for the first 20 clients, then $49)', 'One small fix, like a broken booking link or button, a phone or text link that doesn’t work, or a wrong map or review link. Usually done within 48 hours of getting access.'],
+      ['Quick Fix ($27 until March 31, 2027, then $49)', 'One small fix, like a broken booking link or button, a phone or text link that doesn’t work, or a wrong map or review link. Usually done within 48 hours of getting access.'],
       ['Booking setup ($99)', 'I connect your booking tool, like Calendly or Jane, to your website and Google profile. The booking tool’s own fees are yours.'],
       ['Small-shop site ($199)', 'A 3-page website with one round of changes. I’ll give you a delivery date before I start, counted from when I get your text and photos.'],
       ['Trades site ($299)', 'A 5-page website with click-to-call buttons and one round of changes, with a delivery date agreed before I start.'],

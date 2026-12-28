@@ -49,7 +49,7 @@ export const faqs: FaqItem[] = [
   },
   {
     q: 'How long do launch prices last?',
-    a: 'Launch prices are for orders placed by June 30, 2027. The $27 Quick Fix is for my first 20 clients, then it’s $49. Founding rates on custom websites are for my next 3 website clients. Whatever you pay, your price is locked for what you bought.',
+    a: 'Launch prices are for orders placed by June 30, 2027. The $27 Quick Fix runs until March 31, 2027, then it’s $49. Founding rates on custom websites are for my next 3 website clients. Whatever you pay, your price is locked for what you bought.',
   },
   {
     q: 'What am I agreeing to when I pay?',

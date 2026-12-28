@@ -86,12 +86,12 @@ export const SHOP_ITEMS: ShopItem[] = [
   },
   {
     id: 'quick-fix',
-    // $27 launch link (US$27 or CA$27), limited to 20 payments in Stripe. The old $29 link is retired.
+    // $27 launch link, until March 31, 2027 (then $49). The old $29 link is retired.
     stripeUrl: 'https://buy.stripe.com/5kQ14o1LW60jaQ709MfQI0k',
     name: 'Quick Fix',
     price: '$27',
     regularPrice: '$49',
-    foundingNote: 'Launch price for my first 20 clients',
+    foundingNote: 'Launch price until March 31, then $49',
     tagline: 'I fix a broken booking link or button, a phone or text link that doesn’t work, or a wrong map or review link, done in about 48 hours.',
     icon: 'quickfix',
     accent: '#ff8a3d',

@@ -160,7 +160,7 @@ export default function Launch2027() {
           <div>
             <small className="font-extrabold text-[16px] uppercase">Quick fixes</small>
             <b className="block text-[clamp(64px,12vw,110px)] leading-[0.9]" style={display}>$27</b>
-            <small className="font-extrabold text-[16px] uppercase">First {LAUNCH.quickFixLimit} clients</small>
+            <small className="font-extrabold text-[16px] uppercase">Until {LAUNCH.quickFixEndsShort}</small>
           </div>
         </div>
       </header>

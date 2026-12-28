@@ -42,7 +42,9 @@ export type LaunchGroup = { id: string; title: string; intro: string; items: Lau
 export const LAUNCH = {
   year: '2027',
   ends: 'June 30, 2027',
-  quickFixLimit: 20,
+  /** Quick Fix is $27 until this date, then $49. Every other launch price runs to `ends`. */
+  quickFixEnds: 'March 31, 2027',
+  quickFixEndsShort: 'March 31',
 } as const;
 
 export const LAUNCH_GROUPS: LaunchGroup[] = [
@@ -60,7 +62,7 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
         tagline: 'One broken booking link, button, phone link or map link, fixed in about 48 hours.',
         price: '$27',
         regularPrice: '$49',
-        note: 'For my first 20 clients.',
+        note: 'Until March 31, then $49.',
         terms: 'one-time',
         stripeUrl: 'https://buy.stripe.com/5kQ14o1LW60jaQ709MfQI0k',
         featured: true,
