@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { WEBSITE_TIERS } from '@/lib/pricing';
 import { SHOP_ITEMS, ONE_TIME_POWER_UPS, MONTHLY_POWER_UPS } from '@/lib/shop';
 import { LAUNCH_GROUPS } from '@/lib/launch-2027';
-import { SHOW_LEGACY_OFFERS, LAUNCH_MENU_OVERLAP } from '@/lib/offers';
+import { SHOW_LEGACY_OFFERS, LAUNCH_MENU_OVERLAP, HIDDEN_OFFERS } from '@/lib/offers';
 
 type FormState = 'idle' | 'loading' | 'error';
 
@@ -18,7 +18,7 @@ const LAUNCH_SERVICE_GROUPS = [
 ];
 // Full range showing: launch specials first, then custom websites and the rest (offers in the launch menu listed once).
 // The dropdown lists each offer once, even while the page shows overlapping offers in both places.
-const notInLaunch = <T extends { id: string }>(xs: T[]) => xs.filter((x) => !LAUNCH_MENU_OVERLAP.includes(x.id));
+const notInLaunch = <T extends { id: string }>(xs: T[]) => xs.filter((x) => !LAUNCH_MENU_OVERLAP.includes(x.id) && !HIDDEN_OFFERS.includes(x.id));
 const MIXED_SERVICE_GROUPS = [
   ...LAUNCH_SERVICE_GROUPS.slice(0, -1).map((g) => ({ ...g, label: `Launch specials: ${g.label.toLowerCase()}` })),
   { label: 'Custom websites', options: Object.values(WEBSITE_TIERS).map((t) => opt(t.name, t.price)) },

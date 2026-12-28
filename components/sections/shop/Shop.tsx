@@ -4,11 +4,11 @@ import ShopTile from '@/components/sections/shop/ShopTile';
 import FlipTile from '@/components/sections/shop/FlipTile';
 import { PowerUpRow } from '@/components/sections/shop/PowerUps';
 import { SHOP_ITEMS as ALL_SHOP_ITEMS, WIDE_SHOP_ITEM_IDS, ONE_TIME_POWER_UPS as ALL_ONE_TIME, MONTHLY_POWER_UPS as ALL_MONTHLY } from '@/lib/shop';
-import { IN_LAUNCH_MENU } from '@/lib/offers';
+import { IN_LAUNCH_MENU, HIDDEN_OFFERS } from '@/lib/offers';
 import CarePlan from '@/components/sections/shop/CarePlan';
 
 // Offers in the launch menu above are left out here, so each one appears once.
-const notInLaunch = <T extends { id: string }>(xs: T[]) => xs.filter((x) => !IN_LAUNCH_MENU.includes(x.id));
+const notInLaunch = <T extends { id: string }>(xs: T[]) => xs.filter((x) => !IN_LAUNCH_MENU.includes(x.id) && !HIDDEN_OFFERS.includes(x.id));
 const SHOP_ITEMS = notInLaunch(ALL_SHOP_ITEMS);
 const ONE_TIME_POWER_UPS = notInLaunch(ALL_ONE_TIME);
 const MONTHLY_POWER_UPS = notInLaunch(ALL_MONTHLY);
