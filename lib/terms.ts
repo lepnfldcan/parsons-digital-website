@@ -59,7 +59,7 @@ export const TERMS: TermsSection[] = [
     intro: 'An AI phone receptionist answers your calls, takes messages and books jobs, for a $199 setup fee plus $149 a month. You can cancel any time. US clients pay in US dollars; Canadian clients pay the same number in Canadian dollars.',
     points: [
       ['Setup', 'I set up the receptionist with your business details, hours, services and booking rules, and test it with you before it goes live.'],
-      ['Monthly', 'The $149 covers the phone service, the monthly call minutes we agree at setup, script updates and a monthly call summary. Extra minutes are billed at cost, and I’ll tell you before that happens.'],
+      ['Monthly', 'The $149 covers the phone service, up to 500 call minutes a month, script updates and a monthly call summary. Extra minutes are billed at cost, and I’ll tell you before that happens.'],
       ['Telling callers', 'The receptionist tells callers it’s an automated assistant. If calls are recorded, it says so at the start of the call.'],
       ['What it can’t do', 'It can make mistakes, so check bookings it makes and don’t use it for emergencies. You stay responsible for what you promise customers.'],
       ['Cancelling', 'Cancel any time from your Stripe receipt or by message. Service stops at the end of the paid month. The setup fee isn’t refunded once the receptionist is live.'],
