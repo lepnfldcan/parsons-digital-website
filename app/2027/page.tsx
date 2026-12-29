@@ -47,7 +47,7 @@ export default function Launch2027() {
             <span aria-hidden="true" className="flex-1 h-1" style={{ background: C.line }} />
           </h2>
           <p className="m-0 mb-4 text-[15px]" style={{ color: C.muted }}>{g.intro}</p>
-          <div className="grid gap-3.5 max-w-[1240px] grid-cols-[repeat(auto-fill,minmax(250px,1fr))]">
+          <div className={`grid gap-3.5 grid-cols-1 sm:grid-cols-2 ${g.items.length === 2 ? 'lg:grid-cols-2 max-w-[768px]' : 'lg:grid-cols-3 max-w-[1152px]'}`}>
             {g.items.map((item) => <Card key={item.id} item={item} />)}
           </div>
         </section>

@@ -53,6 +53,7 @@ export const display: CSSProperties = { fontFamily: 'var(--font-anton), Impact, 
 
 export function Card({ item, hideTagline = false }: { item: LaunchItem; hideTagline?: boolean }) {
   const hot = !!item.featured;
+  const monthly = item.period === '/mo';
   const href = item.stripeUrl || askLink(item.name);
   return (
     <article className="relative flex flex-col" style={{ background: C.card, border: `2px solid ${C.line}` }}>
@@ -70,6 +71,12 @@ export function Card({ item, hideTagline = false }: { item: LaunchItem; hideTagl
         </svg>
       </div>
       <div className="flex flex-col gap-2 flex-1 px-4 pt-3.5 pb-4">
+        <span
+          className="self-start text-[11px] font-extrabold uppercase tracking-[0.08em] px-2 py-0.5"
+          style={monthly ? { background: C.ink, color: C.bg } : { border: `1.5px solid ${C.line}`, color: C.muted }}
+        >
+          {monthly ? 'Monthly' : 'One-time'}
+        </span>
         <h3 className="m-0 text-[20px] leading-[1.15] font-extrabold">{item.name}</h3>
         {!hideTagline && <p className="m-0 text-[15px]" style={{ color: C.muted }}>{item.tagline}</p>}
         {item.includes && (
@@ -79,18 +86,23 @@ export function Card({ item, hideTagline = false }: { item: LaunchItem; hideTagl
             ))}
           </ul>
         )}
-        <div className="mt-auto flex flex-wrap items-end gap-2.5">
+        {item.exampleUrl && (
+          <a href={item.exampleUrl} target="_blank" rel="noopener noreferrer" className="self-start text-[13.5px] font-bold underline underline-offset-2" style={{ color: C.ink }}>
+            See an example &rarr;
+          </a>
+        )}
+        <div className="mt-auto">
           <span
-            className="text-[44px] leading-none pt-1.5 pb-1 px-3"
+            className="inline-block text-[44px] leading-none pt-1.5 pb-1 px-3"
             style={{ ...display, background: C.tag, color: C.tagInk, clipPath: 'polygon(0 0,100% 0,100% 100%,10px 100%,0 calc(100% - 10px))' }}
           >
             {item.price}
             {item.period && <small className="text-[20px]">{item.period}</small>}
           </span>
           {item.regularPrice && (
-            <span className="text-[15px]" style={{ color: C.muted }}>
+            <p className="mt-2 m-0 text-[15px]" style={{ color: C.muted }}>
               Reg. <s className="font-bold"><span className="sr-only">Regular price </span>{item.regularPrice}</s>
-            </span>
+            </p>
           )}
         </div>
         {item.note && <p className="m-0 text-[13.5px]">{item.note}</p>}
@@ -128,8 +140,8 @@ export function Card({ item, hideTagline = false }: { item: LaunchItem; hideTagl
 export function FlyerShell({ children }: { children: ReactNode }) {
   return (
     <main
-      className={`${anton.variable} ${archivo.variable} flex-1 pt-[72px] md:pt-[88px]`}
-      style={{ background: `linear-gradient(#1e2530, #1e2530) top / 100% 88px no-repeat, ${C.bg}`, color: C.ink, fontFamily: 'var(--font-archivo), system-ui, sans-serif' }}
+      className={`${anton.variable} ${archivo.variable} flex-1 pt-[72px] md:pt-[96px]`}
+      style={{ background: `linear-gradient(#1e2530, #1e2530) top / 100% 96px no-repeat, ${C.bg}`, color: C.ink, fontFamily: 'var(--font-archivo), system-ui, sans-serif' }}
     >
       <style>{`.launch-btn:hover,.launch-btn:focus-visible{background:${C.btnHover}!important;outline:3px solid ${C.line};outline-offset:2px}`}</style>
 

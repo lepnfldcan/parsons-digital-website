@@ -35,6 +35,8 @@ export type LaunchItem = {
   installment?: { amount: string; stripeUrl?: string };
   /** Highlight this card. */
   featured?: boolean;
+  /** Link to a live example build (sites only). */
+  exampleUrl?: string;
 };
 
 export type LaunchGroup = { id: string; title: string; intro: string; items: LaunchItem[] };
@@ -59,7 +61,7 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
         icon: 'wrench',
         save: 'Save $22',
         name: 'Quick Fix',
-        tagline: 'One broken booking link, button, phone link or map link, fixed in about 48 hours.',
+        tagline: 'A broken booking link, button, phone or map link is quietly turning customers away. I fix it in about 48 hours.',
         price: '$27',
         regularPrice: '$49',
         note: 'Until March 31, then $49.',
@@ -73,7 +75,7 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
         icon: 'cal',
         save: 'Save $100',
         name: 'Booking setup',
-        tagline: 'Your booking tool, like Calendly or Jane, connected to your site and Google profile.',
+        tagline: 'Got a booking tool like Calendly or Jane that is not on your website yet? I wire it into your site and Google profile so customers can book you in a click.',
         price: '$99',
         regularPrice: '$199',
         terms: 'one-time',
@@ -111,6 +113,7 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
         note: 'Goes up to $399 on July 1.',
         terms: 'one-time',
         stripeUrl: 'https://buy.stripe.com/8x28wQ62cbkD1fx8GifQI0l',
+        exampleUrl: '/previews/rosewood-day-spa/',
       },
       {
         id: 'trades-site',
@@ -142,6 +145,7 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
         note: 'Goes up to $899 on July 1.',
         terms: 'one-time',
         stripeUrl: 'https://buy.stripe.com/8x228sfCM4Wf7DV1dQfQI0n',
+        exampleUrl: '/previews/nulook-medspa/',
       },
     ],
   },
