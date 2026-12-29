@@ -33,6 +33,6 @@ export const FIVE_STAR_STARTER = {
   ],
   price: '$99',
   period: ' setup',
-  terms: 'setup, plus the cost of the stand. Follow-ups keep running with the Care Plan.',
+  terms: 'setup, plus the cost of the stand. Nothing monthly; the Care Plan is a separate option.',
   stripeUrl: 'https://buy.stripe.com/aFadRa62c74nf6n2hUfQI0f',
 } as const;

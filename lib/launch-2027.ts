@@ -83,10 +83,10 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
       },
       {
         id: 'five-star-starter',
-        billing: 'One-off setup, plus the stand at cost.',
+        billing: 'One-off setup, plus the stand at cost. Nothing monthly; the Care Plan is a separate option.',
         icon: 'star',
         name: 'Five-Star Starter',
-        tagline: 'Turn happy customers into Google reviews — a countertop QR stand, plus automated review requests switched on inside your own tools, kept running with the Care Plan.',
+        tagline: 'Turn happy customers into Google reviews — a countertop QR stand, plus automated review requests switched on inside your own tools. Set up once, and it runs in the background for you.',
         price: '$99',
         period: ' setup',
         terms: 'one-time',
