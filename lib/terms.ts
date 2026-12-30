@@ -15,6 +15,7 @@ export const TERMS: TermsSection[] = [
     points: [
       ['Who I am', 'Parsons Digital is run by Liam Parsons. You can reach me at liam@parsonsdigital.com or on WhatsApp at +52 55 4540 2582.'],
       ['What you pay', 'The price shown at checkout, in the currency shown there. Payments go through Stripe, and Stripe emails your receipt.'],
+      ['Currency', 'Prices are charged in Canadian dollars for clients in Canada and in US dollars elsewhere.'],
       ['Launch prices and founding rates', 'The $27 Quick Fix is for January 2027 or the first 10 fixes, whichever comes first. Founding rates are for my first 5 paid clients or until February 15, 2027, whichever comes first. After that, regular rates apply. The price you pay is locked for what you bought.'],
       ['What I need from you', 'Access to the accounts I’m working on (website, domain, Google profile or booking tool) and any text or photos the work needs. Please share access by invite, never by sending me a password. I start once I have it (websites follow the content rule below). If I don’t hear back within 30 days, I may close the order and refund any work I haven’t started.'],
       ['What you own', 'Your domain, your content and your accounts stay in your name. A site I build for you is yours once it’s paid in full. Pay-monthly sites have their own rule below.'],
@@ -42,15 +43,15 @@ export const TERMS: TermsSection[] = [
   {
     id: 'pay-monthly',
     title: 'Pay-monthly website',
-    intro: 'Instead of paying up front, you pay for your website monthly for 24 months, with hosting and the Care Plan included the whole time.',
+    intro: 'Instead of paying up front, you pay for your website monthly for 12 or 24 months, with hosting and the Care Plan included the whole time.',
     points: [
-      ['Prices', 'Founding prices for the first 10 monthly clients are $99, $149 or $199 a month for Quick Launch, Professional or Premium (regular $119, $169 or $229).'],
+      ['Prices', 'Founding prices for the first 10 monthly clients, for Quick Launch, Professional or Premium: over 12 months, $149, $249 or $349 a month (regular $227, $361 or $527); over 24 months, $99, $149 or $199 a month (regular $119, $169 or $229).'],
       ['Starting', 'Your first monthly payment books your spot, and Stripe charges the same day each month after that.'],
       ['What’s included', 'The website package you picked, with its pages and revision rounds; hosting; and everything in the Care Plan.'],
-      ['Paying it off early', 'You can pay off the rest at any time, with no fee. The amount left is the up-front price of your package minus the monthly payments you’ve made.'],
+      ['Paying it off early', 'You can pay off the rest at any time, with no fee. The amount left is the up-front price of your package minus the monthly payments you’ve made, and never less than zero.'],
       ['Hosting until it’s paid off', 'Your site stays on my hosting until it’s paid off. Your domain is always in your name.'],
       ['If payments stop', 'After a failed payment, I’ll email you. If it isn’t fixed within 14 days, the site goes offline until payments restart or the balance is paid. Nothing more is charged once you stop.'],
-      ['After 24 months', 'The site is fully yours. You can keep the Care Plan at its normal price or stop.'],
+      ['After your final payment', 'After 12 or 24 months of payments, the site is fully yours. You can keep the Care Plan at its normal price or stop.'],
     ],
   },
   {
@@ -80,7 +81,8 @@ export const TERMS: TermsSection[] = [
       ['Five-Star Starter ($99 plus the stand)', 'A countertop stand with a QR code to your Google review page, plus review requests switched on inside your own tools. The stand is billed at cost before I order it. Requests go only to customers who agreed to hear from you, every customer is asked the same way, and nobody gets a reward for a review. It’s a one-off setup with nothing monthly from me. Your own tools’ fees, if any, are yours. The setup is free if you join the Care Plan at the founding rate; the stand is still at cost.'],
       ['Paying for a website in 3 payments', 'Your first payment books your spot, and Stripe charges the same card a month later and two months later. The 3 payments are $129, $183 or $275 for the small-shop, trades or med spa site. Your site goes live after the first payment and is yours once all 3 are paid. If a payment is missed, the site is paused until it’s caught up.'],
       ['Website content', 'I use the text and photos already on your current website. If you want new text or photos, send them within 7 days of your order. If they haven’t arrived by then, I launch the site with your existing content. You get one free round of swapping in new content within 14 days of launch. After that, swaps use your Care Plan edit time or I quote them.'],
-      ['Hosting and domains', 'Your domain is yours to buy, own and renew. Managed hosting is included with the Care Plan. If you don’t want the Care Plan, I help you move the site to hosting in your own name, and any hosting fees there are yours.'],
+      ['Domains', 'Your domain is yours to buy, own and renew.'],
+      ['Launch hosting', 'Every website includes 30 days of hosting from launch. After that, choose the Care Plan, Hosting Only at $19/month (hosting, SSL, security updates and backups; no edits or review help), or move the site to your own hosting — I’ll hand over everything you need. If I don’t hear from you, I’ll email before anything changes; the site may be paused after 45 days and removed after 75, with an export available to you.'],
     ],
   },
 ];

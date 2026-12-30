@@ -3,9 +3,11 @@
  * Copy and prices: "Copy Review & Rewrite" (Dec 30, 2026).
  *
  * Each price is one number: Canadians pay it in CAD and US clients in USD, set up in Stripe.
- * stripeUrl is the item's Stripe Payment Link. While it's empty, the button opens WhatsApp instead of a checkout,
- * so nobody pays an old price. Only add a link whose checkout charges exactly what the card says.
+ * pay holds the item's two Stripe Payment Links (USD, CAD). Without it, the button opens WhatsApp instead of a
+ * checkout, so nobody pays an old price. Only add a link whose checkout charges exactly what the card says.
  */
+import type { PayId } from '@/lib/pay';
+
 export type LaunchItem = {
   id: string;
   name: string;
@@ -18,7 +20,7 @@ export type LaunchItem = {
   /** Lines under the price: which rate this is and what it becomes. */
   priceNotes: string[];
   /** Websites: pay in 3 monthly payments instead. */
-  installment?: { amount: string; stripeUrl?: string };
+  installment?: { amount: string; pay?: PayId };
   /** 50% deposit, shown on the checkout button. */
   deposit?: string;
   kind: 'One-time' | 'Monthly';
@@ -30,13 +32,13 @@ export type LaunchItem = {
   icon: 'wrench' | 'star' | 'shop' | 'tool' | 'spark' | 'heart';
   /** Checkout button text. */
   cta: string;
-  stripeUrl: string;
+  pay?: PayId;
   /** Short list of what's included, shown as ticks under the tagline. */
   includes?: string[];
   /** Small print under the price lines. */
   finePrint?: string;
   /** Separate services named in the small print, each with its own link (WhatsApp until stripeUrl exists). */
-  extras?: { name: string; price: string; stripeUrl?: string }[];
+  extras?: { name: string; price: string; pay?: PayId }[];
   /** Highlight this card. */
   featured?: boolean;
   /** Link to an example build (sites only). */
@@ -61,8 +63,8 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
         priceNotes: ['January launch price, normally $49', 'First 10 fixes'],
         terms: 'one-time',
         cta: 'Buy now',
-        // Same $27 link as before. Turn it off in Stripe on Jan 31, 2027 or after 10 sales.
-        stripeUrl: 'https://buy.stripe.com/5kQ14o1LW60jaQ709MfQI0k',
+        // Turn these off in Stripe on Jan 31, 2027 or after 10 sales.
+        pay: 'quick-fix',
         featured: true,
       },
       {
@@ -75,14 +77,14 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
         price: '$249',
         priceNotes: ['Founding rate, regular $349'],
         extras: [
-          { name: 'Booking setup', price: '$129' },
-          { name: 'Google profile optimization', price: '$149' },
-          { name: 'Five-Star Starter', price: '$99 + stand at cost' },
+          { name: 'Booking setup', price: '$129', pay: 'booking-setup' },
+          { name: 'Google profile optimization', price: '$149', pay: 'google-profile-optimization' },
+          { name: 'Five-Star Starter', price: '$99 + stand at cost', pay: 'five-star-starter' },
         ],
         finePrint: 'Five-Star setup free when you join the Care Plan (stand at cost). Bundle price already includes the saving.',
         terms: 'one-time',
         cta: 'Buy now',
-        stripeUrl: '',
+        pay: 'get-booked',
       },
     ],
   },
@@ -101,11 +103,11 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
         includes: ['3 pages', 'Your hours, map and contact details', 'Set up so customers can find you on Google'],
         price: '$349',
         priceNotes: ['Founding rate, regular $499'],
-        installment: { amount: '$129' },
+        installment: { amount: '$129', pay: 'small-shop-site-monthly' },
         deposit: '$174.50',
         terms: 'one-time',
         cta: 'Start my site',
-        stripeUrl: '',
+        pay: 'small-shop-site',
         exampleUrl: '/previews/example-day-spa/',
       },
       {
@@ -117,11 +119,11 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
         includes: ['Pages for your services and the areas you serve', 'A quote request form', 'Set up so customers can find you on Google'],
         price: '$499',
         priceNotes: ['Founding rate, regular $699'],
-        installment: { amount: '$183' },
+        installment: { amount: '$183', pay: 'trades-site-monthly' },
         deposit: '$249.50',
         terms: 'one-time',
         cta: 'Start my site',
-        stripeUrl: '',
+        pay: 'trades-site',
         featured: true,
       },
       {
@@ -133,11 +135,11 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
         includes: ['Up to 8 pages, one for each treatment', 'Online booking connected', 'Before-and-after gallery'],
         price: '$749',
         priceNotes: ['Founding rate, regular $899'],
-        installment: { amount: '$275' },
+        installment: { amount: '$275', pay: 'med-spa-site-monthly' },
         deposit: '$374.50',
         terms: 'one-time',
         cta: 'Start my site',
-        stripeUrl: '',
+        pay: 'med-spa-site',
         exampleUrl: '/previews/example-medspa/',
       },
     ],
@@ -166,8 +168,8 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
         priceNotes: ['Then $49/mo founding rate (regular $69/mo)', 'Cancel any time after month 3'],
         terms: 'care-plan',
         cta: 'Start Care Plan',
-        // The old link charged $27 for 3 months, then $69, so it can't be used here.
-        stripeUrl: '',
+        // The prefilled code makes the first month $27.
+        pay: 'care-plan',
         featured: true,
       },
     ],

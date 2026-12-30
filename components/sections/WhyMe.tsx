@@ -65,11 +65,11 @@ export default function WhyMe() {
               {STATS.map((s, i) => (
                 <div
                   key={s.label}
-                  className={`flex-1 flex flex-col items-center text-center px-2 md:flex-none md:block md:text-left md:px-0 ${
+                  className={`flex-1 min-w-0 flex flex-col items-center text-center px-1.5 md:flex-none md:block md:text-left md:px-0 ${
                     i < STATS.length - 1 ? 'border-r border-[rgba(244,243,240,0.08)] md:border-r-0' : ''
                   }`}
                 >
-                  <div className="text-[26px] md:text-[28px] font-extrabold text-[#f4f3f0] tracking-[-0.03em] md:tracking-[-0.02em] leading-none md:leading-normal mb-1.5 md:mb-1 whitespace-nowrap">
+                  <div className="text-[17px] md:text-[28px] font-extrabold text-[#f4f3f0] tracking-[-0.03em] md:tracking-[-0.02em] leading-none md:leading-normal mb-1.5 md:mb-1 whitespace-nowrap">
                     {s.value}<span className="text-[#0891b2]">{s.unit}</span>
                   </div>
                   <div className="text-[10px] md:text-[11px] text-[#7a8494] leading-[1.4] max-w-[96px] md:max-w-none">{s.label}</div>

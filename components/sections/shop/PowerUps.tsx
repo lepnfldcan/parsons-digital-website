@@ -1,4 +1,5 @@
 import AskWhatsApp, { askLink } from '@/components/order/AskWhatsApp';
+import { payHref } from '@/lib/pay';
 import type { PowerUp, PowerUpGlyph } from '@/lib/shop';
 
 const GLYPHS: Record<PowerUpGlyph, string> = {
@@ -31,20 +32,24 @@ export function ClayCoin({ glyph, accent, size = 44 }: { glyph: PowerUpGlyph; ac
   );
 }
 
-/** Power-up row: coin, name + one-line description, price, Buy. The whole row opens Stripe checkout. */
+/** Power-up row: coin, name + one-line description, price, Buy. The whole row opens the checkout. */
 export function PowerUpRow({ item }: { item: PowerUp }) {
   const monthly = item.price.endsWith('/mo');
+  // The after: overlay makes the whole row clickable.
+  const title = "block font-semibold text-[14px] md:text-[15px] text-[#f4f3f0] no-underline leading-[1.3] group-hover:text-[#22c3e6] transition-colors after:absolute after:inset-0 after:content-['']";
   return (
     <li className="group relative flex items-center gap-3.5 py-3.5 md:py-4 border-b border-[rgba(244,243,240,0.07)] last:border-b-0">
       <ClayCoin glyph={item.glyph} accent={item.accent} size={30} />
       <div className="flex-1 min-w-0">
-        <a
-          href={item.stripeUrl || askLink(item.label)}
-          aria-label={`${monthly ? 'Subscribe to' : 'Buy'} ${item.label} for ${item.price}, pay securely with Stripe`}
-          className="block font-semibold text-[14px] md:text-[15px] text-[#f4f3f0] no-underline leading-[1.3] group-hover:text-[#22c3e6] transition-colors after:absolute after:inset-0 after:content-['']"
-        >
-          {item.label}
-        </a>
+        {item.pay ? (
+          <a href={payHref(item.pay)} rel="nofollow" className={title} aria-label={`${monthly ? 'Subscribe to' : 'Buy'} ${item.label} for ${item.price}, pay securely with Stripe`}>
+            {item.label}
+          </a>
+        ) : (
+          <a href={askLink(item.label)} aria-label={`Ask about ${item.label} on WhatsApp`} className={title}>
+            {item.label}
+          </a>
+        )}
         <p className="text-[12px] md:text-[12.5px] font-light leading-[1.45] text-[rgba(244,243,240,0.5)] truncate md:whitespace-normal">{item.description}</p>
       </div>
       <span className="shrink-0 text-[13.5px] md:text-[14px] font-bold text-[#f4f3f0] whitespace-nowrap">

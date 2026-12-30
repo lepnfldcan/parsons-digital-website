@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Anton, Archivo } from 'next/font/google';
 import { type LaunchItem } from '@/lib/launch-2027';
 import { askLink } from '@/components/order/AskWhatsApp';
+import { payHref } from '@/lib/pay';
 
 const anton = Anton({ variable: '--font-anton', subsets: ['latin'], weight: '400', fallback: ['Impact', 'sans-serif'] });
 const archivo = Archivo({ variable: '--font-archivo', subsets: ['latin'], weight: ['400', '700', '800'] });
@@ -52,7 +53,8 @@ export const display: CSSProperties = { fontFamily: 'var(--font-anton), Impact, 
 export function Card({ item, hideTagline = false }: { item: LaunchItem; hideTagline?: boolean }) {
   const hot = !!item.featured;
   const monthly = item.kind === 'Monthly';
-  const href = item.stripeUrl || askLink(item.name);
+  const btn = 'launch-btn block w-full text-center no-underline font-extrabold uppercase py-3 min-h-[44px]';
+  const btnStyle = { background: C.btn, color: C.btnInk };
   return (
     <article className="relative flex flex-col" style={{ background: C.card, border: `2px solid ${C.line}` }}>
       {item.badge && (
@@ -105,7 +107,14 @@ export function Card({ item, hideTagline = false }: { item: LaunchItem; hideTagl
           <>
             <p className="m-0 text-[13.5px] font-semibold">
               50% to start, 50% at launch. Or 3 monthly payments of {item.installment.amount} — hosting included while you pay.
-              {item.installment.stripeUrl && <>{' '}<a href={item.installment.stripeUrl} className="underline underline-offset-2">Pay monthly</a></>}
+              {item.installment.pay && (
+                <>
+                  {' '}
+                  <a href={payHref(item.installment.pay)} rel="nofollow" className="underline underline-offset-2">
+                    Pay monthly
+                  </a>
+                </>
+              )}
             </p>
             <p className="m-0 text-[13.5px]" style={{ color: C.muted }}>Care Plan optional — first month $27. Hosting included with the Care Plan; other options in the terms.</p>
           </>
@@ -119,23 +128,35 @@ export function Card({ item, hideTagline = false }: { item: LaunchItem; hideTagl
             {item.extras.map((x, i) => (
               <span key={x.name}>
                 {i > 0 && ', '}
-                <a href={x.stripeUrl || askLink(x.name)} className="font-bold underline underline-offset-2" style={{ color: C.ink }}>{x.name}</a> {x.price}
+                {x.pay ? (
+                  <a href={payHref(x.pay)} rel="nofollow" className="font-bold underline underline-offset-2" style={{ color: C.ink }}>{x.name}</a>
+                ) : (
+                  <a href={askLink(x.name)} className="font-bold underline underline-offset-2" style={{ color: C.ink }}>{x.name}</a>
+                )}{' '}
+                {x.price}
               </span>
             ))}
             .
           </p>
         )}
         {item.finePrint && <p className="m-0 text-[12px]" style={{ color: C.muted }}>{item.finePrint}</p>}
-        <a
-          href={href}
-          className="launch-btn block text-center no-underline font-extrabold uppercase py-3 min-h-[44px]"
-          style={{ background: C.btn, color: C.btnInk }}
-          aria-label={item.stripeUrl ? `${item.cta}: ${item.name}, ${item.price}${item.period ?? ''}, pay securely with Stripe` : `Ask about ${item.name} on WhatsApp`}
-        >
-          {item.stripeUrl ? `${item.cta}${item.deposit ? ` · ${item.deposit} deposit` : ''}` : 'Ask on WhatsApp'}
-        </a>
-        {item.stripeUrl && (
-          <a href={askLink(item.name)} className="block text-center text-[13.5px] font-semibold underline underline-offset-2" style={{ color: C.ink }}>
+        {item.pay ? (
+          <>
+            <a
+              href={payHref(item.pay)}
+              rel="nofollow"
+              className={btn}
+              style={btnStyle}
+              aria-label={`${item.cta}: ${item.name}, ${item.price}${item.period ?? ''}, pay securely with Stripe`}
+            >
+              {item.cta}{item.deposit ? ` · ${item.deposit} deposit` : ''}
+            </a>
+            <a href={askLink(item.name)} className="block text-center text-[13.5px] font-semibold underline underline-offset-2" style={{ color: C.ink }}>
+              Ask on WhatsApp
+            </a>
+          </>
+        ) : (
+          <a href={askLink(item.name)} className={btn} style={btnStyle} aria-label={`Ask about ${item.name} on WhatsApp`}>
             Ask on WhatsApp
           </a>
         )}
@@ -178,7 +199,7 @@ export function FlyerShell({ children }: { children: ReactNode }) {
       </section>
 
       <p className="m-0 px-[max(5vw,16px)] pt-5 pb-9 text-[14px]" style={{ color: C.muted, background: C.card, borderTop: `6px solid ${C.line}` }}>
-        Founding rates for my first 5 clients, or until February 15, 2027 — whichever comes first. Prices in CAD for Canadian clients, USD for US clients — same price, your currency. Taxes extra where applicable.{' '}
+        Founding rates for my first 5 clients, or until February 15, 2027 — whichever comes first. Taxes extra where applicable.{' '}
         <Link href="/terms" className="underline underline-offset-2" style={{ color: C.ink }}>Full terms</Link> at checkout. Questions first?{' '}
         <a href={askLink('the 2027 founding rates')} className="underline underline-offset-2" style={{ color: C.ink }}>Message me on WhatsApp</a>.
       </p>

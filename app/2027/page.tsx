@@ -8,7 +8,7 @@ import { C, BURST, display, Card, FlyerShell } from './flyer';
 export const metadata: Metadata = {
   title: '2027 Founding-Client Launch — Parsons Digital',
   description:
-    'Founding rates for small businesses: $27 January quick fixes, websites from $349, and monthly care from $27 for the first month. CAD in Canada, USD in the US.',
+    'Founding rates for small businesses: $27 January quick fixes, websites from $349, and monthly care from $27 for the first month.',
   ...pageUrls('/2027'),
 };
 

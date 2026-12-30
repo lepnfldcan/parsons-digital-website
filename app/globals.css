@@ -209,6 +209,14 @@ a {
 }
 .genie-glow { animation: genieGlow 1.2s ease-in-out 3; border-radius: 20px; }
 
+/* PRICING — the flyer link glows so budget visitors can't miss it */
+@keyframes flyerGlow {
+  0%, 100% { text-shadow: 0 0 8px rgba(255,190,80,0.6); }
+  50%      { text-shadow: 0 0 16px rgba(255,190,80,1), 0 0 32px rgba(255,176,59,0.75); }
+}
+.flyer-glow { text-shadow: 0 0 14px rgba(255,190,80,0.85); }
+@media (prefers-reduced-motion: no-preference) { .flyer-glow { animation: flyerGlow 2.8s ease-in-out infinite; } }
+
 /* GENIE — floating helper */
 @keyframes genieHover {
   0%, 100% { transform: translateY(0); }
@@ -225,6 +233,17 @@ a {
 .genie-hover { animation: genieHover 3.2s ease-in-out infinite; }
 .genie-pulse { animation: geniePulse 2.4s ease-out infinite; }
 .genie-pop { animation: geniePop 0.35s cubic-bezier(0.16, 1, 0.3, 1) both; }
+/* Phones: Lelebot drifts around a small patch near the top right. Slow, so he stays easy to tap. */
+@keyframes genieWander {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  20%      { transform: translate(-26px, 14px) rotate(-5deg); }
+  40%      { transform: translate(-8px, 34px) rotate(3deg); }
+  60%      { transform: translate(-34px, 24px) rotate(-3deg); }
+  80%      { transform: translate(-12px, -8px) rotate(5deg); }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .genie-wander { animation: genieWander 14s ease-in-out infinite; }
+}
 @media (prefers-reduced-motion: reduce) {
   .flip-card, .flip-card > .flip-face { transition: none; }
   .genie-hover, .genie-pulse, .genie-glow { animation: none; }

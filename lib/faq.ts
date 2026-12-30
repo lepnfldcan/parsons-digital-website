@@ -23,13 +23,13 @@ export const faqs: FaqItem[] = [
   },
   {
     q: 'How does payment work?',
-    a: 'Everything is paid securely through Stripe, and you pay the price shown at checkout. Fixes and shop items are one-off payments. For a custom website, a 50% deposit books your spot and the rest is due at launch, or you can pay monthly over 24 months with hosting and the Care Plan included.',
+    a: 'Everything is paid securely through Stripe, and you pay the price shown at checkout. Fixes and shop items are one-off payments. For a custom website, a 50% deposit books your spot and the rest is due at launch, or you can pay monthly over 12 months with hosting and the Care Plan included.',
     note: 'Stripe emails your receipt.',
   },
   {
-    q: 'Can I pay for a custom website monthly?',
-    a: 'Yes — over 12 or 24 months, with hosting and the Care Plan included the whole time. Founding prices for my first 10 monthly-plan clients: Quick Launch $149/mo for 12 months or $99/mo for 24; Professional $249 or $149; Premium $349 or $199. Your first payment books your spot. A monthly website plan is a payment plan for work I’m building for you, not a cancel-any-time subscription — but you can pay it off early at any time with no fee, and once it’s paid off the site is fully yours.',
-    note: 'Until then it stays on my hosting. If a payment fails, I’ll email you; if it isn’t fixed within 14 days, the site pauses until payments restart or the balance is paid. Your domain is always in your name.',
+    q: 'Can I pay monthly?',
+    a: 'Yes — 12 monthly payments, hosting and Care Plan included the whole time. It’s a payment plan, not a subscription you can cancel; you can pay it off early any time with no fee, and the site is fully yours once it’s paid. 24-month plans are available if you’d rather spread it further.',
+    note: 'Until it’s paid off, it stays on my hosting. If a payment fails, I’ll email you; if it isn’t fixed within 14 days, the site pauses until payments restart or the balance is paid. Your domain is always in your name.',
   },
   {
     q: "What if I don't love the first design?",

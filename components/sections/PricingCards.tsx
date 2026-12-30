@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import RevealWrapper from '@/components/ui/RevealWrapper';
 import AskWhatsApp from '@/components/order/AskWhatsApp';
 import { PAY_MONTHLY } from '@/lib/pricing';
+import { payHref, type PayId } from '@/lib/pay';
 
 export interface PricingCardData {
   id: string;
@@ -15,14 +16,13 @@ export interface PricingCardData {
   features: readonly string[];
   timeline: string;
   finePrint?: string;
-  /** 50% deposit charged by the Stripe link. */
+  /** 50% deposit charged by the pay links. */
   deposit: string;
-  /** Pay-monthly price (24 months, hosting + care plan included). */
+  /** Pay-monthly price (12 months, hosting + care plan included). */
   monthly?: string;
-  monthlyRegular?: string;
-  /** Stripe link that starts the monthly subscription. */
-  monthlyStripeUrl?: string;
-  stripeUrl: string;
+  /** Links that start the monthly subscription. */
+  monthlyPay?: PayId;
+  pay: PayId;
   accentColor: string;
   accentGlow: string;
   isPopular?: boolean;
@@ -206,11 +206,7 @@ function PricingCard({ card, isActive, isFlashing }: { card: PricingCardData; is
         {card.commitment}
         {card.monthly && (
           <div className="mt-1.5 text-[12px] md:text-[12.5px] text-[rgba(244,243,240,0.7)]">
-            or <span className="font-semibold text-[#22c3e6]">{card.monthly}/mo</span>
-            {card.monthlyRegular && (
-              <span className="ml-1 text-[#7a8494] line-through"><span className="sr-only">Regular price </span>{card.monthlyRegular}</span>
-            )}{' '}
-            for {PAY_MONTHLY.months} months, {PAY_MONTHLY.label}
+            {card.price} up front, or <span className="font-semibold text-[#22c3e6]">{card.monthly}/month</span> for {PAY_MONTHLY.months} months. Hosting and Care Plan included.
           </div>
         )}
       </div>
@@ -242,7 +238,8 @@ function PricingCard({ card, isActive, isFlashing }: { card: PricingCardData; is
 
       {/* CTA: pay the 50% deposit on Stripe; questions go to the contact form */}
       <a
-        href={card.stripeUrl}
+        href={payHref(card.pay)}
+        rel="nofollow"
         aria-label={`Book ${card.tier}: pay the ${card.deposit} deposit securely with Stripe`}
         className="block text-center py-[11px] rounded-[7px] font-semibold text-[13px] no-underline text-white bg-[#0891b2] hover:bg-[#0779a0] transition-colors duration-200"
       >
@@ -251,11 +248,12 @@ function PricingCard({ card, isActive, isFlashing }: { card: PricingCardData; is
       <div className="mt-2.5 flex items-center justify-between gap-2 text-[11px] text-[#7a8494]">
         <span>
           50% today, the rest at launch
-          {card.monthly && card.monthlyStripeUrl && (
+          {card.monthly && card.monthlyPay && (
             <>
               {' · '}
               <a
-                href={card.monthlyStripeUrl}
+                href={payHref(card.monthlyPay)}
+                rel="nofollow"
                 aria-label={`Pay monthly for ${card.tier}: ${card.monthly} a month for ${PAY_MONTHLY.months} months, with Stripe`}
                 className="font-medium text-[#22c3e6] hover:text-[#f4f3f0] no-underline transition-colors"
               >
@@ -265,7 +263,7 @@ function PricingCard({ card, isActive, isFlashing }: { card: PricingCardData; is
           )}
         </span>
         <AskWhatsApp
-          product={card.monthly ? `the ${card.tier} website (pay once or ${card.monthly}/mo)` : `the ${card.tier} website`}
+          product={card.monthly ? `the ${card.tier} website (pay once or ${card.monthly}/mo for ${PAY_MONTHLY.months} months)` : `the ${card.tier} website`}
           label="Ask first"
           className="text-[11.5px]"
         />
