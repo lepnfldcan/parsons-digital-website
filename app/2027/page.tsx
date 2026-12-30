@@ -24,7 +24,7 @@ export default function Launch2027() {
             Get seen, heard and booked in 20<span style={{ color: C.yr }}>27</span>.
           </h1>
           <p className="m-0 text-[17px] leading-[1.55] max-w-[54ch]">
-            I&apos;m Liam. I fix the small digital things that quietly cost small businesses customers — broken booking links, invisible Google profiles, reviews nobody asks for — and build starter websites when you need one. Founding-client rates until February 15.
+            I&apos;m Liam. I fix the small digital things that quietly cost small businesses customers — broken booking links, invisible Google profiles, missed reviews — and build starter websites when you need one. Founding-client rates until February 15.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a href="#quick-wins" className="launch-btn inline-flex min-h-[48px] items-center px-5 font-extrabold uppercase no-underline" style={{ background: C.tag, color: C.tagInk, border: `2px solid ${C.tag}` }}>

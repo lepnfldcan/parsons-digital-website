@@ -19,7 +19,7 @@ export default function Page() {
     <SingleOfferFlyer
       item={item}
       headline="A website for your med spa"
-      intro="I'm Liam. I fix the digital things that quietly cost med spas clients — broken booking links, consultation requests that go nowhere, treatments nobody can find — with a polished site that turns visits into bookings. Founding-client rates until February 15."
+      intro="I'm Liam. I fix the digital things that quietly cost med spas clients — broken booking links, invisible Google profiles, missed reviews — with a polished site that turns visits into bookings. Founding-client rates until February 15."
       check="No way to book a consultation online? Treatments buried on one long page? Start below."
     />
   );

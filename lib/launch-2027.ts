@@ -29,7 +29,7 @@ export type LaunchItem = {
   /** Section of /terms the card links to. */
   terms: string;
   /** Icon on the card. */
-  icon: 'wrench' | 'star' | 'shop' | 'tool' | 'spark' | 'heart';
+  icon: 'gear' | 'star' | 'shop' | 'wrench' | 'lotus' | 'heart';
   /** Checkout button text. */
   cta: string;
   pay?: PayId;
@@ -56,7 +56,7 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
       {
         id: 'quick-fix',
         kind: 'One-time',
-        icon: 'wrench',
+        icon: 'gear',
         name: 'Quick Fix',
         tagline: 'A broken booking link, button, phone or map link is quietly turning customers away. I fix one thing, usually within 2 business days — fixed, or you don’t pay. The $27 comes off any bigger job in the next 30 days.',
         price: '$27',
@@ -113,7 +113,7 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
       {
         id: 'trades-site',
         kind: 'One-time',
-        icon: 'tool',
+        icon: 'wrench',
         name: 'Trades site',
         tagline: 'A 5-page site built to get your phone ringing, with click-to-call on every page — for roofers, plumbers, HVAC and electricians.',
         includes: ['Pages for your services and the areas you serve', 'A quote request form', 'Set up so customers can find you on Google'],
@@ -129,7 +129,7 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
       {
         id: 'med-spa-site',
         kind: 'One-time',
-        icon: 'spark',
+        icon: 'lotus',
         name: 'Med spa site',
         tagline: 'A polished, premium site for med spas and aesthetic clinics, built to turn visits into bookings.',
         includes: ['Up to 8 pages, one for each treatment', 'Online booking connected', 'Before-and-after gallery'],

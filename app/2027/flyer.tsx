@@ -37,11 +37,11 @@ export const C = PALETTES[ACTIVE];
 
 
 const ICONS: Record<LaunchItem['icon'], string> = {
-  wrench: 'M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z',
+  gear: 'M10.19 5.24L10.42 2.53L13.58 2.53L13.81 5.24L15.50 5.94L17.57 4.18L19.82 6.43L18.06 8.50L18.76 10.19L21.47 10.42L21.47 13.58L18.76 13.81L18.06 15.50L19.82 17.57L17.57 19.82L15.50 18.06L13.81 18.76L13.58 21.47L10.42 21.47L10.19 18.76L8.50 18.06L6.43 19.82L4.18 17.57L5.94 15.50L5.24 13.81L2.53 13.58L2.53 10.42L5.24 10.19L5.94 8.50L4.18 6.43L6.43 4.18L8.50 5.94zM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',
   star: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z',
   shop: 'M4 9l1.5-5h13L20 9M4 9h16v11H4zM9 20v-6h6v6',
-  tool: 'M3 21l7-7M14 4l6 6-4 1-3 3-3-3 3-3zM6 15l3 3',
-  spark: 'M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3',
+  wrench: 'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z',
+  lotus: 'M12 20c-3-2.6-4.4-5.4-4.4-8.4S9 6 12 3.5c3 2.5 4.400 5.100 4.400 8.100S15 17.400 12 20zM7.700 9.600C6 8.700 4.400 8.400 2.800 8.500c.2 6 3.600 10.500 9.200 11.500 5.600-1 9-5.500 9.200-11.500-1.600-.1-3.200.2-4.900 1.100',
   heart: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z',
 };
 
@@ -67,7 +67,7 @@ export function Card({ item, hideTagline = false }: { item: LaunchItem; hideTagl
       )}
       <div className="h-[110px] grid place-items-center" style={{ background: hot ? C.hotTile : C.tile, color: hot ? C.hotTileInk : C.tileInk }}>
         <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d={ICONS[item.icon]} />
+          <path d={ICONS[item.icon]} fill={item.icon === 'star' ? 'currentColor' : 'none'} />
         </svg>
       </div>
       <div className="flex flex-col gap-2 flex-1 px-4 pt-3.5 pb-4">
