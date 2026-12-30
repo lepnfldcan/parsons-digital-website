@@ -145,7 +145,7 @@ export default function TileBack({ item, small, onBack }: { item: ShopItem; smal
           Order · {item.price}
         </OrderLink>
         <AskWhatsApp product={item.name} size={small ? 30 : 34} />
-        <span className={`ml-auto text-[11px] text-[#7a8494] whitespace-nowrap ${small ? 'hidden md:inline' : ''}`}>Done in ~48h</span>
+        <span className={`ml-auto text-[11px] text-[#7a8494] whitespace-nowrap ${small ? 'hidden md:inline' : ''}`}>Done in ~2 business days</span>
       </div>
       </div>
     </div>

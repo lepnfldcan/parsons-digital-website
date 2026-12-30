@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import { pageUrls } from '@/lib/seo';
+import Link from 'next/link';
 import { LAUNCH_GROUPS } from '@/lib/launch-2027';
 import { askLink } from '@/components/order/AskWhatsApp';
 import { C, BURST, display, Card, FlyerShell } from './flyer';
@@ -48,6 +49,11 @@ export default function Launch2027() {
             <span aria-hidden="true" className="flex-1 h-1" style={{ background: C.line }} />
           </h2>
           <p className="m-0 mb-4 text-[15px]" style={{ color: C.muted }}>{g.intro}</p>
+          {g.note && (
+            <p className="-mt-2 mb-4 text-[15px]">
+              <Link href="/#services" className="font-bold underline underline-offset-2" style={{ color: C.ink }}>{g.note}</Link>
+            </p>
+          )}
           <div className={`grid gap-3.5 grid-cols-1 ${g.items.length > 1 ? 'sm:grid-cols-2' : ''} ${{ 1: 'max-w-[440px]', 2: 'max-w-[768px]' }[g.items.length] ?? 'lg:grid-cols-3 max-w-[1152px]'}`}>
             {g.items.map((item) => <Card key={item.id} item={item} />)}
           </div>

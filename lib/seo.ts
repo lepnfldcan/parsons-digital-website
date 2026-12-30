@@ -5,7 +5,7 @@ export const SITE_URL = 'https://parsonsdigital.com';
 
 const SITE_TITLE = 'Parsons Digital | Web Design & Digital Services';
 const SITE_DESCRIPTION =
-  'I build websites for service businesses. Clean, mobile-ready, secure, and yours to keep.';
+  'I build websites for service businesses — clear prices, you own everything, and you work directly with me.';
 
 /**
  * A self-referencing canonical plus an og:url that matches it, for one route.

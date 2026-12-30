@@ -4,8 +4,8 @@ import RevealWrapper from '@/components/ui/RevealWrapper';
 
 const STATS = [
   { value: 'Same day', unit: '.', label: 'Replies on business days' },
-  { value: '100', unit: '%', label: 'Mobile-responsive builds' },
-  { value: 'Forever', unit: '.', label: 'You own every file, every line of code' },
+  { value: 'Every build', unit: '.', label: 'Mobile-responsive' },
+  { value: 'Yours', unit: '.', label: 'You own every file, every line of code' },
 ];
 
 export default function WhyMe() {

@@ -32,7 +32,7 @@ export default function Shop() {
             </h2>
           </div>
           <p className="text-[14px] md:text-base font-light text-[rgba(244,243,240,0.55)] md:text-[rgba(244,243,240,0.5)] max-w-[480px] leading-[1.65] md:leading-[1.7] md:self-end">
-            Done-for-you, no calls needed. Each one is a one-off payment through Stripe, with nothing more to pay, and most fixes are done in 48 hours.
+            Done-for-you, no calls needed. Each one is a one-off payment through Stripe, with nothing more to pay, and most fixes are done within 2 business days.
           </p>
         </div>
       </RevealWrapper>

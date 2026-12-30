@@ -90,7 +90,7 @@ export default function Hero() {
             href="/2027"
             className={`inline-flex items-center gap-2 mb-5 md:mb-6 px-3.5 py-2 min-h-[44px] md:min-h-0 rounded-full no-underline text-[13px] font-semibold text-[#f4f3f0] bg-[rgba(255,138,61,0.14)] border border-[rgba(255,138,61,0.5)] hover:bg-[rgba(255,138,61,0.24)] transition-colors ${reveal.eyebrow}`}
           >
-            See the <span className="font-extrabold text-[#ff8a3d]">2027 launch flyer</span>
+            See the <span className="font-extrabold text-[#ff8a3d]">2027 founding-client flyer</span>
             <ArrowRight />
           </a>
 
@@ -126,7 +126,7 @@ export default function Hero() {
           </div>
 
           <p className={`mt-5 md:mt-6 text-[11px] md:text-[12px] leading-[1.6] tracking-[0.06em] text-[rgba(244,243,240,0.55)] ${reveal.proof}`}>
-            Full sites in 2 to 6 weeks &nbsp;·&nbsp; Small fixes in 48 hours
+            Full sites in 2 to 6 weeks &nbsp;·&nbsp; Small fixes usually within 2 business days
           </p>
         </div>
 

@@ -102,14 +102,29 @@ export function Card({ item, hideTagline = false }: { item: LaunchItem; hideTagl
           ))}
         </div>
         {item.installment && (
-          <p className="m-0 text-[13.5px] font-semibold">
-            Or 3 monthly payments of {item.installment.amount}
-            {item.installment.stripeUrl && <>{' '}<a href={item.installment.stripeUrl} className="underline underline-offset-2 font-semibold">Pay monthly</a></>}
-          </p>
+          <>
+            <p className="m-0 text-[13.5px] font-semibold">
+              50% to start, 50% at launch. Or 3 monthly payments of {item.installment.amount} — hosting included while you pay.
+              {item.installment.stripeUrl && <>{' '}<a href={item.installment.stripeUrl} className="underline underline-offset-2">Pay monthly</a></>}
+            </p>
+            <p className="m-0 text-[13.5px]" style={{ color: C.muted }}>Care Plan optional — first month $27. Hosting included with the Care Plan; other options in the terms.</p>
+          </>
         )}
         <p className="m-0 text-[13.5px]">
           <Link href={`/terms#${item.terms}`} className="underline underline-offset-2" style={{ color: C.muted }}>Terms</Link>
         </p>
+        {item.extras && (
+          <p className="m-0 text-[12px]" style={{ color: C.muted }}>
+            Also available separately:{' '}
+            {item.extras.map((x, i) => (
+              <span key={x.name}>
+                {i > 0 && ', '}
+                <a href={x.stripeUrl || askLink(x.name)} className="font-bold underline underline-offset-2" style={{ color: C.ink }}>{x.name}</a> {x.price}
+              </span>
+            ))}
+            .
+          </p>
+        )}
         {item.finePrint && <p className="m-0 text-[12px]" style={{ color: C.muted }}>{item.finePrint}</p>}
         <a
           href={href}
@@ -117,7 +132,7 @@ export function Card({ item, hideTagline = false }: { item: LaunchItem; hideTagl
           style={{ background: C.btn, color: C.btnInk }}
           aria-label={item.stripeUrl ? `${item.cta}: ${item.name}, ${item.price}${item.period ?? ''}, pay securely with Stripe` : `Ask about ${item.name} on WhatsApp`}
         >
-          {item.stripeUrl ? item.cta : 'Ask on WhatsApp'}
+          {item.stripeUrl ? `${item.cta}${item.deposit ? ` · ${item.deposit} deposit` : ''}` : 'Ask on WhatsApp'}
         </a>
         {item.stripeUrl && (
           <a href={askLink(item.name)} className="block text-center text-[13.5px] font-semibold underline underline-offset-2" style={{ color: C.ink }}>
@@ -163,7 +178,7 @@ export function FlyerShell({ children }: { children: ReactNode }) {
       </section>
 
       <p className="m-0 px-[max(5vw,16px)] pt-5 pb-9 text-[14px]" style={{ color: C.muted, background: C.card, borderTop: `6px solid ${C.line}` }}>
-        Founding rates are for my first 5 clients. Prices in CAD for Canadian clients, USD for US clients — same price, your currency. Taxes extra where applicable.{' '}
+        Founding rates for my first 5 clients, or until February 15, 2027 — whichever comes first. Prices in CAD for Canadian clients, USD for US clients — same price, your currency. Taxes extra where applicable.{' '}
         <Link href="/terms" className="underline underline-offset-2" style={{ color: C.ink }}>Full terms</Link> at checkout. Questions first?{' '}
         <a href={askLink('the 2027 founding rates')} className="underline underline-offset-2" style={{ color: C.ink }}>Message me on WhatsApp</a>.
       </p>

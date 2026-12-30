@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import SectionEyebrow from '@/components/ui/SectionEyebrow';
 import RevealWrapper from '@/components/ui/RevealWrapper';
 import PricingCards, { type PricingCardData } from '@/components/sections/PricingCards';
@@ -14,7 +15,7 @@ const pricingCards: readonly PricingCardData[] = [
     monthlyRegular: WEBSITE_TIERS.quickLaunch.monthlyRegular,
     monthlyStripeUrl: WEBSITE_TIERS.quickLaunch.monthlyStripeUrl,
     stripeUrl: WEBSITE_TIERS.quickLaunch.stripeUrl,
-    commitment: 'One-time · 2 weeks · Yours forever',
+    commitment: 'One-time · 2 weeks · Yours to keep',
     description: "Market-ready in two weeks. A clean, responsive site built from scratch — optimised for Google and ready to convert from day one.",
     features: [
       '5 custom-designed pages — built from scratch, never from templates',
@@ -38,7 +39,7 @@ const pricingCards: readonly PricingCardData[] = [
     monthlyRegular: WEBSITE_TIERS.professional.monthlyRegular,
     monthlyStripeUrl: WEBSITE_TIERS.professional.monthlyStripeUrl,
     stripeUrl: WEBSITE_TIERS.professional.stripeUrl,
-    commitment: 'One-time · 3–4 weeks · Yours forever',
+    commitment: 'One-time · 3–4 weeks · Yours to keep',
     description: "Built to lead in local search. A custom mobile experience, real SEO, and the analytics to track every lead.",
     features: [
       'Everything in Quick Launch, plus:',
@@ -62,7 +63,7 @@ const pricingCards: readonly PricingCardData[] = [
     monthlyRegular: WEBSITE_TIERS.premium.monthlyRegular,
     monthlyStripeUrl: WEBSITE_TIERS.premium.monthlyStripeUrl,
     stripeUrl: WEBSITE_TIERS.premium.stripeUrl,
-    commitment: 'One-time · 5–6 weeks · Yours forever',
+    commitment: 'One-time · 5–6 weeks · Yours to keep',
     description: "Market-defining. For practices competing at the top — custom motion throughout, full structure, ADA compliant, 30 days of support.",
     features: [
       'Everything in Professional, plus:',
@@ -93,7 +94,10 @@ export default function Services() {
           </p>
         </RevealWrapper>
         <p className="mt-4 md:mt-0 text-[14px] md:text-base font-light text-[rgba(244,243,240,0.5)] max-w-[480px] leading-[1.7] md:self-end">
-          All sites are mobile-responsive, fully secured, and yours to keep. Pay once (a 50% deposit books your spot, the rest at launch) or spread it out monthly with hosting and care included.
+          All sites are mobile-responsive, fully secured, and yours to keep. Pay once (a 50% deposit books your spot, the rest at launch) or spread it out over 12 or 24 months with hosting and the Care Plan included.
+          <span className="block mt-3">
+            These are my custom builds. On a tighter budget? <Link href="/2027" className="text-[#22c3e6] underline underline-offset-2">My 2027 flyer has starter websites.</Link>
+          </span>
         </p>
       </div>
 
@@ -107,7 +111,7 @@ export default function Services() {
       {/* Founding-client rate note */}
       <div className="flex items-center gap-2 md:gap-2.5 mx-6 mt-4 md:mx-0 md:mt-0 md:mb-6 text-[12px] font-medium text-[#0891b2]">
         <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#0891b2]" aria-hidden="true" />
-        Founding-client rates for my next 3 clients.
+        Founding-client rates for my next 3 custom website clients.
       </div>
 
       {/* Cards: swipe carousel on phones, three-column grid from md */}

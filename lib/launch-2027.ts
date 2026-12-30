@@ -19,6 +19,8 @@ export type LaunchItem = {
   priceNotes: string[];
   /** Websites: pay in 3 monthly payments instead. */
   installment?: { amount: string; stripeUrl?: string };
+  /** 50% deposit, shown on the checkout button. */
+  deposit?: string;
   kind: 'One-time' | 'Monthly';
   /** Corner badge, e.g. "Recommended". */
   badge?: string;
@@ -33,13 +35,15 @@ export type LaunchItem = {
   includes?: string[];
   /** Small print under the price lines. */
   finePrint?: string;
+  /** Separate services named in the small print, each with its own link (WhatsApp until stripeUrl exists). */
+  extras?: { name: string; price: string; stripeUrl?: string }[];
   /** Highlight this card. */
   featured?: boolean;
   /** Link to an example build (sites only). */
   exampleUrl?: string;
 };
 
-export type LaunchGroup = { id: string; title: string; intro: string; items: LaunchItem[]; askLine?: { text: string; link: string; after: string; product: string } };
+export type LaunchGroup = { id: string; title: string; intro: string; note?: string; items: LaunchItem[]; askLine?: { text: string; link: string; after: string; product: string } };
 
 export const LAUNCH_GROUPS: LaunchGroup[] = [
   {
@@ -70,7 +74,12 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
         tagline: 'Everything a customer needs to find you, trust you and book: online booking wired into your site and Google profile, your Google Business Profile optimized, and a Five-Star review system (countertop QR stand at cost, review requests done properly — every customer asked, no gating, no incentives).',
         price: '$249',
         priceNotes: ['Founding rate, regular $349'],
-        finePrint: 'Also available separately — booking setup $129, Google profile optimization $149, Five-Star Starter $99 + stand at cost (setup free with the Care Plan).',
+        extras: [
+          { name: 'Booking setup', price: '$129' },
+          { name: 'Google profile optimization', price: '$149' },
+          { name: 'Five-Star Starter', price: '$99 + stand at cost' },
+        ],
+        finePrint: 'Five-Star setup free when you join the Care Plan (stand at cost). Bundle price already includes the saving.',
         terms: 'one-time',
         cta: 'Buy now',
         stripeUrl: '',
@@ -81,6 +90,7 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
     id: 'websites',
     title: 'New websites',
     intro: 'A fresh, fast site with one round of changes. Your domain stays in your name, and the site is yours once paid in full. Keep it looked after with the Care Plan — first month $27.',
+    note: 'Need something fully custom? Custom builds start at $1,200 on my main site.',
     items: [
       {
         id: 'small-shop-site',
@@ -92,10 +102,11 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
         price: '$349',
         priceNotes: ['Founding rate, regular $499'],
         installment: { amount: '$129' },
+        deposit: '$174.50',
         terms: 'one-time',
         cta: 'Start my site',
         stripeUrl: '',
-        exampleUrl: '/previews/rosewood-day-spa/',
+        exampleUrl: '/previews/example-day-spa/',
       },
       {
         id: 'trades-site',
@@ -107,6 +118,7 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
         price: '$499',
         priceNotes: ['Founding rate, regular $699'],
         installment: { amount: '$183' },
+        deposit: '$249.50',
         terms: 'one-time',
         cta: 'Start my site',
         stripeUrl: '',
@@ -122,10 +134,11 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
         price: '$749',
         priceNotes: ['Founding rate, regular $899'],
         installment: { amount: '$275' },
+        deposit: '$374.50',
         terms: 'one-time',
         cta: 'Start my site',
         stripeUrl: '',
-        exampleUrl: '/previews/nulook-medspa/',
+        exampleUrl: '/previews/example-medspa/',
       },
     ],
   },
@@ -141,11 +154,12 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
         name: 'Care Plan',
         tagline: 'Your website and Google profile, looked after every month.',
         includes: [
-          'Managed hosting and security — your domain stays in your name',
+          'Managed hosting, security updates and backups — your domain stays in your name',
           'Small edits each month (up to 30 minutes)',
           'Google Business Profile kept current',
-          'Replies to your Google reviews',
+          'Review replies done for you',
           'Help getting new reviews (review link and QR code)',
+          'A one-line monthly report',
         ],
         price: '$27',
         period: ' first month',
