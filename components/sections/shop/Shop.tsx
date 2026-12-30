@@ -4,14 +4,11 @@ import ShopTile from '@/components/sections/shop/ShopTile';
 import FlipTile from '@/components/sections/shop/FlipTile';
 import { PowerUpRow } from '@/components/sections/shop/PowerUps';
 import { SHOP_ITEMS as ALL_SHOP_ITEMS, WIDE_SHOP_ITEM_IDS, ONE_TIME_POWER_UPS as ALL_ONE_TIME, MONTHLY_POWER_UPS as ALL_MONTHLY } from '@/lib/shop';
-import { IN_LAUNCH_MENU, HIDDEN_OFFERS } from '@/lib/offers';
-import CarePlan from '@/components/sections/shop/CarePlan';
+import { onMainSite } from '@/lib/offers';
 
-// Offers in the launch menu above are left out here, so each one appears once.
-const notInLaunch = <T extends { id: string }>(xs: T[]) => xs.filter((x) => !IN_LAUNCH_MENU.includes(x.id) && !HIDDEN_OFFERS.includes(x.id));
-const SHOP_ITEMS = notInLaunch(ALL_SHOP_ITEMS);
-const ONE_TIME_POWER_UPS = notInLaunch(ALL_ONE_TIME);
-const MONTHLY_POWER_UPS = notInLaunch(ALL_MONTHLY);
+const SHOP_ITEMS = onMainSite(ALL_SHOP_ITEMS);
+const ONE_TIME_POWER_UPS = onMainSite(ALL_ONE_TIME);
+const MONTHLY_POWER_UPS = onMainSite(ALL_MONTHLY);
 
 const TILE_DELAYS = [100, 200, 300, 400] as const;
 
@@ -29,7 +26,7 @@ export default function Shop() {
       <RevealWrapper>
         <div className="mb-6 md:mb-12 md:grid md:grid-cols-2 md:gap-10 md:items-end">
           <div>
-            <SectionEyebrow num="04">Shop</SectionEyebrow>
+            <SectionEyebrow num="03">Shop</SectionEyebrow>
             <h2 className="text-[clamp(32px,4vw,52px)] font-extrabold leading-[1.1] tracking-[-0.02em] text-[#f4f3f0] mb-3 md:mb-0">
               Small digital fixes.<br />Big difference.
             </h2>
@@ -86,8 +83,6 @@ export default function Shop() {
           </div>
         </RevealWrapper>
       </div>
-
-      {!IN_LAUNCH_MENU.includes('care-plan') && <CarePlan />}
 
       <div>
         <p className="mt-7 md:mt-6 text-[13px] leading-[1.6] text-center md:text-left text-[rgba(244,243,240,0.45)]">

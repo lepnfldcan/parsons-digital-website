@@ -7,7 +7,7 @@ const STEP_DELAYS = [0, 100, 200, 300] as const;
 export default function HowItWorks() {
   return (
     <section id="process" className="max-w-[1200px] mx-auto py-20 px-6 md:py-[120px] md:px-[60px]">
-      <SectionEyebrow num="06">Process</SectionEyebrow>
+      <SectionEyebrow num="05">Process</SectionEyebrow>
       <RevealWrapper>
         <h2 className="text-[clamp(32px,4vw,52px)] font-extrabold leading-[1.1] tracking-[-0.02em] text-[#f4f3f0] mb-10 md:mb-[60px]">
           How it works

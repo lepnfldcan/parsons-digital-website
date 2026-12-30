@@ -4,30 +4,19 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { WEBSITE_TIERS } from '@/lib/pricing';
 import { SHOP_ITEMS, ONE_TIME_POWER_UPS, MONTHLY_POWER_UPS } from '@/lib/shop';
-import { LAUNCH_GROUPS } from '@/lib/launch-2027';
-import { SHOW_LEGACY_OFFERS, LAUNCH_MENU_OVERLAP, HIDDEN_OFFERS } from '@/lib/offers';
+import { onMainSite } from '@/lib/offers';
 
 type FormState = 'idle' | 'loading' | 'error';
 
 // Built from the same data the page shows, so the prices here can't drift out of date.
 const opt = (label: string, price: string) => ({ value: `${label} (${price})`, label: `${label} — ${price}` });
-const OTHER = { label: 'Something else', options: [{ value: 'Not sure yet', label: 'Not sure yet — help me choose' }, { value: 'Other', label: 'Something else' }] };
-const LAUNCH_SERVICE_GROUPS = [
-  ...LAUNCH_GROUPS.map((g) => ({ label: g.title, options: g.items.map((i) => opt(i.name, `${i.price}${i.period ?? ''}`)) })),
-  OTHER,
-];
-// Full range showing: launch specials first, then custom websites and the rest (offers in the launch menu listed once).
-// The dropdown lists each offer once, even while the page shows overlapping offers in both places.
-const notInLaunch = <T extends { id: string }>(xs: T[]) => xs.filter((x) => !LAUNCH_MENU_OVERLAP.includes(x.id) && !HIDDEN_OFFERS.includes(x.id));
-const MIXED_SERVICE_GROUPS = [
-  ...LAUNCH_SERVICE_GROUPS.slice(0, -1).map((g) => ({ ...g, label: `Launch specials: ${g.label.toLowerCase()}` })),
+const SERVICE_GROUPS = [
   { label: 'Custom websites', options: Object.values(WEBSITE_TIERS).map((t) => opt(t.name, t.price)) },
-  { label: 'Small digital fixes', options: notInLaunch(SHOP_ITEMS).map((i) => opt(i.name, i.price)) },
-  { label: 'Power-ups', options: notInLaunch(ONE_TIME_POWER_UPS).map((p) => opt(p.label, p.price)) },
-  { label: 'Monthly', options: notInLaunch(MONTHLY_POWER_UPS).map((p) => opt(p.label, p.price)) },
-  OTHER,
+  { label: 'Small digital fixes', options: onMainSite(SHOP_ITEMS).map((i) => opt(i.name, i.price)) },
+  { label: 'Power-ups', options: onMainSite(ONE_TIME_POWER_UPS).map((p) => opt(p.label, p.price)) },
+  { label: 'Monthly', options: onMainSite(MONTHLY_POWER_UPS).map((p) => opt(p.label, p.price)) },
+  { label: 'Something else', options: [{ value: 'Not sure yet', label: 'Not sure yet — help me choose' }, { value: 'Other', label: 'Something else' }] },
 ];
-const SERVICE_GROUPS = SHOW_LEGACY_OFFERS ? MIXED_SERVICE_GROUPS : LAUNCH_SERVICE_GROUPS;
 
 export default function ContactForm() {
   const router = useRouter();

@@ -88,9 +88,9 @@ export default function Hero() {
 
           <a
             href="/2027"
-            className={`inline-flex items-center gap-2 mb-5 md:mb-6 px-3.5 py-2 rounded-full no-underline text-[13px] font-semibold text-[#f4f3f0] bg-[rgba(255,138,61,0.14)] border border-[rgba(255,138,61,0.5)] hover:bg-[rgba(255,138,61,0.24)] transition-colors ${reveal.eyebrow}`}
+            className={`inline-flex items-center gap-2 mb-5 md:mb-6 px-3.5 py-2 min-h-[44px] md:min-h-0 rounded-full no-underline text-[13px] font-semibold text-[#f4f3f0] bg-[rgba(255,138,61,0.14)] border border-[rgba(255,138,61,0.5)] hover:bg-[rgba(255,138,61,0.24)] transition-colors ${reveal.eyebrow}`}
           >
-            <span className="font-extrabold text-[#ff8a3d]">2027 launch prices</span> Quick fixes $27, sites from $199
+            See the <span className="font-extrabold text-[#ff8a3d]">2027 launch flyer</span>
             <ArrowRight />
           </a>
 
@@ -110,7 +110,7 @@ export default function Hero() {
 
           <div className={`flex flex-col items-start gap-4 md:flex-row md:items-center md:gap-5 ${reveal.buttons}`}>
             <a
-              href="#launch"
+              href="#services"
               className="inline-flex items-center justify-center gap-2 no-underline tracking-[0.01em] text-[14px] font-semibold text-[#0891b2] px-8 py-[13px] rounded-lg border border-[rgba(8,145,178,0.25)] shadow-[0_0_12px_rgba(8,145,178,0.1)] [-webkit-tap-highlight-color:transparent] md:p-0 md:border-0 md:rounded-none md:shadow-none md:tracking-normal md:font-medium md:text-[rgba(244,243,240,0.6)] md:transition-colors md:duration-200 md:hover:text-[#f4f3f0]"
             >
               See pricing
@@ -126,7 +126,7 @@ export default function Hero() {
           </div>
 
           <p className={`mt-5 md:mt-6 text-[11px] md:text-[12px] leading-[1.6] tracking-[0.06em] text-[rgba(244,243,240,0.55)] ${reveal.proof}`}>
-            Small fixes in 48 hours &nbsp;·&nbsp; Website delivery date agreed before I start
+            Full sites in 2 to 6 weeks &nbsp;·&nbsp; Small fixes in 48 hours
           </p>
         </div>
 

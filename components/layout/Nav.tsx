@@ -101,7 +101,7 @@ export default function Nav() {
         href="/2027"
         className="text-[13px] font-semibold text-[#ff8a3d] no-underline transition-colors duration-200 hover:text-[#f4f3f0]"
       >
-        2027 prices
+        2027 flyer
       </a>
       <a
         href="/#faq"

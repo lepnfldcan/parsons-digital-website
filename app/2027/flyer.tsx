@@ -2,7 +2,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import Link from 'next/link';
 import { Anton, Archivo } from 'next/font/google';
-import { LAUNCH, type LaunchItem } from '@/lib/launch-2027';
+import { type LaunchItem } from '@/lib/launch-2027';
 import { askLink } from '@/components/order/AskWhatsApp';
 
 const anton = Anton({ variable: '--font-anton', subsets: ['latin'], weight: '400', fallback: ['Impact', 'sans-serif'] });
@@ -37,13 +37,11 @@ export const C = PALETTES[ACTIVE];
 
 const ICONS: Record<LaunchItem['icon'], string> = {
   wrench: 'M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z',
-  cal: 'M5 6h14v13H5zM5 10h14M9 3v4M15 3v4',
   star: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z',
   shop: 'M4 9l1.5-5h13L20 9M4 9h16v11H4zM9 20v-6h6v6',
   tool: 'M3 21l7-7M14 4l6 6-4 1-3 3-3-3 3-3zM6 15l3 3',
   spark: 'M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3',
   heart: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z',
-  phone: 'M6 3h4l1.5 5-2.5 1.5a11 11 0 0 0 5.5 5.5L16 12.5l5 1.5v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z',
 };
 
 export const BURST =
@@ -53,16 +51,16 @@ export const display: CSSProperties = { fontFamily: 'var(--font-anton), Impact, 
 
 export function Card({ item, hideTagline = false }: { item: LaunchItem; hideTagline?: boolean }) {
   const hot = !!item.featured;
-  const monthly = item.period === '/mo';
+  const monthly = item.kind === 'Monthly';
   const href = item.stripeUrl || askLink(item.name);
   return (
     <article className="relative flex flex-col" style={{ background: C.card, border: `2px solid ${C.line}` }}>
-      {item.save && (
+      {item.badge && (
         <span
           className="absolute top-2.5 -left-1.5 px-2.5 py-1 text-[14px] font-extrabold"
-          style={{ background: hot ? C.hotSave : C.save, color: hot ? C.hotSaveInk : C.saveInk }}
+          style={{ background: hot ? C.hotSave : C.tag, color: hot ? C.hotSaveInk : C.tagInk }}
         >
-          {item.save}
+          {item.badge}
         </span>
       )}
       <div className="h-[110px] grid place-items-center" style={{ background: hot ? C.hotTile : C.tile, color: hot ? C.hotTileInk : C.tileInk }}>
@@ -75,7 +73,7 @@ export function Card({ item, hideTagline = false }: { item: LaunchItem; hideTagl
           className="self-start text-[11px] font-extrabold uppercase tracking-[0.08em] px-2 py-0.5"
           style={monthly ? { background: C.ink, color: C.bg } : { border: `1.5px solid ${C.line}`, color: C.muted }}
         >
-          {monthly ? 'Monthly' : 'One-time'}
+          {item.kind}
         </span>
         <h3 className="m-0 text-[20px] leading-[1.15] font-extrabold">{item.name}</h3>
         {!hideTagline && <p className="m-0 text-[15px]" style={{ color: C.muted }}>{item.tagline}</p>}
@@ -99,35 +97,31 @@ export function Card({ item, hideTagline = false }: { item: LaunchItem; hideTagl
             {item.price}
             {item.period && <small className="text-[20px]">{item.period}</small>}
           </span>
-          {item.regularPrice && (
-            <p className="mt-2 m-0 text-[15px]" style={{ color: C.muted }}>
-              Reg. <s className="font-bold"><span className="sr-only">Regular price </span>{item.regularPrice}</s>
-            </p>
-          )}
+          {item.priceNotes.map((n, i) => (
+            <p key={n} className={`${i ? 'mt-0.5' : 'mt-2'} mb-0 text-[14.5px] ${i ? '' : 'font-bold'}`}>{n}</p>
+          ))}
         </div>
-        {item.note && <p className="m-0 text-[13.5px]">{item.note}</p>}
         {item.installment && (
           <p className="m-0 text-[13.5px] font-semibold">
             Or 3 monthly payments of {item.installment.amount}
             {item.installment.stripeUrl && <>{' '}<a href={item.installment.stripeUrl} className="underline underline-offset-2 font-semibold">Pay monthly</a></>}
           </p>
         )}
-        <p className="m-0 text-[13.5px] font-bold">
-          {item.billing}{' '}
-          <Link href={`/terms#${item.terms}`} className="font-normal underline underline-offset-2" style={{ color: C.muted }}>Terms</Link>
+        <p className="m-0 text-[13.5px]">
+          <Link href={`/terms#${item.terms}`} className="underline underline-offset-2" style={{ color: C.muted }}>Terms</Link>
         </p>
         {item.finePrint && <p className="m-0 text-[12px]" style={{ color: C.muted }}>{item.finePrint}</p>}
         <a
           href={href}
           className="launch-btn block text-center no-underline font-extrabold uppercase py-3 min-h-[44px]"
           style={{ background: C.btn, color: C.btnInk }}
-          aria-label={item.stripeUrl ? `Buy ${item.name} for ${item.price}${item.period ?? ''}, pay securely with Stripe` : `Ask about ${item.name} on WhatsApp`}
+          aria-label={item.stripeUrl ? `${item.cta}: ${item.name}, ${item.price}${item.period ?? ''}, pay securely with Stripe` : `Ask about ${item.name} on WhatsApp`}
         >
-          {item.stripeUrl ? 'Buy now' : 'Ask on WhatsApp'}
+          {item.stripeUrl ? item.cta : 'Ask on WhatsApp'}
         </a>
         {item.stripeUrl && (
           <a href={askLink(item.name)} className="block text-center text-[13.5px] font-semibold underline underline-offset-2" style={{ color: C.ink }}>
-            Ask a question first on WhatsApp
+            Ask on WhatsApp
           </a>
         )}
       </div>
@@ -147,7 +141,7 @@ export function FlyerShell({ children }: { children: ReactNode }) {
 
       <div className="flex flex-wrap justify-between gap-2 px-[max(5vw,16px)] py-3.5 font-bold" style={{ background: C.band, color: C.bandInk }}>
         <span>Parsons Digital</span>
-        <span>Launch prices January to June 2027</span>
+        <span>2027 founding-client launch</span>
       </div>
 
       {children}
@@ -156,9 +150,9 @@ export function FlyerShell({ children }: { children: ReactNode }) {
         <h2 className="m-0 mb-4 text-[clamp(30px,4vw,44px)] leading-none uppercase" style={display}>How buying works</h2>
         <ol className="grid gap-3.5 max-w-[1240px] md:grid-cols-3 list-none p-0 m-0">
           {[
-            ['Pick and pay', 'Press Buy now. Stripe shows the price and terms—just check the box to agree before you pay.'],
-            ['Get your receipt', 'Stripe emails your receipt, and I email you a welcome note with what happens next.'],
-            ['I get to work', 'I message you the same business day for any logins I need. Want new text or photos? Send them within a week, or I launch with what you have and add them later.'],
+            ['Pick and pay', 'Choose a service and check out securely with Stripe. You’ll see the full price and terms before you pay.'],
+            ['Get your receipt', 'Stripe emails your receipt, and I email you the same business day with what happens next.'],
+            ['I get to work', 'I’ll ask for secure access to anything I need — no passwords by email. Sending new text or photos? Get them to me within a week, or I’ll launch with what you have.'],
           ].map(([t, d]) => (
             <li key={t} className="p-4" style={{ background: C.card, border: `2px solid ${C.line}` }}>
               <b className="block text-[18px] mb-1">{t}</b>
@@ -169,8 +163,9 @@ export function FlyerShell({ children }: { children: ReactNode }) {
       </section>
 
       <p className="m-0 px-[max(5vw,16px)] pt-5 pb-9 text-[14px]" style={{ color: C.muted, background: C.card, borderTop: `6px solid ${C.line}` }}>
-        Launch prices are for orders placed January 1 to {LAUNCH.ends}. Every checkout links the{' '}
-        <Link href="/terms" className="underline underline-offset-2" style={{ color: C.ink }}>terms</Link> for that service. Questions first? Every card has a WhatsApp link.
+        Founding rates are for my first 5 clients. Prices in CAD for Canadian clients, USD for US clients — same price, your currency. Taxes extra where applicable.{' '}
+        <Link href="/terms" className="underline underline-offset-2" style={{ color: C.ink }}>Full terms</Link> at checkout. Questions first?{' '}
+        <a href={askLink('the 2027 founding rates')} className="underline underline-offset-2" style={{ color: C.ink }}>Message me on WhatsApp</a>.
       </p>
     </main>
   );
@@ -188,7 +183,7 @@ export function SingleOfferFlyer({ item, headline, intro }: { item: LaunchItem; 
         style={{ background: C.hero, color: C.heroInk, borderBottom: `6px solid ${C.tag}` }}
       >
         <div>
-          <p className="m-0 font-extrabold uppercase tracking-[0.08em] text-[15px]" style={{ color: C.tag }}>{LAUNCH.year} launch price</p>
+          <p className="m-0 font-extrabold uppercase tracking-[0.08em] text-[15px]" style={{ color: C.tag }}>Founding-client rate</p>
           <h1 className="mt-2 mb-3 text-[clamp(40px,7vw,84px)] leading-[0.95] uppercase" style={display}>{headline}</h1>
           <p className="m-0 text-[17px] max-w-[46ch]">{intro}</p>
         </div>
@@ -199,7 +194,7 @@ export function SingleOfferFlyer({ item, headline, intro }: { item: LaunchItem; 
           <div>
             <small className="font-extrabold text-[16px] uppercase">{item.name}</small>
             <b className="block text-[clamp(64px,12vw,110px)] leading-[0.9]" style={display}>{item.price}</b>
-            <small className="font-extrabold text-[16px] uppercase">Until {LAUNCH.ends.replace(/, \d{4}$/, '')}</small>
+            <small className="font-extrabold text-[16px] uppercase">Founding rate</small>
           </div>
         </div>
       </header>
