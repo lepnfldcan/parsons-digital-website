@@ -3,7 +3,7 @@ import { pageUrls } from '@/lib/seo';
 import Link from 'next/link';
 import { LAUNCH_GROUPS } from '@/lib/launch-2027';
 import { askLink } from '@/components/order/AskWhatsApp';
-import { C, BURST, display, Card, FlyerShell } from './flyer';
+import { C, BURST, display, Card, FlyerShell, ProblemCheck } from './flyer';
 
 export const metadata: Metadata = {
   title: '2027 Founding-Client Launch — Parsons Digital',
@@ -20,15 +20,20 @@ export default function Launch2027() {
         style={{ background: C.hero, color: C.heroInk, borderBottom: `6px solid ${C.tag}` }}
       >
         <div>
-          <p className="m-0 text-[clamp(110px,22vw,260px)] leading-[0.85]" style={display}>
-            20<span style={{ color: C.yr }}>27</span>
-          </p>
-          <h1 className="mt-3.5 mb-2.5 text-[clamp(32px,5vw,52px)] leading-[1.05] uppercase" style={display}>
-            Get seen, heard and booked.
+          <h1 className="m-0 mb-4 text-[clamp(48px,8.4vw,108px)] leading-[0.95] uppercase" style={display}>
+            Get seen, heard and booked in 20<span style={{ color: C.yr }}>27</span>.
           </h1>
-          <p className="m-0 text-[17px] max-w-[46ch]">
-            I&apos;m Liam, and I&apos;m launching Parsons Digital with founding-client rates on quick wins, starter websites and monthly care. First 5 clients only — after that, regular rates apply.
+          <p className="m-0 text-[17px] leading-[1.55] max-w-[54ch]">
+            I&apos;m Liam. I fix the small digital things that quietly cost small businesses customers — broken booking links, invisible Google profiles, reviews nobody asks for — and build starter websites when you need one. Founding-client rates until February 15.
           </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href="#quick-wins" className="launch-btn inline-flex min-h-[48px] items-center px-5 font-extrabold uppercase no-underline" style={{ background: C.tag, color: C.tagInk, border: `2px solid ${C.tag}` }}>
+              Fix one thing for $27
+            </a>
+            <a href="#websites" className="launch-btn-line inline-flex min-h-[48px] items-center px-5 font-extrabold uppercase no-underline" style={{ color: C.ink, border: `2px solid ${C.line}` }}>
+              See founding rates
+            </a>
+          </div>
         </div>
         <div
           className="justify-self-center w-[min(300px,80vw)] aspect-square grid place-items-center text-center -rotate-[8deg]"
@@ -42,8 +47,12 @@ export default function Launch2027() {
         </div>
       </header>
 
+      <ProblemCheck>
+        Something broken on your site? No way to book you online? Reviews stuck where they were last year? Start below — most fixes done within 2 business days.
+      </ProblemCheck>
+
       {LAUNCH_GROUPS.map((g) => (
-        <section key={g.id} id={g.id} className="px-[max(5vw,16px)] py-7">
+        <section key={g.id} id={g.id} className="scroll-mt-[80px] md:scroll-mt-[100px] px-[max(5vw,16px)] py-7">
           <h2 className="m-0 mb-1.5 flex items-center gap-3 text-[clamp(30px,4vw,44px)] leading-none uppercase" style={display}>
             {g.title}
             <span aria-hidden="true" className="flex-1 h-1" style={{ background: C.line }} />

@@ -166,6 +166,11 @@ export function Card({ item, hideTagline = false }: { item: LaunchItem; hideTagl
 }
 
 
+/** Questions the visitor can say yes to, right above the offers. */
+export function ProblemCheck({ children }: { children: ReactNode }) {
+  return <p className="m-0 px-[max(5vw,16px)] pt-7 pb-1 text-[16px] font-bold leading-[1.5] max-w-[88ch] box-content">{children}</p>;
+}
+
 /** Page frame for every flyer: fonts, colours, the red band on top, then How buying works and the fine print. */
 export function FlyerShell({ children }: { children: ReactNode }) {
   return (
@@ -173,7 +178,7 @@ export function FlyerShell({ children }: { children: ReactNode }) {
       className={`${anton.variable} ${archivo.variable} flex-1 pt-[72px] md:pt-[96px]`}
       style={{ background: `linear-gradient(#1e2530, #1e2530) top / 100% 96px no-repeat, ${C.bg}`, color: C.ink, fontFamily: 'var(--font-archivo), system-ui, sans-serif' }}
     >
-      <style>{`.launch-btn:hover,.launch-btn:focus-visible{background:${C.btnHover}!important;outline:3px solid ${C.line};outline-offset:2px}`}</style>
+      <style>{`.launch-btn:hover,.launch-btn:focus-visible{background:${C.btnHover}!important;outline:3px solid ${C.line};outline-offset:2px}.launch-btn-line:hover,.launch-btn-line:focus-visible{background:${C.ink}!important;color:${C.bg}!important}`}</style>
 
       <div className="flex flex-wrap justify-between gap-2 px-[max(5vw,16px)] py-3.5 font-bold" style={{ background: C.band, color: C.bandInk }}>
         <span>Parsons Digital</span>
@@ -211,7 +216,7 @@ export function FlyerShell({ children }: { children: ReactNode }) {
  * One-offer flyer (for outreach emails): a headline, the price in the burst, that one card,
  * and a "See all services" button to the full /2027 flyer.
  */
-export function SingleOfferFlyer({ item, headline, intro }: { item: LaunchItem; headline: string; intro: string }) {
+export function SingleOfferFlyer({ item, headline, intro, check }: { item: LaunchItem; headline: string; intro: string; check: string }) {
   return (
     <FlyerShell>
       <header
@@ -221,7 +226,7 @@ export function SingleOfferFlyer({ item, headline, intro }: { item: LaunchItem; 
         <div>
           <p className="m-0 font-extrabold uppercase tracking-[0.08em] text-[15px]" style={{ color: C.tag }}>Founding-client rate</p>
           <h1 className="mt-2 mb-3 text-[clamp(40px,7vw,84px)] leading-[0.95] uppercase" style={display}>{headline}</h1>
-          <p className="m-0 text-[17px] max-w-[46ch]">{intro}</p>
+          <p className="m-0 text-[17px] leading-[1.55] max-w-[54ch]">{intro}</p>
         </div>
         <div
           className="justify-self-center w-[min(300px,80vw)] aspect-square grid place-items-center text-center -rotate-[8deg]"
@@ -234,6 +239,8 @@ export function SingleOfferFlyer({ item, headline, intro }: { item: LaunchItem; 
           </div>
         </div>
       </header>
+
+      <ProblemCheck>{check}</ProblemCheck>
 
       <section className="px-[max(5vw,16px)] py-7">
         <div className="max-w-[420px] mx-auto">

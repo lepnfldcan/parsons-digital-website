@@ -19,7 +19,8 @@ export default function Page() {
     <SingleOfferFlyer
       item={item}
       headline="A website that gets your phone ringing"
-      intro="Built for roofers, plumbers, HVAC and electricians, with click-to-call on every page. Founding rate for my first 5 clients."
+      intro="I'm Liam. I fix the digital things that quietly cost trades businesses jobs — missed calls, quote requests that go nowhere, invisible Google profiles — with a site built for roofers, plumbers, HVAC and electricians. Founding-client rates until February 15."
+      check="Phone number hard to tap? No way to ask for a quote online? Start below."
     />
   );
 }
