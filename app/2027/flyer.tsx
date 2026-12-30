@@ -180,9 +180,12 @@ export function FlyerShell({ children }: { children: ReactNode }) {
     >
       <style>{`.launch-btn:hover,.launch-btn:focus-visible{background:${C.btnHover}!important;outline:3px solid ${C.line};outline-offset:2px}.launch-btn-line:hover,.launch-btn-line:focus-visible{background:${C.ink}!important;color:${C.bg}!important}`}</style>
 
-      <div className="flex flex-wrap justify-between gap-2 px-[max(5vw,16px)] py-3.5 font-bold" style={{ background: C.band, color: C.bandInk }}>
-        <span>Parsons Digital</span>
-        <span>2027 founding-client launch</span>
+      <div className="flex items-center justify-between gap-3 px-[max(5vw,16px)] py-3" style={{ background: C.band, color: C.bandInk }}>
+        {/* Same wordmark as the site header, in the band's own colour. */}
+        <span className="whitespace-nowrap text-[15px] md:text-[17px] leading-none font-extrabold tracking-[-0.02em]" style={{ fontFamily: 'var(--font-jakarta), system-ui, sans-serif' }}>
+          Parsons<span className="mx-0.5 opacity-60" aria-hidden="true">/</span><span className="font-light tracking-[-0.01em]"><span className="sr-only"> </span>Digital</span>
+        </span>
+        <span className="text-right text-[12px] md:text-[14px] leading-tight font-bold">2027 founding-client launch</span>
       </div>
 
       {children}
