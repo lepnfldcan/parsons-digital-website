@@ -1,11 +1,10 @@
 import HeroDevices from '@/components/ui/HeroDevices';
 import HeroLaptop from '@/components/ui/HeroLaptop';
 
-// One hero for every screen size. Below md it keeps the phone look (PD mark, stacked glow buttons,
+// One hero for every screen size. Below md it keeps the phone look (cartoon laptop, stacked glow buttons,
 // circuit gleam, staggered reveal); from md up it's the desktop layout, with the devices visual from xl.
 const reveal = {
   mark: 'max-md:[animation:markReveal_0.8s_cubic-bezier(0.22,1,0.36,1)_0.2s_both]',
-  line: 'max-md:[animation:markReveal_0.8s_cubic-bezier(0.22,1,0.36,1)_0.35s_both]',
   eyebrow: 'max-md:[animation:markReveal_0.8s_cubic-bezier(0.22,1,0.36,1)_0.45s_both]',
   headline: 'max-md:[animation:heroHeadlineReveal_0.9s_cubic-bezier(0.22,1,0.36,1)_0.55s_both]',
   tagline: 'max-md:[animation:taglineReveal_0.6s_cubic-bezier(0.22,1,0.36,1)_0.72s_both]',
@@ -73,19 +72,8 @@ export default function Hero() {
       {/* Content: two columns from xl up, with the devices visual on the right */}
       <div className="relative z-10 w-full xl:grid xl:grid-cols-[1.05fr_1fr] xl:gap-12 xl:items-center xl:max-w-[1320px] xl:mx-auto">
         <div className="flex flex-col items-start md:block">
-          {/* PD mark + cyan connector (phones) */}
-          <div
-            aria-hidden="true"
-            className={`md:hidden [@media(max-height:760px)]:hidden flex items-center justify-center w-[72px] h-[72px] mb-4 rounded-[13px] bg-[#3d4555] ${reveal.mark}`}
-            style={{ boxShadow: '0 0 28px rgba(8,145,178,0.38), 0 0 60px rgba(8,145,178,0.14)' }}
-          >
-            <div className="flex items-center gap-1 px-2 text-[30px] font-extrabold text-[#f4f3f0] tracking-[-0.03em]" style={{ fontFamily: 'Syne, sans-serif' }}>
-              <span>P</span>
-              <div className="shrink-0 w-[3.5px] h-6 bg-[#0891b2] rounded-full" style={{ transform: 'rotate(14deg)' }} />
-              <span>D</span>
-            </div>
-          </div>
-          <div aria-hidden="true" className={`md:hidden [@media(max-height:760px)]:hidden w-8 h-px mb-3 bg-[#0891b2] opacity-60 ${reveal.line}`} />
+          {/* Phones: cartoon laptop above the text */}
+          <HeroLaptop className={`md:hidden self-center w-[260px] max-w-full [@media(max-height:760px)]:w-[190px] mb-5 ${reveal.mark}`} />
 
           <a
             href="/2027"
@@ -102,11 +90,7 @@ export default function Hero() {
 
           <h1 className={`max-w-[340px] mb-5 text-[clamp(36px,9vw,52px)] leading-[1.1] md:max-w-[900px] md:mb-8 md:text-[clamp(48px,7vw,88px)] md:leading-[1.04] xl:text-[clamp(56px,4.9vw,76px)] font-extrabold tracking-[-0.03em] text-[#f4f3f0] ${reveal.headline}`}>
             Your website should be{' '}
-            <em className="text-[#0891b2] not-italic">working</em> while you{' '}
-            <span className="whitespace-nowrap">
-              sleep.
-              <HeroLaptop className="md:hidden inline-block w-[0.95em] ml-[0.08em] align-baseline" />
-            </span>
+            <em className="text-[#0891b2] not-italic">working</em> while you sleep.
           </h1>
 
           <p className={`mb-8 text-[15px] leading-[1.65] text-[rgba(244,243,240,0.6)] md:mb-12 md:max-w-[540px] md:text-[18px] md:leading-[1.7] md:text-[rgba(244,243,240,0.55)] font-light ${reveal.tagline}`}>
