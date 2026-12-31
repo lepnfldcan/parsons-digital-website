@@ -176,7 +176,7 @@ export default function ShopTile({ item, variant }: { item: ShopItem; variant: S
       )}
 
       {/* Content */}
-      <div className={`relative z-10 ${hero ? 'mt-4' : 'mt-auto'}`}>
+      <div className={`relative z-10 ${hero ? 'mt-4' : 'flex flex-1 flex-col'}`}>
         <h3
           className={`font-extrabold text-[#f4f3f0] tracking-[-0.02em] leading-[1.15] ${
             hero ? 'text-[28px] mb-1.5' : 'text-[15px] mb-1 md:text-[18px] md:mb-1.5'
@@ -212,7 +212,7 @@ export default function ShopTile({ item, variant }: { item: ShopItem; variant: S
             {item.tagline}
           </p>
         )}
-        <div className="flex items-center gap-3 flex-wrap">
+        <div className={`flex items-center gap-3 flex-wrap ${hero ? '' : 'mt-auto'}`}>
           <span className="inline-flex items-center gap-1.5 md:gap-2">
             <OrderButton item={item} variant={variant} />
             <AskWhatsApp product={item.name} size={hero ? 40 : 32} />

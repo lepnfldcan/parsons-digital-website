@@ -13,12 +13,12 @@ const MONTHLY_POWER_UPS = onMainSite(ALL_MONTHLY);
 const TILE_DELAYS = [100, 200, 300, 400] as const;
 
 /**
- * Marketplace section: bento storefront of top sellers, the Quick Fix row, then website-build power-ups.
- * Phones: hero tile, then 2-up compact tiles. md and up: 4-column bento with the hero spanning 2×2.
+ * Marketplace section: a row of top sellers, the Quick Fix row, then website-build power-ups.
+ * Phones: 2-up compact tiles. md and up: 4 across.
  */
 export default function Shop() {
   const wide = SHOP_ITEMS.filter((i) => WIDE_SHOP_ITEM_IDS.includes(i.id));
-  const [hero, ...rest] = SHOP_ITEMS.filter((i) => !WIDE_SHOP_ITEM_IDS.includes(i.id));
+  const tiles = SHOP_ITEMS.filter((i) => !WIDE_SHOP_ITEM_IDS.includes(i.id));
 
   return (
     <section id="shop" className="max-w-[1200px] mx-auto pb-20 px-6 max-md:pt-20 max-md:border-t max-md:border-[rgba(8,145,178,0.35)] max-md:bg-[rgba(8,145,178,0.05)] md:pb-[120px] md:px-[60px]">
@@ -40,13 +40,10 @@ export default function Shop() {
         </div>
       </RevealWrapper>
 
-      {/* Bento storefront */}
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4 md:grid-rows-[repeat(2,minmax(270px,auto))]">
-        <RevealWrapper className="col-span-2 md:row-span-2">
-          <FlipTile item={hero}><ShopTile item={hero} variant="hero" /></FlipTile>
-        </RevealWrapper>
-        {rest.map((item, i) => (
-          <RevealWrapper key={item.id} delay={TILE_DELAYS[i % TILE_DELAYS.length]} className={rest.length % 2 === 1 && i === rest.length - 1 ? 'col-span-2' : undefined}>
+      {/* Storefront: equal tiles, 2-up on phones and 4 across from md */}
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+        {tiles.map((item, i) => (
+          <RevealWrapper key={item.id} delay={TILE_DELAYS[i % TILE_DELAYS.length]}>
             <FlipTile item={item} small><ShopTile item={item} variant="tile" /></FlipTile>
           </RevealWrapper>
         ))}
