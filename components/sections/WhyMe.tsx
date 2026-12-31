@@ -13,7 +13,7 @@ export default function WhyMe() {
     <section id="about" className="max-w-[1200px] mx-auto py-20 px-6 md:py-[120px] md:px-[60px]">
       {/* Phones: label, photo, then text. md and up: photo on the left, label + text on the right. */}
       <div className="flex flex-col md:grid md:grid-cols-[1fr_1.4fr] md:gap-x-20 md:items-center">
-        <SectionEyebrow num="04" mobileMb="mb-6" className="md:col-start-2 md:row-start-1 md:self-end">
+        <SectionEyebrow num="03" mobileMb="mb-6" className="md:col-start-2 md:row-start-1 md:self-end">
           Why Me
         </SectionEyebrow>
 

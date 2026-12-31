@@ -4,9 +4,9 @@ import { TESTIMONIAL } from '@/lib/projects';
 const serif = Cormorant_Garamond({ subsets: ['latin'], weight: ['300', '400'], style: ['italic'], preload: false });
 
 /** Her closing line, large, across the top of the section. */
-export function QuoteHeadline() {
+export function QuoteHeadline({ compact = false }: { compact?: boolean }) {
   return (
-    <p className={`text-center italic font-light text-[42px] md:text-[44px] lg:text-[58px] leading-[1.1] text-[#7ee3f7] [text-shadow:0_0_28px_rgba(34,211,238,0.35)] [text-wrap:balance] ${serif.className}`}>
+    <p className={`text-center italic font-light ${compact ? 'text-[24px] leading-[1.25]' : 'text-[42px] md:text-[44px] lg:text-[58px] leading-[1.1]'} text-[#7ee3f7] [text-shadow:0_0_28px_rgba(34,211,238,0.35)] [text-wrap:balance] ${serif.className}`}>
       &ldquo;{TESTIMONIAL.headline}&rdquo;
     </p>
   );

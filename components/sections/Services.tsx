@@ -83,7 +83,10 @@ export default function Services() {
       {/* Header: stacked on phones, two columns from md */}
       <div className="px-6 mb-5 md:px-0 md:mb-16 md:grid md:grid-cols-2 md:gap-10 md:items-end">
         <RevealWrapper>
-          <SectionEyebrow num="02">Pricing</SectionEyebrow>
+          <SectionEyebrow num="01">
+            <span className="md:hidden">Custom websites</span>
+            <span className="hidden md:inline">Pricing</span>
+          </SectionEyebrow>
           <h2 className="text-[clamp(32px,4vw,52px)] font-extrabold leading-[1.1] tracking-[-0.02em] text-[#f4f3f0]">
             Custom-built websites.
           </h2>

@@ -9,12 +9,12 @@ import { useState, useEffect } from 'react';
 
 const navLinks = [
   { label: '2027 flyer', href: '/2027' },
-  { label: 'Work', href: '/#work' },
   { label: 'Pricing', href: '/#services' },
   { label: 'Shop', href: '/#shop' },
   { label: 'Why Me', href: '/#about' },
   { label: 'Process', href: '/#process' },
   { label: 'FAQ', href: '/#faq' },
+  { label: 'Work', href: '/#work' },
   { label: 'Contact', href: '/#contact' },
 ];
 

@@ -108,13 +108,19 @@ export default function Hero() {
             Custom websites and quick digital fixes for service businesses in Canada, the US and Mexico. Clear prices, you own everything, and you work directly with me.
           </p>
 
-          <div className={`flex flex-col items-start gap-4 md:flex-row md:items-center md:gap-5 ${reveal.buttons}`}>
+          <div className={`flex w-full flex-col items-stretch gap-3 md:w-auto md:flex-row md:items-center md:gap-5 ${reveal.buttons}`}>
             <a
               href="#services"
               className="inline-flex items-center justify-center gap-2 no-underline tracking-[0.01em] text-[14px] font-semibold text-[#0891b2] px-8 py-[13px] rounded-lg border border-[rgba(8,145,178,0.25)] shadow-[0_0_12px_rgba(8,145,178,0.1)] [-webkit-tap-highlight-color:transparent] md:p-0 md:border-0 md:rounded-none md:shadow-none md:tracking-normal md:font-medium md:text-[rgba(244,243,240,0.6)] md:transition-colors md:duration-200 md:hover:text-[#f4f3f0]"
             >
               See pricing
               <ArrowDown />
+            </a>
+            <a
+              href="#work"
+              className="md:hidden inline-flex items-center justify-center no-underline tracking-[0.01em] text-[14px] font-semibold text-[#0891b2] px-8 py-[13px] rounded-lg border border-[rgba(8,145,178,0.25)] shadow-[0_0_12px_rgba(8,145,178,0.1)] [-webkit-tap-highlight-color:transparent] active:scale-[0.98]"
+            >
+              See what I&apos;ve built
             </a>
             <a
               href="#contact"

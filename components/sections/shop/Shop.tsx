@@ -26,7 +26,10 @@ export default function Shop() {
       <RevealWrapper>
         <div className="mb-6 md:mb-12 md:grid md:grid-cols-2 md:gap-10 md:items-end">
           <div>
-            <SectionEyebrow num="03">Shop</SectionEyebrow>
+            <SectionEyebrow num="02">
+              <span className="md:hidden">Digital solutions</span>
+              <span className="hidden md:inline">Shop</span>
+            </SectionEyebrow>
             <h2 className="text-[clamp(32px,4vw,52px)] font-extrabold leading-[1.1] tracking-[-0.02em] text-[#f4f3f0] mb-3 md:mb-0">
               Small digital fixes.<br />Big difference.
             </h2>
