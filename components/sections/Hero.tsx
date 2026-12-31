@@ -1,4 +1,5 @@
 import HeroDevices from '@/components/ui/HeroDevices';
+import HeroLaptop from '@/components/ui/HeroLaptop';
 
 // One hero for every screen size. Below md it keeps the phone look (PD mark, stacked glow buttons,
 // circuit gleam, staggered reveal); from md up it's the desktop layout, with the devices visual from xl.
@@ -101,7 +102,11 @@ export default function Hero() {
 
           <h1 className={`max-w-[340px] mb-5 text-[clamp(36px,9vw,52px)] leading-[1.1] md:max-w-[900px] md:mb-8 md:text-[clamp(48px,7vw,88px)] md:leading-[1.04] xl:text-[clamp(56px,4.9vw,76px)] font-extrabold tracking-[-0.03em] text-[#f4f3f0] ${reveal.headline}`}>
             Your website should be{' '}
-            <em className="text-[#0891b2] not-italic">working</em> while you sleep.
+            <em className="text-[#0891b2] not-italic">working</em> while you{' '}
+            <span className="whitespace-nowrap">
+              sleep.
+              <HeroLaptop className="md:hidden inline-block w-[0.95em] ml-[0.08em] align-baseline" />
+            </span>
           </h1>
 
           <p className={`mb-8 text-[15px] leading-[1.65] text-[rgba(244,243,240,0.6)] md:mb-12 md:max-w-[540px] md:text-[18px] md:leading-[1.7] md:text-[rgba(244,243,240,0.55)] font-light ${reveal.tagline}`}>
