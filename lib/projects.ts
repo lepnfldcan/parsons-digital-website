@@ -38,5 +38,5 @@ export const TESTIMONIAL = {
   name: 'Angela Carley, MSN, APRN-BC',
   role: 'Founder, Luminary Integrative Health',
   /** What I built and how. */
-  story: 'Angela came in with no website, no domain, no digital presence. In 8 weeks I built it all from scratch: full brand system, custom Next.js site, booking, SEO, HIPAA-compliant Google Workspace, and Vercel deployment.',
+  story: 'Angela came in with no website, no domain, no digital presence. In 8 weeks I built it all from scratch: full brand system, custom Next.js site, booking, SEO, HIPAA-conscious Google Workspace, and Vercel deployment.',
 };
