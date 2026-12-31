@@ -1,0 +1,11 @@
+import Stripe from 'stripe';
+
+let client: Stripe | undefined;
+
+/** Server only. The key lives in the hosting settings, never in the code. */
+export function getStripe() {
+  const key = process.env.STRIPE_SECRET_KEY;
+  if (!key) throw new Error('STRIPE_SECRET_KEY is not set');
+  client ??= new Stripe(key, { timeout: 10_000, maxNetworkRetries: 1 });
+  return client;
+}
