@@ -79,11 +79,14 @@ const pricingCards: readonly PricingCardData[] = [
 
 export default function Services() {
   return (
-    <section id="services" className="max-w-[1200px] mx-auto py-20 md:py-[120px] md:px-[60px]">
+    <section id="services" className="max-w-[1200px] mx-auto py-20 max-md:border-t max-md:border-[rgba(244,243,240,0.08)] md:py-[120px] md:px-[60px]">
       {/* Header: stacked on phones, two columns from md */}
       <div className="px-6 mb-5 md:px-0 md:mb-16 md:grid md:grid-cols-2 md:gap-10 md:items-end">
         <RevealWrapper>
-          <SectionEyebrow num="02">Pricing</SectionEyebrow>
+          <SectionEyebrow num="01" className="max-md:!text-[12px] max-md:!text-[#22c3e6]">
+            <span className="md:hidden">Custom websites</span>
+            <span className="hidden md:inline">Pricing</span>
+          </SectionEyebrow>
           <h2 className="text-[clamp(32px,4vw,52px)] font-extrabold leading-[1.1] tracking-[-0.02em] text-[#f4f3f0]">
             Custom-built websites.
           </h2>

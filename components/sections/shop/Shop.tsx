@@ -21,12 +21,15 @@ export default function Shop() {
   const [hero, ...rest] = SHOP_ITEMS.filter((i) => !WIDE_SHOP_ITEM_IDS.includes(i.id));
 
   return (
-    <section id="shop" className="max-w-[1200px] mx-auto pb-20 px-6 md:pb-[120px] md:px-[60px]">
+    <section id="shop" className="max-w-[1200px] mx-auto pb-20 px-6 max-md:pt-20 max-md:border-t max-md:border-[rgba(8,145,178,0.35)] max-md:bg-[rgba(8,145,178,0.05)] md:pb-[120px] md:px-[60px]">
       {/* Header */}
       <RevealWrapper>
         <div className="mb-6 md:mb-12 md:grid md:grid-cols-2 md:gap-10 md:items-end">
           <div>
-            <SectionEyebrow num="03">Shop</SectionEyebrow>
+            <SectionEyebrow num="02" className="max-md:!text-[12px] max-md:!text-[#22c3e6]">
+              <span className="md:hidden">Digital solutions</span>
+              <span className="hidden md:inline">Shop</span>
+            </SectionEyebrow>
             <h2 className="text-[clamp(32px,4vw,52px)] font-extrabold leading-[1.1] tracking-[-0.02em] text-[#f4f3f0] mb-3 md:mb-0">
               Small digital fixes.<br />Big difference.
             </h2>

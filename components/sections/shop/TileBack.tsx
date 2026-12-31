@@ -32,7 +32,7 @@ function ExplainerPlayer({ item, onClose }: { item: ShopItem; onClose: () => voi
           onClick={onClose}
           aria-label="Close the demo"
           autoFocus
-          className="shrink-0 inline-flex items-center justify-center rounded-full text-[#f4f3f0] hover:bg-[rgba(244,243,240,0.12)] transition-colors"
+          className="relative max-md:after:absolute max-md:after:-inset-2 max-md:after:content-[''] shrink-0 inline-flex items-center justify-center rounded-full text-[#f4f3f0] hover:bg-[rgba(244,243,240,0.12)] transition-colors"
           style={{ width: '30px', height: '30px', border: '1px solid rgba(244,243,240,0.15)' }}
         >
           <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
@@ -48,7 +48,7 @@ function PlayButton({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="self-start inline-flex items-center gap-2 rounded-full pl-1.5 pr-3.5 py-1.5 text-[12.5px] font-semibold text-[#f4f3f0] bg-[rgba(34,195,230,0.12)] border border-[rgba(34,195,230,0.4)] hover:bg-[rgba(34,195,230,0.22)] transition-colors"
+      className="self-start max-md:min-h-[44px] inline-flex items-center gap-2 rounded-full pl-1.5 pr-3.5 py-1.5 text-[12.5px] font-semibold text-[#f4f3f0] bg-[rgba(34,195,230,0.12)] border border-[rgba(34,195,230,0.4)] hover:bg-[rgba(34,195,230,0.22)] transition-colors"
     >
       <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#22c3e6]" aria-hidden="true">
         <svg width="10" height="10" viewBox="0 0 10 10"><path d="M3 2l5 3-5 3z" fill="#0b1a20" /></svg>
@@ -112,7 +112,7 @@ export default function TileBack({ item, small, onBack }: { item: ShopItem; smal
           type="button"
           onClick={() => { setPlaying(false); onBack(); }}
           aria-label={`Flip ${item.name} back`}
-          className="shrink-0 inline-flex items-center justify-center rounded-full text-[#f4f3f0] hover:bg-[rgba(244,243,240,0.12)] transition-colors"
+          className="relative max-md:after:absolute max-md:after:-inset-2 max-md:after:content-[''] shrink-0 inline-flex items-center justify-center rounded-full text-[#f4f3f0] hover:bg-[rgba(244,243,240,0.12)] transition-colors"
           style={{ width: '30px', height: '30px', border: '1px solid rgba(244,243,240,0.15)' }}
         >
           <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.5-3.5M3 2.5V5h2.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -138,7 +138,7 @@ export default function TileBack({ item, small, onBack }: { item: ShopItem; smal
       <div className="mt-auto pt-4 flex items-center gap-2" style={{ borderTop: '1px solid rgba(244,243,240,0.08)' }}>
         <OrderLink
           item={item}
-          className={`inline-flex items-center gap-2 rounded-lg font-semibold text-white no-underline bg-[#0891b2] hover:bg-[#0779a0] transition-colors ${
+          className={`max-md:min-h-[44px] inline-flex items-center gap-2 rounded-lg font-semibold text-white no-underline bg-[#0891b2] hover:bg-[#0779a0] transition-colors ${
             small ? 'px-[11px] py-1.5 text-[11.5px] md:px-3.5 md:py-2 md:text-[12.5px]' : 'px-3.5 py-2 text-[12.5px]'
           }`}
         >

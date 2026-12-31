@@ -33,7 +33,7 @@ export default function AskWhatsApp({
     <a
       {...common}
       aria-label={`Ask about ${product} on WhatsApp first`}
-      className={`relative z-10 shrink-0 inline-flex items-center justify-center rounded-lg text-[rgba(244,243,240,0.45)] hover:text-[#25D366] hover:bg-[rgba(37,211,102,0.1)] transition-colors ${className}`}
+      className={`relative max-md:after:absolute max-md:after:-inset-2 max-md:after:content-[''] z-10 shrink-0 inline-flex items-center justify-center rounded-lg text-[rgba(244,243,240,0.45)] hover:text-[#25D366] hover:bg-[rgba(37,211,102,0.1)] transition-colors ${className}`}
       style={{ width: size, height: size }}
     >
       <svg width={Math.round(size * 0.45)} height={Math.round(size * 0.45)} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={WA_PATH} /></svg>

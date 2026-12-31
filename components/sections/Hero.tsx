@@ -30,7 +30,7 @@ function ArrowRight() {
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-[#1e2530] flex flex-col justify-center items-start text-left min-h-[100svh] px-8 pt-[140px] pb-20 md:items-stretch md:min-h-screen md:px-[60px] md:pb-[100px]">
+    <section className="relative overflow-hidden bg-[#1e2530] flex flex-col justify-center items-start text-left min-h-[100svh] px-8 pt-[140px] pb-20 max-md:[@media(max-height:760px)]:pt-[156px] md:items-stretch md:min-h-screen md:px-[60px] md:pb-[100px]">
       {/* Radial glow: phone version */}
       <div
         aria-hidden="true"
@@ -75,7 +75,7 @@ export default function Hero() {
           {/* PD mark + cyan connector (phones) */}
           <div
             aria-hidden="true"
-            className={`md:hidden flex items-center justify-center w-[72px] h-[72px] mb-4 rounded-[13px] bg-[#3d4555] ${reveal.mark}`}
+            className={`md:hidden [@media(max-height:760px)]:hidden flex items-center justify-center w-[72px] h-[72px] mb-4 rounded-[13px] bg-[#3d4555] ${reveal.mark}`}
             style={{ boxShadow: '0 0 28px rgba(8,145,178,0.38), 0 0 60px rgba(8,145,178,0.14)' }}
           >
             <div className="flex items-center gap-1 px-2 text-[30px] font-extrabold text-[#f4f3f0] tracking-[-0.03em]" style={{ fontFamily: 'Syne, sans-serif' }}>
@@ -84,7 +84,7 @@ export default function Hero() {
               <span>D</span>
             </div>
           </div>
-          <div aria-hidden="true" className={`md:hidden w-8 h-px mb-3 bg-[#0891b2] opacity-60 ${reveal.line}`} />
+          <div aria-hidden="true" className={`md:hidden [@media(max-height:760px)]:hidden w-8 h-px mb-3 bg-[#0891b2] opacity-60 ${reveal.line}`} />
 
           <a
             href="/2027"
@@ -108,17 +108,23 @@ export default function Hero() {
             Custom websites and quick digital fixes for service businesses in Canada, the US and Mexico. Clear prices, you own everything, and you work directly with me.
           </p>
 
-          <div className={`flex flex-col items-start gap-4 md:flex-row md:items-center md:gap-5 ${reveal.buttons}`}>
+          <div className={`grid w-full grid-cols-2 gap-2.5 md:flex md:w-auto md:flex-row md:items-center md:gap-5 ${reveal.buttons}`}>
             <a
               href="#services"
-              className="inline-flex items-center justify-center gap-2 no-underline tracking-[0.01em] text-[14px] font-semibold text-[#0891b2] px-8 py-[13px] rounded-lg border border-[rgba(8,145,178,0.25)] shadow-[0_0_12px_rgba(8,145,178,0.1)] [-webkit-tap-highlight-color:transparent] md:p-0 md:border-0 md:rounded-none md:shadow-none md:tracking-normal md:font-medium md:text-[rgba(244,243,240,0.6)] md:transition-colors md:duration-200 md:hover:text-[#f4f3f0]"
+              className="inline-flex items-center justify-center gap-2 no-underline tracking-[0.01em] text-[13px] font-semibold text-[#0891b2] min-h-[46px] px-2 py-[11px] transition-transform active:scale-[0.97] md:min-h-0 md:text-[14px] md:active:scale-100 rounded-lg border border-[rgba(8,145,178,0.25)] shadow-[0_0_12px_rgba(8,145,178,0.1)] [-webkit-tap-highlight-color:transparent] md:p-0 md:border-0 md:rounded-none md:shadow-none md:tracking-normal md:font-medium md:text-[rgba(244,243,240,0.6)] md:transition-colors md:duration-200 md:hover:text-[#f4f3f0]"
             >
               See pricing
               <ArrowDown />
             </a>
             <a
+              href="#work"
+              className="inline-flex items-center justify-center min-h-[46px] px-2 text-center text-[13px] font-semibold text-[#0891b2] rounded-lg border border-[rgba(8,145,178,0.25)] shadow-[0_0_12px_rgba(8,145,178,0.1)] [-webkit-tap-highlight-color:transparent] transition-transform active:scale-[0.97] md:hidden"
+            >
+              See what I&apos;ve built
+            </a>
+            <a
               href="#contact"
-              className="inline-flex items-center justify-center gap-2 no-underline tracking-[0.01em] text-[14px] font-semibold text-[#0891b2] bg-[rgba(8,145,178,0.1)] px-8 py-[13px] rounded-lg border border-[rgba(8,145,178,0.45)] shadow-[0_0_24px_rgba(8,145,178,0.18),inset_0_0_16px_rgba(8,145,178,0.07)] [-webkit-tap-highlight-color:transparent] md:bg-[#0891b2] md:text-white md:font-bold md:px-7 md:py-3.5 md:rounded-[7px] md:border-0 md:shadow-none md:transition-[background,transform] md:duration-200 md:hover:bg-[#0779a0] md:hover:-translate-y-px"
+              className="inline-flex items-center justify-center gap-2 no-underline tracking-[0.01em] text-[14px] font-semibold text-[#0891b2] bg-[rgba(8,145,178,0.1)] max-md:col-span-2 min-h-[46px] md:min-h-0 px-8 py-[13px] max-md:active:scale-[0.98] rounded-lg border border-[rgba(8,145,178,0.45)] shadow-[0_0_24px_rgba(8,145,178,0.18),inset_0_0_16px_rgba(8,145,178,0.07)] [-webkit-tap-highlight-color:transparent] md:bg-[#0891b2] md:text-white md:font-bold md:px-7 md:py-3.5 md:rounded-[7px] md:border-0 md:shadow-none md:transition-[background,transform] md:duration-200 md:hover:bg-[#0779a0] md:hover:-translate-y-px"
             >
               Get in touch
               <ArrowRight />
@@ -138,7 +144,7 @@ export default function Hero() {
       {/* Scroll hint: centred dot on phones, line + label bottom-left on desktop */}
       <div
         aria-hidden="true"
-        className="absolute bottom-7 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-[9px] tracking-[0.14em] uppercase text-[rgba(244,243,240,0.18)] md:bottom-10 md:left-[60px] md:translate-x-0 md:flex-row md:gap-3 md:text-[11px] md:tracking-[0.12em] md:text-[rgba(244,243,240,0.25)]"
+        className="max-md:[@media(max-height:860px)]:hidden absolute bottom-7 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-[9px] tracking-[0.14em] uppercase text-[rgba(244,243,240,0.18)] md:bottom-10 md:left-[60px] md:translate-x-0 md:flex-row md:gap-3 md:text-[11px] md:tracking-[0.12em] md:text-[rgba(244,243,240,0.25)]"
       >
         <div className="md:hidden w-1 h-1 rounded-full bg-[rgba(244,243,240,0.18)] [animation:scrollBounce_1.8s_ease-in-out_infinite]" />
         <div className="hidden md:block w-10 h-px bg-[rgba(244,243,240,0.15)]" />

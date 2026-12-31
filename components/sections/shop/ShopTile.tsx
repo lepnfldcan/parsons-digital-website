@@ -49,7 +49,7 @@ function OrderButton({ item, variant }: { item: ShopItem; variant: ShopTileVaria
   return (
     <OrderLink
       item={item}
-      className={`relative z-10 inline-flex items-center justify-center gap-2 rounded-lg font-semibold text-white no-underline bg-[#0891b2] hover:bg-[#0779a0] transition-colors duration-200 ${size}`}
+      className={`relative z-10 max-md:min-h-[44px] inline-flex items-center justify-center gap-2 rounded-lg font-semibold text-white no-underline bg-[#0891b2] hover:bg-[#0779a0] transition-colors duration-200 ${size}`}
     >
       Order
       <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">

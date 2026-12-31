@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import Hero from '@/components/sections/Hero';
+import PathsIntro from '@/components/sections/PathsIntro';
 import Services from '@/components/sections/Services';
 import CarePlanBlock from '@/components/sections/CarePlanBlock';
 import WhyMe from '@/components/sections/WhyMe';
@@ -25,25 +26,40 @@ function Divider() {
 
 export default function Home() {
   return (
-    <main className="bg-[#1e2530]">
+    <main className="bg-[#1e2530] flex flex-col md:block">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd).replace(/</g, '\\u003c') }}
       />
-      <Hero />
-      <CaseStudy />
-      <Divider />
-      <Services />
-      <CarePlanBlock />
-      <Shop />
-      <Divider />
-      <WhyMe />
-      <Divider />
-      <HowItWorks />
-      <Divider />
-      <Faq />
-      <Divider />
-      <Contact />
+      {/* Phones reorder these groups with CSS `order`: work moves down, just above contact.
+          From md up, main is a normal block and everything shows in the order written here. */}
+      <div className="order-1">
+        <Hero />
+      </div>
+      <div className="order-2 md:hidden">
+        <PathsIntro />
+      </div>
+      <div className="order-4 max-md:border-t max-md:border-[rgba(244,243,240,0.08)]">
+        <CaseStudy />
+      </div>
+      <div className="max-md:hidden">
+        <Divider />
+      </div>
+      <div className="order-3">
+        <Services />
+        <CarePlanBlock />
+        <Shop />
+        <Divider />
+        <WhyMe />
+        <Divider />
+        <HowItWorks />
+        <Divider />
+        <Faq />
+      </div>
+      <div className="order-5">
+        <Divider />
+        <Contact />
+      </div>
       <Genie />
     </main>
   );

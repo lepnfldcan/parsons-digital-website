@@ -135,6 +135,7 @@ export default function PricingCards({ cards }: { cards: readonly PricingCardDat
             key={card.id}
             onClick={() => setCurrent(i)}
             aria-label={`Go to card ${i + 1}`}
+            className="relative max-md:after:absolute max-md:after:-inset-x-1 max-md:after:-inset-y-[19px] max-md:after:content-['']"
             style={{
               height: '7px',
               width: i === current ? '22px' : '7px',
@@ -241,7 +242,7 @@ function PricingCard({ card, isActive, isFlashing }: { card: PricingCardData; is
         href={payHref(card.pay)}
         rel="nofollow"
         aria-label={`Book ${card.tier}: pay the ${card.deposit} deposit securely with Stripe`}
-        className="block text-center py-[11px] rounded-[7px] font-semibold text-[13px] no-underline text-white bg-[#0891b2] hover:bg-[#0779a0] transition-colors duration-200"
+        className="block text-center py-[11px] max-md:py-[13px] rounded-[7px] font-semibold text-[13px] no-underline text-white bg-[#0891b2] hover:bg-[#0779a0] transition-colors duration-200"
       >
         Book now · {card.deposit} deposit
       </a>
