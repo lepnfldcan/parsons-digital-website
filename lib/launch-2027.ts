@@ -1,53 +1,51 @@
 /**
- * 2027 launch menu: the prices on /launch-2027, January 1 to June 30, 2027.
- * Source: the "Parsons Digital pricing plan" doc (Dec 23, 2026).
+ * 2027 founding-client launch: the offers on the /2027 flyers. Main site doesn't show these (lib/offers.ts).
+ * Copy and prices: "Copy Review & Rewrite" (Dec 30, 2026).
  *
- * stripeUrl is the item's Stripe Payment Link (made Dec 27, 2026). If one is ever left empty,
- * the button opens WhatsApp with a question about that item instead of a checkout.
+ * Each price is one number: Canadians pay it in CAD and US clients in USD, set up in Stripe.
+ * pay holds the item's two Stripe Payment Links (USD, CAD). Without it, the button opens WhatsApp instead of a
+ * checkout, so nobody pays an old price. Only add a link whose checkout charges exactly what the card says.
  */
+import type { PayId } from '@/lib/pay';
+
 export type LaunchItem = {
   id: string;
   name: string;
   /** One line on what they get. */
   tagline: string;
-  /** Launch price, what's charged. */
+  /** What's charged. */
   price: string;
-  /** Shown after the price, e.g. "/mo" or " setup". */
+  /** Shown after the price, e.g. " first month". */
   period?: string;
-  /** Regular price, shown struck through. */
-  regularPrice?: string;
-  /** Small line under the price: who it's for or what it becomes. */
-  note?: string;
-  /** How it's billed, in plain words. Same wording as checkout, receipt and welcome email. */
-  billing: string;
-  /** Section of /terms the checkout links to. */
+  /** Lines under the price: which rate this is and what it becomes. */
+  priceNotes: string[];
+  /** Websites: pay in 3 monthly payments instead. */
+  installment?: { amount: string; pay?: PayId };
+  /** 50% deposit, shown on the checkout button. */
+  deposit?: string;
+  kind: 'One-time' | 'Monthly';
+  /** Corner badge, e.g. "Recommended". */
+  badge?: string;
+  /** Section of /terms the card links to. */
   terms: string;
   /** Icon on the card. */
-  icon: 'wrench' | 'cal' | 'star' | 'shop' | 'tool' | 'spark' | 'heart' | 'phone';
-  /** Short badge on the card, e.g. "Save $72". */
-  save?: string;
-  stripeUrl: string;
+  icon: 'gear' | 'star' | 'shop' | 'wrench' | 'lotus' | 'heart';
+  /** Checkout button text. */
+  cta: string;
+  pay?: PayId;
   /** Short list of what's included, shown as ticks under the tagline. */
   includes?: string[];
-  /** Limits, in small print under the billing line. */
+  /** Small print under the price lines. */
   finePrint?: string;
-  /** Websites: pay in 3 monthly payments instead. stripeUrl stays empty until the Stripe link exists. */
-  installment?: { amount: string; stripeUrl?: string };
+  /** Separate services named in the small print, each with its own link (WhatsApp until stripeUrl exists). */
+  extras?: { name: string; price: string; pay?: PayId }[];
   /** Highlight this card. */
   featured?: boolean;
-  /** Link to a live example build (sites only). */
+  /** Link to an example build (sites only). */
   exampleUrl?: string;
 };
 
-export type LaunchGroup = { id: string; title: string; intro: string; items: LaunchItem[] };
-
-export const LAUNCH = {
-  year: '2027',
-  ends: 'June 30, 2027',
-  /** Quick Fix is $27 until this date, then $49. Every other launch price runs to `ends`. */
-  quickFixEnds: 'March 31, 2027',
-  quickFixEndsShort: 'March 31',
-} as const;
+export type LaunchGroup = { id: string; title: string; intro: string; note?: string; items: LaunchItem[]; askLine?: { text: string; link: string; after: string; product: string } };
 
 export const LAUNCH_GROUPS: LaunchGroup[] = [
   {
@@ -57,139 +55,126 @@ export const LAUNCH_GROUPS: LaunchGroup[] = [
     items: [
       {
         id: 'quick-fix',
-        billing: 'One-off payment.',
-        icon: 'wrench',
-        save: 'Save $22',
+        kind: 'One-time',
+        icon: 'gear',
         name: 'Quick Fix',
-        tagline: 'A broken booking link, button, phone or map link is quietly turning customers away. I fix it in about 48 hours.',
+        tagline: 'A broken booking link, button, phone or map link is quietly turning customers away. I fix one thing, usually within 2 business days — fixed, or you don’t pay. The $27 comes off any bigger job in the next 30 days.',
         price: '$27',
-        regularPrice: '$49',
-        note: 'Until March 31, then $49.',
+        priceNotes: ['January launch price, normally $49', 'First 10 fixes'],
         terms: 'one-time',
-        stripeUrl: 'https://buy.stripe.com/5kQ14o1LW60jaQ709MfQI0k',
+        cta: 'Buy now',
+        // Turn these off in Stripe on Jan 31, 2027 or after 10 sales.
+        pay: 'quick-fix',
         featured: true,
       },
       {
-        id: 'booking-setup',
-        billing: 'One-off payment. Any fees from your booking tool are billed by them, not me.',
-        icon: 'cal',
-        save: 'Save $100',
-        name: 'Booking setup',
-        tagline: 'Got a booking tool like Calendly or Jane that is not on your website yet? I wire it into your site and Google profile so customers can book you in a click.',
-        price: '$99',
-        regularPrice: '$199',
-        terms: 'one-time',
-        stripeUrl: 'https://buy.stripe.com/3cI8wQ2Q04Wfgarf4GfQI02',
-      },
-      {
-        id: 'five-star-starter',
-        billing: 'One-off setup, plus the stand at cost. Nothing monthly; the Care Plan is a separate option.',
+        id: 'get-booked',
+        kind: 'One-time',
+        badge: 'Recommended',
         icon: 'star',
-        name: 'Five-Star Starter',
-        tagline: 'Turn happy customers into Google reviews — a countertop QR stand, plus automated review requests switched on inside your own tools. Set up once, and it runs in the background for you.',
-        price: '$99',
-        period: ' setup',
+        name: 'Get Booked bundle',
+        tagline: 'Everything a customer needs to find you, trust you and book: online booking wired into your site and Google profile, your Google Business Profile optimized, and a Five-Star review system (countertop QR stand at cost, review requests done properly — every customer asked, no gating, no incentives).',
+        price: '$249',
+        priceNotes: ['Founding rate, regular $349'],
+        extras: [
+          { name: 'Booking setup', price: '$129', pay: 'booking-setup' },
+          { name: 'Google profile optimization', price: '$149', pay: 'google-profile-optimization' },
+          { name: 'Five-Star Starter', price: '$99 + stand at cost', pay: 'five-star-starter' },
+        ],
+        finePrint: 'Five-Star setup free when you join the Care Plan (stand at cost). Bundle price already includes the saving.',
         terms: 'one-time',
-        stripeUrl: 'https://buy.stripe.com/aFadRa62c74nf6n2hUfQI0f',
+        cta: 'Buy now',
+        pay: 'get-booked',
       },
     ],
   },
   {
     id: 'websites',
     title: 'New websites',
-    intro: 'A fresh, fast site with one round of changes, set up on hosting in your name. Keep it fresh with the Care Plan — $27/mo for your first 3 months.',
+    intro: 'A fresh, fast site with one round of changes. Your domain stays in your name, and the site is yours once paid in full. Keep it looked after with the Care Plan — first month $27.',
+    note: 'Need something fully custom? Custom builds start at $1,200 on my main site.',
     items: [
       {
         id: 'small-shop-site',
-        billing: 'The site is yours once paid in full.',
-        installment: { amount: '$70' },
+        kind: 'One-time',
         icon: 'shop',
-        save: 'Save $701',
         name: 'Small-shop site',
         tagline: 'A simple site for cafés, salons, boutiques and other small shops.',
-        includes: ['3 pages', 'Your hours, map and contact details'],
-        price: '$199',
-        regularPrice: '$900',
-        note: 'Goes up to $399 on July 1.',
+        includes: ['3 pages', 'Your hours, map and contact details', 'Set up so customers can find you on Google'],
+        price: '$349',
+        priceNotes: ['Founding rate, regular $499'],
+        installment: { amount: '$129', pay: 'small-shop-site-monthly' },
+        deposit: '$174.50',
         terms: 'one-time',
-        stripeUrl: 'https://buy.stripe.com/8x28wQ62cbkD1fx8GifQI0l',
-        exampleUrl: '/previews/rosewood-day-spa/',
+        cta: 'Start my site',
+        pay: 'small-shop-site',
+        exampleUrl: '/previews/example-day-spa/',
       },
       {
         id: 'trades-site',
-        billing: 'The site is yours once paid in full.',
-        installment: { amount: '$105' },
-        icon: 'tool',
-        save: 'Save $1,201',
+        kind: 'One-time',
+        icon: 'wrench',
         name: 'Trades site',
-        tagline: 'A 5-page site built to get your phone ringing — with click-to-call on every page — for roofers, plumbers, HVAC and electricians.',
-        includes: ['Pages for your services and the areas you serve', 'A quote request form', 'Set up to get found on Google'],
-        price: '$299',
-        regularPrice: '$1,500',
-        note: 'Goes up to $599 on July 1.',
+        tagline: 'A 5-page site built to get your phone ringing, with click-to-call on every page — for roofers, plumbers, HVAC and electricians.',
+        includes: ['Pages for your services and the areas you serve', 'A quote request form', 'Set up so customers can find you on Google'],
+        price: '$499',
+        priceNotes: ['Founding rate, regular $699'],
+        installment: { amount: '$183', pay: 'trades-site-monthly' },
+        deposit: '$249.50',
         terms: 'one-time',
-        stripeUrl: 'https://buy.stripe.com/28E5kE8ak4Wfe2j09MfQI0m',
+        cta: 'Start my site',
+        pay: 'trades-site',
         featured: true,
       },
       {
         id: 'med-spa-site',
-        billing: 'The site is yours once paid in full.',
-        installment: { amount: '$175' },
-        icon: 'spark',
-        save: 'Save $1,901',
+        kind: 'One-time',
+        icon: 'lotus',
         name: 'Med spa site',
         tagline: 'A polished, premium site for med spas and aesthetic clinics, built to turn visits into bookings.',
-        includes: ['Up to 8 pages, with one for each treatment', 'Online booking connected', 'Before-and-after gallery'],
-        price: '$499',
-        regularPrice: '$2,400',
-        note: 'Goes up to $899 on July 1.',
+        includes: ['Up to 8 pages, one for each treatment', 'Online booking connected', 'Before-and-after gallery'],
+        price: '$749',
+        priceNotes: ['Founding rate, regular $899'],
+        installment: { amount: '$275', pay: 'med-spa-site-monthly' },
+        deposit: '$374.50',
         terms: 'one-time',
-        stripeUrl: 'https://buy.stripe.com/8x228sfCM4Wf7DV1dQfQI0n',
-        exampleUrl: '/previews/nulook-medspa/',
+        cta: 'Start my site',
+        pay: 'med-spa-site',
+        exampleUrl: '/previews/example-medspa/',
       },
     ],
   },
   {
     id: 'monthly',
     title: 'Every month',
-    intro: 'Ongoing help, billed monthly.',
+    intro: 'Ongoing help, billed monthly. No annual lock-in.',
     items: [
       {
         id: 'care-plan',
-        billing: 'For your first 3 months, then $69/mo. No lock-in, cancel any time.',
+        kind: 'Monthly',
         icon: 'heart',
-        save: '3 months at $27',
         name: 'Care Plan',
         tagline: 'Your website and Google profile, looked after every month.',
         includes: [
-          'Website hosting and security',
-          'Small edits each month',
+          'Managed hosting, security updates and backups — your domain stays in your name',
+          'Small edits each month (up to 30 minutes)',
           'Google Business Profile kept current',
-          'Replies to your Google reviews',
+          'Review replies done for you',
           'Help getting new reviews (review link and QR code)',
+          'A one-line monthly report',
         ],
-        finePrint: 'Edits up to 30 minutes a month.',
         price: '$27',
-        period: '/mo',
-        regularPrice: '$69/mo',
+        period: ' first month',
+        priceNotes: ['Then $49/mo founding rate (regular $69/mo)', 'Cancel any time after month 3'],
         terms: 'care-plan',
-        stripeUrl: 'https://buy.stripe.com/7sY7sM0HSgEXbUb8GifQI0o?prefilled_promo_code=LAUNCH27',
+        cta: 'Start Care Plan',
+        // The prefilled code makes the first month $27.
+        pay: 'care-plan',
         featured: true,
       },
-      {
-        id: 'ai-receptionist',
-        billing: 'No lock-in, cancel any time.',
-        icon: 'phone',
-        save: 'Save $150/mo',
-        name: 'AI receptionist',
-        tagline: 'Stop missing calls while you’re busy — it answers, takes messages and books jobs around the clock. Built for trades, salons, clinics and anyone who can’t always pick up.',
-        price: '$149',
-        period: '/mo',
-        regularPrice: '$299/mo',
-        note: 'Plus $199 setup (regular $499).',
-        terms: 'ai-receptionist',
-        stripeUrl: 'https://buy.stripe.com/aFabJ2fCM74n7DV09MfQI0p',
-      },
     ],
+    askLine: { text: 'Missing calls while you’re busy?', link: 'Ask me about the AI receptionist', after: ' — it answers, takes messages and books jobs around the clock.', product: 'the AI receptionist' },
   },
 ];
+
+export const launchItem = (id: string) => LAUNCH_GROUPS.flatMap((g) => g.items).find((i) => i.id === id);

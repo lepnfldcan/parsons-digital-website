@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 import { pageUrls } from '@/lib/seo';
-import { VISIBLE_TERMS as TERMS, TERMS_UPDATED } from '@/lib/terms';
+import { TERMS, TERMS_UPDATED } from '@/lib/terms';
 
 export const metadata: Metadata = {
   title: 'Terms — Parsons Digital',

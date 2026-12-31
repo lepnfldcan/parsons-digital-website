@@ -1,20 +1,29 @@
 import SectionEyebrow from '@/components/ui/SectionEyebrow';
 import RevealWrapper from '@/components/ui/RevealWrapper';
 import WorkCard from '@/components/sections/work/WorkCard';
+import { QuoteBody, QuoteHeadline } from '@/components/sections/work/Testimonial';
 import { PROJECTS } from '@/lib/projects';
 
+/** The quote leads; the two projects sit beside the rest of it, staggered (md and up). */
 export default function CaseStudy() {
+  const [luminary, northwest] = PROJECTS;
   return (
-    <section id="work" className="max-w-[1200px] mx-auto py-[72px] px-6 md:py-[100px] md:px-[60px]">
+    <section id="work" className="max-w-[1200px] mx-auto py-[96px] px-6 md:py-[130px] md:px-[60px]">
       <SectionEyebrow num="01">Work</SectionEyebrow>
       <RevealWrapper>
-        <h2 className="text-[clamp(32px,4vw,52px)] font-extrabold leading-[1.1] tracking-[-0.02em] text-[#f4f3f0] mb-7 md:mb-12">
+        <h2 className="text-[clamp(32px,4vw,52px)] font-extrabold leading-[1.1] tracking-[-0.02em] text-[#f4f3f0]">
           Here&apos;s what I&apos;ve built.
         </h2>
       </RevealWrapper>
-      {/* Phones: stacked. md and up: two projects side by side. */}
-      <div className="flex flex-col gap-12 md:grid md:grid-cols-2 md:gap-8 md:items-stretch">
-        {PROJECTS.map((project) => <WorkCard key={project.id} project={project} />)}
+      <RevealWrapper className="mt-14 md:mt-20">
+        <QuoteHeadline />
+      </RevealWrapper>
+      <div className="mt-12 flex flex-col gap-16 md:mt-[72px] md:grid md:grid-cols-3 md:gap-8 lg:gap-14">
+        <RevealWrapper>
+          <QuoteBody />
+        </RevealWrapper>
+        <WorkCard project={luminary} />
+        <WorkCard project={northwest} className="md:pt-24" />
       </div>
     </section>
   );

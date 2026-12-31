@@ -1,15 +1,15 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { pageUrls } from '@/lib/seo';
-import { LAUNCH_GROUPS } from '@/lib/launch-2027';
+import { launchItem } from '@/lib/launch-2027';
 import { SingleOfferFlyer } from '../flyer';
 
 // Single-offer flyer for outreach emails. Copy and prices come from lib/launch-2027.ts.
-const item = LAUNCH_GROUPS.flatMap((g) => g.items).find((i) => i.id === 'med-spa-site');
+const item = launchItem('med-spa-site');
 
 export const metadata: Metadata = {
-  title: 'Med Spa Websites, 2027 Launch Price — Parsons Digital',
-  description: 'A polished, premium website for med spas and aesthetic clinics: $499 at launch, or 3 monthly payments of $175.',
+  title: 'Med Spa Websites, Founding Rate — Parsons Digital',
+  description: 'A polished, premium website for med spas and aesthetic clinics: $749 founding rate, or 3 monthly payments of $275.',
   ...pageUrls('/2027/med-spa'),
 };
 
@@ -19,7 +19,8 @@ export default function Page() {
     <SingleOfferFlyer
       item={item}
       headline="A website for your med spa"
-      intro="A polished, premium site that shows off your treatments and turns visits into bookings. Launch price for orders placed by June 30, 2027."
+      intro="I'm Liam. I fix the digital things that quietly cost med spas clients — broken booking links, invisible Google profiles, missed reviews — with a polished site that turns visits into bookings. Founding-client rates until February 15."
+      check="No way to book a consultation online? Treatments buried on one long page? Start below."
     />
   );
 }

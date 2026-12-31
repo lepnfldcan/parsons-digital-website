@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /pay/
 
 # Explicitly allow social media crawlers
 User-agent: facebookexternalhit

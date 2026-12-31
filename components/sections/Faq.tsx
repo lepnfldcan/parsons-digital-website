@@ -1,6 +1,6 @@
 import SectionEyebrow from '@/components/ui/SectionEyebrow';
 import RevealWrapper from '@/components/ui/RevealWrapper';
-import { visibleFaqs as faqs } from '@/lib/faq';
+import { faqs } from '@/lib/faq';
 
 // The FAQPage JSON-LD in lib/structured-data.ts is built from the same `faqs` data,
 // so what's shown here and what Google reads always match word for word.
@@ -36,7 +36,7 @@ function FaqList() {
 export default function Faq() {
   return (
     <section id="faq" className="max-w-[1200px] mx-auto py-20 px-6 md:py-[120px] md:px-[60px]">
-      <SectionEyebrow num="07">FAQ</SectionEyebrow>
+      <SectionEyebrow num="06">FAQ</SectionEyebrow>
       {/* Phones: heading above the list. md and up: heading left, list right. */}
       <div className="md:grid md:grid-cols-[1fr_1.6fr] md:gap-16">
         <RevealWrapper>

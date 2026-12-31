@@ -4,8 +4,8 @@ import RevealWrapper from '@/components/ui/RevealWrapper';
 
 const STATS = [
   { value: 'Same day', unit: '.', label: 'Replies on business days' },
-  { value: '100', unit: '%', label: 'Mobile-responsive builds' },
-  { value: 'Forever', unit: '.', label: 'You own every file, every line of code' },
+  { value: 'Every build', unit: '.', label: 'Mobile-responsive' },
+  { value: 'Yours', unit: '.', label: 'You own every file, every line of code' },
 ];
 
 export default function WhyMe() {
@@ -13,7 +13,7 @@ export default function WhyMe() {
     <section id="about" className="max-w-[1200px] mx-auto py-20 px-6 md:py-[120px] md:px-[60px]">
       {/* Phones: label, photo, then text. md and up: photo on the left, label + text on the right. */}
       <div className="flex flex-col md:grid md:grid-cols-[1fr_1.4fr] md:gap-x-20 md:items-center">
-        <SectionEyebrow num="05" mobileMb="mb-6" className="md:col-start-2 md:row-start-1 md:self-end">
+        <SectionEyebrow num="04" mobileMb="mb-6" className="md:col-start-2 md:row-start-1 md:self-end">
           Why Me
         </SectionEyebrow>
 
@@ -65,11 +65,11 @@ export default function WhyMe() {
               {STATS.map((s, i) => (
                 <div
                   key={s.label}
-                  className={`flex-1 flex flex-col items-center text-center px-2 md:flex-none md:block md:text-left md:px-0 ${
+                  className={`flex-1 min-w-0 flex flex-col items-center text-center px-1.5 md:flex-none md:block md:text-left md:px-0 ${
                     i < STATS.length - 1 ? 'border-r border-[rgba(244,243,240,0.08)] md:border-r-0' : ''
                   }`}
                 >
-                  <div className="text-[26px] md:text-[28px] font-extrabold text-[#f4f3f0] tracking-[-0.03em] md:tracking-[-0.02em] leading-none md:leading-normal mb-1.5 md:mb-1 whitespace-nowrap">
+                  <div className="text-[17px] md:text-[28px] font-extrabold text-[#f4f3f0] tracking-[-0.03em] md:tracking-[-0.02em] leading-none md:leading-normal mb-1.5 md:mb-1 whitespace-nowrap">
                     {s.value}<span className="text-[#0891b2]">{s.unit}</span>
                   </div>
                   <div className="text-[10px] md:text-[11px] text-[#7a8494] leading-[1.4] max-w-[96px] md:max-w-none">{s.label}</div>

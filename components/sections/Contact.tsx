@@ -1,6 +1,7 @@
 import SectionEyebrow from '@/components/ui/SectionEyebrow';
 import RevealWrapper from '@/components/ui/RevealWrapper';
 import ContactForm from '@/components/ui/ContactForm';
+import ContactOptions from '@/components/ui/ContactOptions';
 
 export default function Contact() {
   return (
@@ -13,7 +14,7 @@ export default function Contact() {
       />
 
       <div className="relative z-10">
-        <SectionEyebrow num="08" center desktopMb="md:mb-12">Get in touch</SectionEyebrow>
+        <SectionEyebrow num="07" center desktopMb="md:mb-12">Get in touch</SectionEyebrow>
 
         <RevealWrapper>
           <h2 className="text-[clamp(36px,5vw,64px)] font-extrabold tracking-[-0.03em] leading-[1.08] text-[#f4f3f0] mb-3 md:mb-4 max-w-[700px] mx-auto text-center">
@@ -25,6 +26,10 @@ export default function Contact() {
           <p className="text-[15px] md:text-[16px] font-light text-[rgba(244,243,240,0.45)] max-w-[320px] md:max-w-[420px] mx-auto mb-8 md:mb-12 leading-[1.7] text-center">
             Send me a message and tell me what you&apos;re working with. I&apos;ll get back to you the same business day.
           </p>
+        </RevealWrapper>
+
+        <RevealWrapper delay={200}>
+          <ContactOptions />
         </RevealWrapper>
 
         <RevealWrapper delay={200}>

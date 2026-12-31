@@ -174,7 +174,7 @@ export default function Genie() {
       )}
 
       {/* Teaser + genie, side by side */}
-      <div className="flex items-center gap-3">
+      <div className={`flex items-center gap-3 ${open ? '' : 'genie-wander'}`}>
         {teaser && !open && (
           <div className="genie-rise flex items-center gap-1" style={{ padding: '9px 8px 9px 14px', borderRadius: '14px', background: 'rgba(30,37,48,0.92)', border: '1px solid rgba(245,158,11,0.35)', boxShadow: '0 10px 30px rgba(0,0,0,0.35), 0 0 24px rgba(245,158,11,0.12)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)' }}>
             <button type="button" onClick={openPanel} className="text-left text-[13px] font-medium text-[#f4f3f0] leading-snug">

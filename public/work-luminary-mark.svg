@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
+  <defs>
+    <linearGradient id="ray" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"   stop-color="#fff4c8"/>
+      <stop offset="45%"  stop-color="#f5d878"/>
+      <stop offset="100%" stop-color="#c8a542"/>
+    </linearGradient>
+    <linearGradient id="disc" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"   stop-color="#fff4c8"/>
+      <stop offset="45%"  stop-color="#f0cf6a"/>
+      <stop offset="100%" stop-color="#b8932e"/>
+    </linearGradient>
+    <pattern id="brush" x="0" y="0" width="0.8" height="2" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="2" stroke="#8a6a1a" stroke-width="0.15" opacity="0.32"/>
+    </pattern>
+  </defs>
+  <g transform="translate(60,60)">
+    <g fill="url(#ray)">
+      <polygon points="0,-50 2.0,-18 0,-13 -2.0,-18" transform="rotate(0)"/>
+      <polygon points="0,-50 2.0,-18 0,-13 -2.0,-18" transform="rotate(45)"/>
+      <polygon points="0,-50 2.0,-18 0,-13 -2.0,-18" transform="rotate(90)"/>
+      <polygon points="0,-50 2.0,-18 0,-13 -2.0,-18" transform="rotate(135)"/>
+      <polygon points="0,-50 2.0,-18 0,-13 -2.0,-18" transform="rotate(180)"/>
+      <polygon points="0,-50 2.0,-18 0,-13 -2.0,-18" transform="rotate(225)"/>
+      <polygon points="0,-50 2.0,-18 0,-13 -2.0,-18" transform="rotate(270)"/>
+      <polygon points="0,-50 2.0,-18 0,-13 -2.0,-18" transform="rotate(315)"/>
+      <polygon points="0,-33 1.4,-16 0,-13 -1.4,-16" transform="rotate(22.5)"/>
+      <polygon points="0,-33 1.4,-16 0,-13 -1.4,-16" transform="rotate(67.5)"/>
+      <polygon points="0,-33 1.4,-16 0,-13 -1.4,-16" transform="rotate(112.5)"/>
+      <polygon points="0,-33 1.4,-16 0,-13 -1.4,-16" transform="rotate(157.5)"/>
+      <polygon points="0,-33 1.4,-16 0,-13 -1.4,-16" transform="rotate(202.5)"/>
+      <polygon points="0,-33 1.4,-16 0,-13 -1.4,-16" transform="rotate(247.5)"/>
+      <polygon points="0,-33 1.4,-16 0,-13 -1.4,-16" transform="rotate(292.5)"/>
+      <polygon points="0,-33 1.4,-16 0,-13 -1.4,-16" transform="rotate(337.5)"/>
+    </g>
+    <circle cx="0" cy="0" r="12" fill="url(#disc)"/>
+    <circle cx="0" cy="0" r="12" fill="url(#brush)"/>
+    <circle cx="0" cy="0" r="12" fill="none" stroke="#8a6a1a" stroke-width="0.4" opacity="0.55"/>
+  </g>
+</svg>
